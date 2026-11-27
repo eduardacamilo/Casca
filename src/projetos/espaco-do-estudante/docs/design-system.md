@@ -408,3 +408,16 @@ Ficam em `design-system/componentes/` e aparecem na vitrine (seções do projeto
 ### Busca aberta (`componentes/busca.tsx`)
 - `BuscaAberta` (Search_View): fundo `#EAEFF3`, voltar, campo 16/24 com foco automático, limpar e divisória `#757687`; resultados como filhos (`ItemLista`) e `vazio` (ex.: `EmptyState` com a ilustração `vazio-busca`). `modo` tela-cheia (cabeçalho de 72px) ou modal (raio 28px). Esc fecha.
 
+### Navegação do app (`componentes/navegacao-app.tsx`)
+- `BarraNavegacao` (Nav_Bar_Base, Nav_item): barra inferior de 52px, ícone 20px (use os Menu Icons do EducaUI, contorno e preenchido) e rótulo 10/12 Bold; ativo na cor principal, inativo `#ABAAB4`; `contador` em vermelho.
+- `TrilhoNavegacao` (Navigation Rail): coluna de 80px `#F8FAFC`, indicador em pílula 56x32 (Primary Fixed) no item ativo, rótulo 12/16; `topo` para menu e FAB.
+- `GavetaNavegacao` (Navigation Drawer): painel `#F2F4F6` com raio 16, títulos de seção 14/20 Medium, itens de 56px em pílula; ativo na cor principal com texto branco e contador.
+- No kit M3 do Figma, o indicador do Rail e do Drawer aparece em rosa/laranja; no código segue a cor principal, para acompanhar o tema do curso.
+
+### Carrossel (`componentes/carrossel.tsx`)
+- `Carrossel`: rolagem horizontal com encaixe, itens com raio 28px e espaço de 8px; `layout` multiplo (itens de 184px) ou destaque (85% e a ponta do próximo); `pontos` mostra o `PontosSlide`.
+- `PontosSlide` (Dots_Slide): pontos de 6px, ativo `#F86EAB` e inativos `#F9E0F1` (escuro: branco e `#8B8B97`).
+
+### Seletor de horário (`componentes/horario.tsx`)
+- `SeletorHorario` (Keyboard picker, 24 horas): cartão branco raio 28, hora e minuto em caixas 96x72 com números 57/64 (foco em Primary Fixed), ações Cancelar / OK. Use dentro de Dialog ou folha. O relógio (Dial picker) não foi reproduzido.
+

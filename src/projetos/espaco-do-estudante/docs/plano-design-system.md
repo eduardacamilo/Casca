@@ -51,9 +51,9 @@ THUMBNAIL, DOCUMENTATION, PLAYGROUND (↳ Ignorar, ↳ Melhorias) e as páginas-
 | Progress indicators | circular/linear determinate e indeterminate | feito |
 | | Step_Line [8], Step_Item_Container [6], Step_item_Mark [3], Line_Status_Step_Item [4], loaders animados | feito: `BarraEtapas`, `MarcadoresEtapas`, `LinhaDoTempo` (faltam os loaders animados) |
 | Sliders | Range Selection [12], Centered [12], Discrete [14], Continuous [12], Slider_Page_Indicator [3] | feito: `Deslizante`, `DeslizanteIntervalo` (faltam Centered e Page Indicator) |
-| Carousel | Carousel [8], Full screen [1], Carousel_Image [2], Group_Image [5], Dots_Slide [2] | falta |
+| Carousel | Carousel [8], Full screen [1], Carousel_Image [2], Group_Image [5], Dots_Slide [2] | feito: `Carrossel`, `PontosSlide` (faltam tela cheia e grupo de imagens) |
 | Date pickers | Docked [3], Input [3], Modal [4] | feito |
-| Time pickers | Dial picker [4], Keyboard picker [2] | falta |
+| Time pickers | Dial picker [4], Keyboard picker [2] | feito: `SeletorHorario` (falta o relógio) |
 | Calendar | Date_Complet_Calendar [13], Work_Day [4], Line_Event/Time [2/3], Card_Events_Types [8], Desktop_Calendar_Base | parcial |
 | Dialogs | Basic [2], List [2], Scrollable list [2] | feito (estilo M3: `#EAEFF3`, raio 28px) |
 | Modais | Header_ModalSheet [3], ModalView_Image_* [4/4], Modal_ChatAI_Text [8] + templates | parcial (Header_ModalSheet feito: `CabecalhoFolha`) |
@@ -66,7 +66,7 @@ THUMBNAIL, DOCUMENTATION, PLAYGROUND (↳ Ignorar, ↳ Melhorias) e as páginas-
 | Upload file | Upload_File [3], Upload_Document [27], Loader [4], PDF_Loader [6] | feito (`EnvioArquivo`, `DocumentoAnexado`) |
 | Nav/Tabs | Primary/Secondary tabs, Tabs [10], Tab_Nav [6], Tab_Neutral_Base [2] | feito (Tab_Nav: `AbasPilula`) |
 | Nav/Menu | Menu [3] e list items por densidade | feito |
-| Nav/Navigation | Navigation bar [6], Navigation Rail [3], Navigation Drawer, Nav items | parcial (barra inferior do mobile existe; faltam Rail e Drawer) |
+| Nav/Navigation | Navigation bar [6], Navigation Rail [3], Navigation Drawer, Nav items | feito: `BarraNavegacao`, `TrilhoNavegacao`, `GavetaNavegacao` |
 | Nav/Top bars | Top_App_Bar [12], Header_Types [27], Top_Chat Mobile/Desktop [6/7] | feito: `CabecalhoApp`, `CabecalhoDesktop` (falta busca e chat) |
 
 ## Fase 3 — Componentes do produto (Espaço do Estudante)
@@ -99,7 +99,7 @@ Composições próprias do app; ficam no projeto, agrupadas por domínio.
 1. ~~Temas por perfil de curso~~ (feito).
 2. **Fase 2 pelos mais usados**: ~~Top_App_Bar e Header_Types; Header_ModalSheet~~ (feitos); ~~Tab_Nav; listas M3; etapas~~ (feitos); ~~Button_Link_Profile; chips assistivo e de filtro; Badge_Marker; FAB pequeno de fechar; Thumbs_Button; Textarea e Upload~~ (feitos).
 3. ~~Ilustrações~~ (feito).
-4. Restante da Fase 2 (Segmented, FAB completo, Navigation Rail/Drawer, Search View, tooltip rico, sliders, carrossel, time picker) e da Fase 1 (Brand, Grids, Imagery, Acessibilidade).
+4. ~~Restante da Fase 2~~ (feito) e Fase 1: Brand, Grids, Imagery, Acessibilidade.
 5. Fase 3 sob demanda, começando por List_UC_Item_Info, Card_Summary_Details, Card_Events_Types, chat e Card_Register Info_Selectable.
 6. Fase 4.
 
