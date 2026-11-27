@@ -8,7 +8,7 @@ export const copiar = (texto: string) => { void navigator.clipboard?.writeText(t
 
 export function Bloco({ titulo, nota, children }: { titulo: string; nota?: string; children: ReactNode }) {
   return <div className="space-y-3">
-    <div><h4 className="text-sm font-semibold text-[#eef2f3]">{titulo}</h4>{nota && <p className="mt-0.5 text-xs text-[#aab6bb]">{nota}</p>}</div>
+    <div><h4 className="text-sm font-semibold !text-[#eef2f3]">{titulo}</h4>{nota && <p className="mt-0.5 text-xs text-[#aab6bb]">{nota}</p>}</div>
     {children}
   </div>
 }

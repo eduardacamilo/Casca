@@ -45,7 +45,7 @@ const foundationLinks = [
 
 function Panel({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
   return <div className="rounded-[1.25rem] border border-[#343b3f] bg-[#111111] p-5">
-    <div className="mb-4"><h3 className="font-semibold text-[#eef2f3]">{title}</h3>{note && <p className="mt-1 text-xs text-[#aab6bb]">{note}</p>}</div>
+    <div className="mb-4"><h3 className="font-semibold !text-[#eef2f3]">{title}</h3>{note && <p className="mt-1 text-xs text-[#aab6bb]">{note}</p>}</div>
     {children}
   </div>
 }
@@ -205,11 +205,11 @@ export default function Components() {
       <aside aria-label="Navegação do Design System" className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto rounded-[1.25rem] border border-white/10 bg-[#111111] p-4">
         <nav className="space-y-5">
           <div>
-            <h2 className="px-3 pb-2 text-xs font-bold tracking-wide text-[#aab6bb] uppercase">Fundamentos</h2>
+            <h2 className="px-3 pb-2 text-xs font-bold tracking-wide !text-[#aab6bb] uppercase">Fundamentos</h2>
             <div className="space-y-0.5">{foundationLinks.map((link) => <a key={link.id} href={`#${link.id}`} onClick={() => setActiveAnchor(link.id)} className={linkClass(link.id)}>{link.title}</a>)}</div>
           </div>
           <div className="border-t border-[#343b3f] pt-4">
-            <h2 className="px-3 text-xs font-bold tracking-wide text-[#aab6bb] uppercase">Biblioteca visual ({libraryCount})</h2>
+            <h2 className="px-3 text-xs font-bold tracking-wide !text-[#aab6bb] uppercase">Biblioteca visual ({libraryCount})</h2>
             <p className="px-3 pt-2 text-xs leading-relaxed text-[#aab6bb]">Componentes da biblioteca usada no protótipo.</p>
             <div className="relative my-3"><Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#77878c]" /><Input aria-label="Filtrar componentes" value={busca} onChange={(event) => setBusca(event.target.value)} placeholder="Filtrar componentes..." className="h-9 pl-9 !border-white/15 !bg-[#0a0a0a] !text-[#eef2f3] placeholder:!text-[#aab6bb]" /></div>
             <div className="space-y-1">{visibleSections.filter((section) => section.id.startsWith('ui-')).map((section) => {
@@ -222,7 +222,7 @@ export default function Components() {
             })}</div>
           </div>
           <div className="border-t border-[#343b3f] pt-4">
-            <h2 className="px-3 text-xs font-bold tracking-wide text-[#aab6bb] uppercase">Componentes do projeto ({projectCount})</h2>
+            <h2 className="px-3 text-xs font-bold tracking-wide !text-[#aab6bb] uppercase">Componentes do projeto ({projectCount})</h2>
             <p className="px-3 pt-2 text-xs leading-relaxed text-[#aab6bb]">Blocos próprios e reutilizáveis do projeto.</p>
             <div className="mt-2 space-y-1">{visibleSections.filter((section) => section.id.startsWith('wf-')).map((section) => {
               const open = expanded.includes(section.id) || !!busca.trim()
@@ -239,7 +239,7 @@ export default function Components() {
       <main className="min-w-0 space-y-9 pb-10">
         <section id="fundamentos" className="scroll-mt-28 rounded-[1.5rem] border border-white/10 bg-[#111111] p-7">
           <p className="text-xs font-bold tracking-wider text-[#98A4FF] uppercase">01 · Fundamentos</p>
-          <h2 className="mt-2 text-3xl font-bold">Design System: {ds.nome}</h2>
+          <h2 className="mt-2 text-3xl font-bold !text-[#eef2f3]">Design System: {ds.nome}</h2>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#aab6bb]">{ds.descricao} Projeto: <strong className="text-[#eef2f3]">{projetoAtivo.nome}</strong>. Base: {ds.base}.{ds.documentacao && <> Documentação: <code>{ds.documentacao}</code>.</>}</p>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
             {ds.referencias.map((ref) => <a key={ref.url} className="text-[#98A4FF] underline-offset-4 hover:underline" href={ref.url} target="_blank" rel="noreferrer">{ref.rotulo}</a>)}
@@ -255,17 +255,17 @@ export default function Components() {
         {secoesDoProjeto.map(({ id, titulo, nota, Componente }) => <section key={id} id={id} className="scroll-mt-28"><Panel title={titulo} note={nota}><Componente /></Panel></section>)}
         <section id="configuracao-tema" className="scroll-mt-28"><Panel title="Configuração do tema"><div className="space-y-2 text-sm"><p><strong>Base:</strong> {ds.base}.</p><p><strong>Tema:</strong> {ds.classe ? <>tokens em <code>html.{ds.classe}</code> (CSS do Design System do projeto)</> : <>tokens em <code>:root</code> de <code>src/index.css</code></>}.</p><p><strong>Domínio:</strong> componentes em <code>src/components/wf</code>.</p><p className="text-[#aab6bb]">{ds.classe ? <>O tema da interface do protótipo usa a classe <code>{ds.classe}</code> (Design System do projeto {projetoAtivo.nome}).</> : <>Sem Design System no projeto: tema neutro do shadcn/ui.</>}</p></div></Panel></section>
 
-        <div id="biblioteca" className="scroll-mt-28 border-t border-white/10 pt-8"><p className="text-xs font-bold tracking-wider text-[#98A4FF] uppercase">02 · Componentes</p><h2 className="mt-1 text-2xl font-bold">Catálogo implementado</h2><p className="mt-1 text-sm text-[#aab6bb]">Biblioteca visual e componentes próprios usados no protótipo.</p></div>
+        <div id="biblioteca" className="scroll-mt-28 border-t border-white/10 pt-8"><p className="text-xs font-bold tracking-wider text-[#98A4FF] uppercase">02 · Componentes</p><h2 className="mt-1 text-2xl font-bold !text-[#eef2f3]">Catálogo implementado</h2><p className="mt-1 text-sm text-[#aab6bb]">Biblioteca visual e componentes próprios usados no protótipo.</p></div>
         {visibleSections.map((section) => {
           const project = section.id.startsWith('wf-')
           const filtered = section.items.filter((item) => !query || sectionMatches(section) || itemMatches(item))
           return <section key={section.id} id={section.id} className="scroll-mt-28 space-y-4">
-            <div className="flex flex-wrap items-end justify-between gap-2"><div><p className="text-xs font-bold tracking-wider text-[#98A4FF] uppercase">{project ? 'Componentes do projeto' : 'Biblioteca visual'}</p><h2 className="mt-1 text-xl font-bold">{section.title}</h2><p className="text-sm text-[#aab6bb]">{section.description}</p></div><span className="rounded-full border border-white/10 bg-[#111111] px-3 py-1 text-xs text-[#aab6bb]">{filtered.length} {filtered.length === 1 ? 'componente' : 'componentes'}</span></div>
-            {!busca && <div className="rounded-[1.25rem] border border-white/10 bg-[#111111] p-5"><h3 className="mb-4 text-sm font-semibold">Prévia interativa da categoria</h3>{project ? <ProjectDemo id={section.id} /> : <UiDemo id={section.id} />}</div>}
+            <div className="flex flex-wrap items-end justify-between gap-2"><div><p className="text-xs font-bold tracking-wider text-[#98A4FF] uppercase">{project ? 'Componentes do projeto' : 'Biblioteca visual'}</p><h2 className="mt-1 text-xl font-bold !text-[#eef2f3]">{section.title}</h2><p className="text-sm text-[#aab6bb]">{section.description}</p></div><span className="rounded-full border border-white/10 bg-[#111111] px-3 py-1 text-xs text-[#aab6bb]">{filtered.length} {filtered.length === 1 ? 'componente' : 'componentes'}</span></div>
+            {!busca && <div className="rounded-[1.25rem] border border-white/10 bg-[#111111] p-5"><h3 className="mb-4 text-sm font-semibold !text-[#eef2f3]">Prévia interativa da categoria</h3>{project ? <ProjectDemo id={section.id} /> : <UiDemo id={section.id} />}</div>}
             <div className="grid gap-3 lg:grid-cols-2">{filtered.map((item) => {
               const doc = componentDocs[item]
               return <article key={item} id={`${section.id}-${item}`} className="scroll-mt-28 rounded-[1.25rem] border border-white/10 bg-[#111111] p-5">
-                <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">{item}</h3><span className="rounded-full bg-[#0a0a0a] px-2 py-1 text-[11px] font-medium text-[#aab6bb]">{project ? 'Do projeto' : 'Biblioteca'}</span></div>
+                <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold !text-[#eef2f3]">{item}</h3><span className="rounded-full bg-[#0a0a0a] px-2 py-1 text-[11px] font-medium text-[#aab6bb]">{project ? 'Do projeto' : 'Biblioteca'}</span></div>
                 <p className="mt-2 text-sm leading-relaxed text-[#d6dddf]">{doc?.summary ?? section.description}</p>
                 {doc?.api && <p className="mt-3 text-xs leading-relaxed text-[#aab6bb]"><strong className="text-[#eef2f3]">API principal:</strong> {doc.api}</p>}
                 {doc?.example && <div className="mt-4"><p className="mb-2 text-xs font-semibold text-[#aab6bb]">Exemplo de uso</p><pre className="overflow-x-auto rounded-lg bg-[#121416] p-3 text-[11px] leading-relaxed text-white"><code>{doc.example}</code></pre></div>}
