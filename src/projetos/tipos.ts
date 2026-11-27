@@ -47,6 +47,10 @@ export type DesignSystemProjeto = {
   fonte: string
   descricao: string
   documentacao?: string
+  /** Base de componentes do Design System, em uma frase (vitrine → Configuração do tema). */
+  base: string
+  /** Links de referência mostrados no topo da vitrine. */
+  referencias: { rotulo: string; url: string }[]
   tokens: { name: string; use: string }[]
   escalas?: { nome: string; tons: string[] }[]
   tipografia?: [string, string][]

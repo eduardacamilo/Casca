@@ -8,6 +8,13 @@ export const designSystemNeutro: DesignSystemProjeto = {
   fonte: 'Geist',
   descricao: 'Tema padrão do shadcn/ui, sem identidade de marca. Serve de base para começar um projeto novo antes de ele ter o próprio Design System.',
   documentacao: 'docs/design-system.md',
+  base: 'shadcn/ui, com primitivas Base UI, Tailwind CSS e ícones Material Symbols',
+  referencias: [
+    { rotulo: 'shadcn/ui · catálogo de componentes', url: 'https://ui.shadcn.com/' },
+    { rotulo: 'Base UI · primitivas', url: 'https://base-ui.com/' },
+    { rotulo: 'Tailwind CSS · estilos', url: 'https://tailwindcss.com/' },
+    { rotulo: 'Material Symbols · ícones', url: 'https://fonts.google.com/icons' },
+  ],
   tokens: [
     { name: '--primary', use: 'Ação principal' },
     { name: '--primary-foreground', use: 'Texto sobre a ação principal' },

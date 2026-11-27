@@ -11,6 +11,12 @@ export const educaUI: DesignSystemProjeto = {
   fonte: 'Roboto',
   descricao: 'Material 3 adaptado para SESI/SENAI: tokens Light e Dark, botões em pílula, campos com contorno Outline Variant, ícones Material Symbols e ícones próprios do arquivo.',
   documentacao: 'src/projetos/espaco-do-estudante/docs/design-system.md',
+  base: 'Material 3 (componentes e diretrizes em m3.material.io), adaptado no Figma EducaUI, com ícones Material Symbols',
+  referencias: [
+    { rotulo: 'Material 3 · componentes', url: 'https://m3.material.io/components' },
+    { rotulo: 'Material Symbols · ícones', url: 'https://fonts.google.com/icons' },
+    { rotulo: 'Figma · EducaUI', url: 'https://www.figma.com/design/qmgrSQPA0ZvIhykZNkmYm8/EducaUI---Design-System' },
+  ],
   tokens: [
     { name: '--primary', use: 'Ação principal (Schemes/Primary)' },
     { name: '--primary-foreground', use: 'Texto sobre a ação principal (On Primary)' },

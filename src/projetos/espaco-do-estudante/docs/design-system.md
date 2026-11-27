@@ -10,7 +10,7 @@ Há três fontes diferentes de informação:
 | Tokens semânticos efetivamente aplicados | `html.ds-educaui` em `design-system/educaui.css` |
 | API e comportamento dos componentes | `src/components/ui` e `src/components/wf` |
 
-Material 3 é a base do arquivo Figma (papéis como Primary, On Primary, Surface, Outline, Container). O projeto usa React, shadcn/ui, Base UI, Tailwind CSS e ícones Material Symbols; o Material 3 é referência de tokens, não uma dependência.
+Material 3 é a base do arquivo Figma e a referência de componentes do EducaUI: [m3.material.io/components](https://m3.material.io/components) (papéis como Primary, On Primary, Surface, Outline, Container; anatomia, estados e medidas de cada componente). No código, os componentes da casca (React, Base UI e Tailwind CSS) são estilizados conforme o M3/EducaUI pelo `educaui.css`; ícones Material Symbols.
 
 ## Escopo
 - Vale **só para o layout do protótipo** (AppShell, menu, telas em `src/pages`, `src/components/wf` e `ui`).
