@@ -3,20 +3,22 @@ import { BookOpen, Check, Copy, Download, Search, X } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
-import core from '../../docs/guia-das-fontes.md?raw'
-import nucleo from '../../docs/nucleo-sistema.md?raw'
-import mapa from '../../docs/mapa-de-processos.md?raw'
-import fluxo from '../../docs/fluxo.md?raw'
-import atores from '../../docs/atores-e-permissoes.md?raw'
+import { caminhoDocumento, documento } from '@/projetos/documentos'
+// Documentos do projeto ativo (src/projetos/<id>/docs) ou, sem eles, os exemplos da casca (docs/).
+const core = documento('guia-das-fontes.md')
+const nucleo = documento('nucleo-sistema.md')
+const mapa = documento('mapa-de-processos.md')
+const fluxo = documento('fluxo.md')
+const atores = documento('atores-e-permissoes.md')
 
 type Fonte = 'core' | 'fluxo' | 'nucleo' | 'mapa' | 'atores'
 type Secao = { titulo: string; conteudo: string; nivel: number }
 const fontes: Record<Fonte, { titulo: string; arquivo: string; texto: string; descricao: string }> = {
-  core: { titulo: 'Guia das fontes', arquivo: 'docs/guia-das-fontes.md', texto: core, descricao: 'Papel de cada documento e prioridade entre as fontes.' },
-  fluxo: { titulo: 'Fluxos e regras', arquivo: 'docs/fluxo.md', texto: fluxo, descricao: 'Regras detalhadas, pendências e histórico de decisões.' },
-  nucleo: { titulo: 'Núcleo do sistema', arquivo: 'docs/nucleo-sistema.md', texto: nucleo, descricao: 'Panorama de participantes, entidades, relações e divergências.' },
-  mapa: { titulo: 'Mapa de processos', arquivo: 'docs/mapa-de-processos.md', texto: mapa, descricao: 'Fases, decisões e ramos principais do processo.' },
-  atores: { titulo: 'Atores e permissões', arquivo: 'docs/atores-e-permissoes.md', texto: atores, descricao: 'Ações, escopos e limites conhecidos de cada ator.' },
+  core: { titulo: 'Guia das fontes', arquivo: caminhoDocumento('guia-das-fontes.md'), texto: core, descricao: 'Papel de cada documento e prioridade entre as fontes.' },
+  fluxo: { titulo: 'Fluxos e regras', arquivo: caminhoDocumento('fluxo.md'), texto: fluxo, descricao: 'Regras detalhadas, pendências e histórico de decisões.' },
+  nucleo: { titulo: 'Núcleo do sistema', arquivo: caminhoDocumento('nucleo-sistema.md'), texto: nucleo, descricao: 'Panorama de participantes, entidades, relações e divergências.' },
+  mapa: { titulo: 'Mapa de processos', arquivo: caminhoDocumento('mapa-de-processos.md'), texto: mapa, descricao: 'Fases, decisões e ramos principais do processo.' },
+  atores: { titulo: 'Atores e permissões', arquivo: caminhoDocumento('atores-e-permissoes.md'), texto: atores, descricao: 'Ações, escopos e limites conhecidos de cada ator.' },
 }
 const normalizar = (texto: string) => texto.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('pt-BR')
 const secoes = (texto: string): Secao[] => {

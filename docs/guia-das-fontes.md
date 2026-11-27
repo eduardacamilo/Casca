@@ -13,7 +13,7 @@
 | [`docs/mapa-de-processos.md`](./mapa-de-processos.md) | Leitura das oito fases, decisões e ramos principais. Nós, raias, arestas e rotas detalhados ficam em `src/lib/processo.ts`. |
 | [`docs/atores-e-permissoes.md`](./atores-e-permissoes.md) | Matriz de ações previstas, acesso observado no protótipo e limites por ator. Ler junto com `fluxo.md`. |
 | [`docs/padroes-frontend.md`](./padroes-frontend.md) | Padrões reutilizáveis de tela, formulário, componentes e interação. |
-| [`docs/design-system.md`](./design-system.md) | Referência visual do Design System EducaUI e seus fundamentos. Os tokens aplicados ficam em `html.ds-educaui` em `src/index.css`. |
+| [`docs/design-system.md`](./design-system.md) | Onde fica o Design System de cada projeto e o tema neutro da casca. O EducaUI (Espaço do Estudante) está em `src/projetos/espaco-do-estudante/docs/design-system.md`. Os tokens aplicados ficam em `html.ds-educaui` em `src/index.css`. |
 | [`docs/ferramentas-rastreabilidade.md`](./ferramentas-rastreabilidade.md) | Funcionamento e limites das ferramentas de análise da casca. |
 | [`docs/deploy.md`](./deploy.md) | Repositórios, build, verificações e publicação. |
 

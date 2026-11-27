@@ -6,7 +6,9 @@ import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 import { profiles } from './profiles'
-import documento from '../../docs/atores-e-permissoes.md?raw'
+import { documento as documentoDoProjeto } from '@/projetos/documentos'
+// Atores do projeto ativo (src/projetos/<id>/docs) ou o exemplo da casca.
+const documento = documentoDoProjeto('atores-e-permissoes.md')
 
 type Funcionalidade = { nome: string; consultar: boolean; criar: boolean; alterar: boolean; excluir: boolean; inativar: boolean; rota?: string }
 type Ator = { nome: string; acoes: string[]; limites: string[]; funcionalidades: Funcionalidade[] }

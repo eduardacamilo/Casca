@@ -3,6 +3,7 @@ import { FileText, Search, X } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
+import { projetoAtivo } from '@/projetos/registro'
 
 const documentos = import.meta.glob<string>([
   '../../**/*.md',
@@ -13,7 +14,9 @@ const documentos = import.meta.glob<string>([
   '!../../coverage/**',
 ], { query: '?raw', import: 'default', eager: true })
 
+const outroProjeto = (caminho: string) => /^src\/projetos\/[^/]+\//.test(caminho) && !caminho.startsWith(`src/projetos/${projetoAtivo.id}/`)
 const arquivos = Object.entries(documentos)
+  .filter(([origem]) => !outroProjeto(origem.replace(/^\.\.\/\.\.\//, '')))
   .map(([origem, conteudo]) => {
     const caminho = origem.replace(/^\.\.\/\.\.\//, '')
     return {

@@ -2,6 +2,7 @@
 // As telas ficam em ./telas.ts (registradas em src/projetos/telas.ts). Figma de referência:
 // "Espaço do Estudante - EducaUI" (telas) e "EducaUI - Design System" (componentes, aplicado pela casca).
 import type { DadosProjeto } from '../tipos'
+import { educaUI } from './design-system'
 
 export const espacoDoEstudante: DadosProjeto = {
   id: 'espaco-do-estudante',
@@ -14,6 +15,7 @@ export const espacoDoEstudante: DadosProjeto = {
     rotaInicialCelular: '/home-estudante-mobile',
     apresentacao: { versao: '0.1', situacao: 'Em validação' },
   },
+  designSystem: educaUI,
   perfis: [
     // Estudante: usa o app do estudante no celular (jornada abre no modo Mobile).
     { name: 'Estudante', grupo: 'Estudante', color: '#1932D4', user: { nome: 'Talya Fernandes', email: 'talya.fernandes@example.com', cargo: 'Matrícula 123321' } },

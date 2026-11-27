@@ -10,7 +10,7 @@ export function carregarFontes(force = false): Promise<Fontes> {
     const mods = import.meta.glob(['/src/**/*.ts', '/src/**/*.tsx', '!/src/trace/**', '!/src/components/ui/**'], { query: '?raw', import: 'default' })
     const entradas = await Promise.all(Object.entries(mods).map(async ([k, f]) => [k.replace(/^\//, ''), (await f()) as string] as const))
     const [fluxo, instrucoes] = await Promise.all([
-      import('../../docs/fluxo.md?raw').then((m) => m.default as string),
+      import('@/projetos/documentos').then((m) => m.documento('fluxo.md')),
       import('../../PROJECT.md?raw').then((m) => m.default as string),
     ])
     return { arquivos: Object.fromEntries(entradas), fluxo, instrucoes }

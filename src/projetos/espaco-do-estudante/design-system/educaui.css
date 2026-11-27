@@ -1,0 +1,487 @@
+/* Design System EducaUI do projeto Espaço do Estudante (Figma "EducaUI - Design System").
+   Só vale com a classe ds-educaui no <html> do protótipo, aplicada pela casca quando este projeto está ativo
+   (src/projetos/espaco-do-estudante/design-system/index.ts → classe). Documentação: ../docs/design-system.md. */
+@import "@fontsource-variable/roboto";
+
+/* Design System EducaUI (Figma "EducaUI - Design System", coleção M3, modo Light_Mode; docs/design-system.md) — só no protótipo (iframe ?frame=1, classe posta em main.tsx).
+   A casca de jornadas não recebe a classe e mantém seu visual próprio. */
+html.ds-educaui {
+    --font-sans: 'Roboto Variable', sans-serif;
+    --background: #FFFFFF;
+    --foreground: #15161F;
+    --card: #FFFFFF;
+    --card-foreground: #15161F;
+    --popover: #FFFFFF;
+    --popover-foreground: #15161F;
+    --primary: #1932D4;
+    --primary-foreground: #FFFFFF;
+    --secondary: #15161F;
+    --secondary-foreground: #15161F;
+    --muted: #F2F4F6;
+    --muted-foreground: #757687;
+    --accent: #E1E7F8;
+    --accent-foreground: #0D2ACF;
+    --destructive: #D41F1F;
+    --border: #E1E7F8;
+    --input: #E1E7F8;
+    --ring: #98A4FF;
+    --outline: #757687;          /* Schemes/Outline: contorno forte */
+    --outline-variant: #E1E7F8;  /* Schemes/Outline Variant: contorno leve (em uso nos campos) */
+    --on-surface-variant: #444655; /* Schemes/On Surface Variant: botão Neutral e textos secundários */
+    --primary-container: #0D2ACF; /* Schemes/Primary Container: página ativa do paginador */
+    --primary-strong: #001EB8;   /* Schemes/On Primary Fixed Variant: texto do botão Outlined */
+    /* Feedback (Figma: Feedback/*): cor, container e texto sobre o container */
+    --info: #107CD1; --info-container: #D6EDFF; --on-info-container: #003C6B;
+    --success: #27862C; --success-container: #D0FFD2; --on-success-container: #154617;
+    --warning: #BB6401; --warning-container: #FFE8CD; --on-warning-container: #883400;
+    --error-container: #FFEBEB; --on-error-container: #900303;
+    --chart-1: #001EB8;
+    --chart-2: #1932D4;
+    --chart-3: #3449E6;
+    --chart-4: #98A4FF;
+    --chart-5: #FF7352;
+    --radius: 0.75rem;
+    --sidebar: #FFFFFF;
+    --sidebar-foreground: #15161F;
+    --sidebar-primary: #1932D4;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #E1E7F8;
+    --sidebar-accent-foreground: #0D2ACF;
+    --sidebar-border: #E1E7F8;
+    --sidebar-ring: #98A4FF;
+    /* Visual Airbnb (Nova proposta): usados pelas variantes inset/elevated e por CampoGrupo/Campo, com fallback fora do protótipo. */
+    --ds-ink: #15161F;          /* borda de seleção e foco */
+    --ds-contorno: #757687;     /* contorno de grupo de campos */
+    --ds-divisoria: #E1E7F8;    /* divisórias e bordas de campo */
+    --ds-linha: #EDEFF1;        /* bordas de card e linhas */
+    --ds-apoio: #444655;        /* texto de apoio */
+    --ds-superficie: #F2F4F6;   /* fundo de coluna/caixa de apoio */
+}
+html.ds-educaui body { font-family: var(--font-sans); }
+/* Botão primário: hover Surface Primary Tint, click On Primary Fixed Variant (Figma M3). */
+html.ds-educaui button.bg-primary:hover, html.ds-educaui a.bg-primary:hover { background-color: #3449E6; }
+html.ds-educaui button.bg-primary:active, html.ds-educaui a.bg-primary:active { background-color: #001EB8; }
+/* Progresso: barra na cor primária, arredondada. */
+html.ds-educaui [data-slot="progress-indicator"] { background-color: #1932D4; border-radius: 9999px; }
+/* Campos: foco com borda primária; desabilitado com fundo Surface Container Low. */
+html.ds-educaui input:focus-visible, html.ds-educaui textarea:focus-visible { border-color: #1932D4; }
+html.ds-educaui input:disabled, html.ds-educaui textarea:disabled { background-color: #F2F4F6; color: #ABAAB4; }
+/* ── Pegada iOS do protótipo: fundo holográfico, superfícies de vidro, bastante arredondamento ── */
+/* Fundo liso estilo iOS (cinza de grupo); sem gradiente. */
+html.ds-educaui body,
+html.ds-educaui [data-slot="sidebar-wrapper"] { background: #F2F4F6; }
+html.ds-educaui [data-slot="sidebar-inset"] { background: transparent; }
+/* Na Malha, o protótipo continua montado para localizar os dados, mas a casca aparece atrás dos nós. */
+html.ds-educaui:has([data-malha-layer]),
+html.ds-educaui:has([data-malha-layer]) body { background: transparent; }
+html.ds-educaui:has([data-malha-layer]) [data-slot="sidebar-wrapper"] { opacity: 0; pointer-events: none; }
+/* Containers planos: branco, borda fina neutral-150, sem sombra. */
+html.ds-educaui [data-slot="card"],
+html.ds-educaui [data-slot="table-container"],
+html.ds-educaui [data-slot="sidebar-inner"] {
+    background-color: #FFFFFF;
+    border-color: #E1E7F8;
+    box-shadow: none;
+}
+html.ds-educaui [data-slot="card"] { border-radius: 1.25rem; }
+/* Cards (Figma: Outlined, Elevated, Filled): raio de 12px; elevado com a sombra M3 nível 1. */
+html.ds-educaui [data-slot="card"][data-slot="card"] { border-radius: 0.75rem; }
+html.ds-educaui [data-slot="card"][data-variant="elevated"] { border-radius: 0.75rem !important; box-shadow: 0 1px 3px 1px rgb(0 0 0 / 0.15), 0 1px 2px 0 rgb(0 0 0 / 0.3) !important; }
+/* Camadas flutuantes: vidro mais opaco, sombra maior, cantos grandes */
+html.ds-educaui [data-slot="sheet-content"],
+html.ds-educaui [data-slot="dialog-content"],
+html.ds-educaui [data-slot="select-content"],
+html.ds-educaui [data-slot="dropdown-menu-content"] {
+    background-color: rgb(255 255 255 / 0.88);
+    backdrop-filter: blur(24px) saturate(1.4);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    box-shadow: 0 12px 40px rgb(21 22 31 / 0.14);
+}
+html.ds-educaui [data-slot="dialog-content"] { border-radius: 1rem; }
+html.ds-educaui [data-slot="sheet-overlay"],
+html.ds-educaui [data-slot="dialog-overlay"] {
+    background-color: rgb(18 16 16 / 0.32); /* Scrim do Figma */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+/* Sheets laterais (detalhes, filtros): sem escurecer nem desfocar o fundo */
+html.ds-educaui [data-slot="sheet-overlay"][data-lateral] { background-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* Cabeçalho da tabela no vidro */
+/* Botão primário sem gradiente */
+html.ds-educaui button.bg-primary, html.ds-educaui a.bg-primary { background-image: none; }
+html.ds-educaui button.bg-primary:hover, html.ds-educaui a.bg-primary:hover { background-image: none; }
+/* Menu lateral: item ativo destacado na cor primária (em vez de preto); sidebar em vidro */
+html.ds-educaui [data-slot="sidebar-menu-button"] { border-radius: 0.75rem; }
+html.ds-educaui [data-slot="sidebar-menu-button"][data-active] { background-color: transparent; color: #0D2ACF; font-weight: 600; }
+/* Sheets colados nas bordas da tela: só o lado de dentro é arredondado */
+html.ds-educaui [data-slot="sheet-content"] { overflow: hidden; }
+html.ds-educaui [data-slot="sheet-content"][data-side="right"] { border-radius: 1rem 0 0 1rem; }
+html.ds-educaui [data-slot="sheet-content"][data-side="left"] { border-radius: 0 1rem 1rem 0; }
+html.ds-educaui [data-slot="sheet-content"][data-side="bottom"] { border-radius: 1rem 1rem 0 0; }
+html.ds-educaui [data-slot="sheet-content"][data-side="top"] { border-radius: 0 0 1rem 1rem; }
+/* Menu lateral flutuante (variant="floating"): afastado das bordas, cantos grandes, sem sombra */
+html.ds-educaui [data-slot="sidebar-container"] { padding: 0.75rem 0 0.75rem 0.75rem; }
+html.ds-educaui [data-variant="floating"] [data-slot="sidebar-inner"] { border-radius: 1.75rem; border: 1px solid #E1E7F8; box-shadow: none; --tw-ring-shadow: 0 0 #0000; }
+/* Status: Tags suaves do DS (texto escuro, só o fundo muda). data-tone vem do Badge. */
+html.ds-educaui [data-tone] { border-color: transparent; color: #444655; border-radius: 9999px; font-weight: 500; }
+html.ds-educaui [data-tone="green"] { background-color: #D0FFD2; color: #154617; }
+html.ds-educaui [data-tone="blue"] { background-color: #D6EDFF; color: #1932D4; }
+html.ds-educaui [data-tone="orange"] { background-color: #FFE8CD; color: #BB6401; }
+html.ds-educaui [data-tone="red"] { background-color: #FFEBEB; color: #900303; }
+html.ds-educaui [data-tone="gray"] { background-color: #EDEFF1; color: #444655; }
+/* Demais badges (ids etc.) também em cantos de tag */
+html.ds-educaui .rounded-4xl { border-radius: 9999px; }
+/* ── Refinos de harmonia (revisão geral) ── */
+/* Controles um pouco maiores e mais arredondados (DS: botão MD / campo MD) */
+/* Botões EducaUI (Figma: Buttons): sm 32 · md 40 · lg 48, formato pílula, rótulo Medium (14px; 16px no lg), padding lateral 16px. */
+html.ds-educaui [data-slot="button"].h-7 { height: 2rem; padding-inline: 1rem; font-size: 0.875rem; line-height: 1.25rem; }
+html.ds-educaui [data-slot="button"].h-8 { height: 2.5rem; padding-inline: 1rem; font-size: 0.875rem; line-height: 1.25rem; }
+html.ds-educaui [data-slot="button"].h-12 { padding-inline: 1rem; font-size: 1rem; line-height: 1.5rem; }
+html.ds-educaui [data-slot="button"].size-7 { width: 2rem; height: 2rem; }
+html.ds-educaui [data-slot="button"].size-8 { width: 2.5rem; height: 2.5rem; }
+html.ds-educaui [data-slot="button"].size-9 { width: 3rem; height: 3rem; }
+/* Nas tabelas (linhas compactas) os botões ficam no tamanho sm. */
+html.ds-educaui :is([data-slot="table-cell"], [data-acoes]) [data-slot="button"]:is(.h-8, .size-8) { height: 2rem; }
+html.ds-educaui :is([data-slot="table-cell"], [data-acoes]) [data-slot="button"].size-8 { width: 2rem; }
+html.ds-educaui [data-slot="button"] { border-radius: 9999px; }
+/* Campos (Figma: Combo_Box do produto, Radius/md = 8px, contorno Outline Variant). O Text field M3 base tem 4px; usamos 8px para ficar igual ao campo de seleção. */
+html.ds-educaui [data-slot="input"], html.ds-educaui [data-slot="textarea"], html.ds-educaui [data-slot="select-trigger"] { border-radius: 0.5rem; }
+html.ds-educaui [data-slot="input"].h-8, html.ds-educaui [data-slot="select-trigger"].h-8 { height: 2.25rem; }
+html.ds-educaui [data-slot="button"] { font-weight: 500; }
+/* Outlined (Figma): rótulo em Primary forte (#001EB8); ícone de 18px nos tamanhos md e lg. */
+html.ds-educaui [data-slot="button"].text-primary:not(:disabled):not(.bg-primary) { color: var(--primary-strong); }
+html.ds-educaui [data-slot="button"]:is(.h-8, .h-12, .size-8, .size-9) svg:not([class*="size-"]) { width: 1.125rem; height: 1.125rem; }
+/* Botão desabilitado (Figma): fundo On Surface a 12% e texto a 38%, sem reduzir a opacidade do botão inteiro. */
+html.ds-educaui [data-slot="button"]:disabled { opacity: 1; color: rgb(21 22 31 / 0.38); }
+html.ds-educaui [data-slot="button"].bg-primary:disabled, html.ds-educaui [data-slot="button"].bg-destructive:disabled { background-color: rgb(26 27 35 / 0.12); }
+html.ds-educaui.dark [data-slot="button"]:disabled { color: rgb(248 250 252 / 0.38); }
+html.ds-educaui.dark [data-slot="button"].bg-primary:disabled, html.ds-educaui.dark [data-slot="button"].bg-destructive:disabled { background-color: rgb(248 250 252 / 0.12); }
+/* Switch (Figma): trilho 52x32 em pílula. Ligado: Primary, marcador branco de 24px. Desligado: Surface Container Highest com contorno Outline 2px e marcador de 16px. */
+html.ds-educaui [data-slot="switch"][data-size="default"] { width: 3.25rem; height: 2rem; border: 2px solid transparent; }
+html.ds-educaui [data-slot="switch"][data-unchecked] { background-color: #E1E3E5; border-color: var(--outline); }
+html.ds-educaui [data-slot="switch"][data-checked] { background-color: var(--primary); }
+html.ds-educaui [data-slot="switch"][data-size="default"] [data-slot="switch-thumb"] { width: 1.5rem; height: 1.5rem; margin-left: 0.25rem; translate: 0 0; transition: translate .15s, width .15s, height .15s, background-color .15s; }
+html.ds-educaui [data-slot="switch"][data-size="default"] [data-slot="switch-thumb"][data-checked] { translate: 1.125rem 0; background-color: #FFFFFF; }
+html.ds-educaui [data-slot="switch"][data-size="default"] [data-slot="switch-thumb"][data-unchecked] { width: 1rem; height: 1rem; margin-left: 0.375rem; background-color: var(--outline); }
+html.ds-educaui [data-slot="switch"][data-disabled] { opacity: 0.38; }
+html.ds-educaui.dark [data-slot="switch"][data-unchecked] { background-color: #484646; }
+/* Search (Figma: Search bar): pílula de 28px de raio, fundo Surface Container High, sem contorno. */
+html.ds-educaui :not([data-slot="input-shell"]) > [data-slot="input"][type="search"] { border-radius: 1.75rem; background-color: #EAEFF3; border-color: transparent; }
+html.ds-educaui :not([data-slot="input-shell"]) > [data-slot="input"][type="search"]:hover:not(:disabled):not(:focus-visible):not([aria-invalid="true"]) { border-color: transparent; }
+html.ds-educaui.dark :not([data-slot="input-shell"]) > [data-slot="input"][type="search"] { background-color: #313030; }
+/* Campos de texto (Figma: Text field outlined): hover escurece a borda (On Surface), foco na cor primária com 2px. */
+html.ds-educaui :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]):hover:not(:disabled):not(:focus-visible):not([aria-invalid="true"]) { border-color: var(--foreground); }
+html.ds-educaui :is([data-slot="input"], [data-slot="textarea"]):focus-visible { box-shadow: 0 0 0 1px var(--primary); }
+/* Tabela: cabeçalho discreto, linhas respirando */
+/* Títulos em neutral-950, textos de apoio slate */
+html.ds-educaui h1, html.ds-educaui h2, html.ds-educaui h3, html.ds-educaui [data-slot="card-title"] { color: #15161F; letter-spacing: -0.01em; }
+/* Links sublinhados na cor secundária (azul SENAI) */
+html.ds-educaui a.underline { color: #1932D4; text-decoration-color: rgb(25 50 212 / 0.35); }
+/* Badges de identificador (secondary, mono) em azul suave */
+html.ds-educaui .font-mono.bg-secondary { font-weight: 600; letter-spacing: 0; }
+/* Tudo que é clicável mostra a mãozinha (botões, links, gatilhos de select/menu) */
+html.ds-educaui :is(button, [role="button"], [role="option"], [role="menuitem"], [role="tab"], [role="combobox"], summary, label[for], a[href]):not(:disabled):not([aria-disabled="true"]):not([data-disabled]) { cursor: pointer; }
+/* ── Tabelas (todas): card branco arredondado, cabeçalho cinza padrão, cor sim/cor não, hover na linha toda, compactas ── */
+html.ds-educaui [data-slot="data-table"] { border-radius: 0.75rem; border-color: #E1E7F8; background: #FFFFFF; }
+html.ds-educaui [data-slot="data-table"] [data-slot="table-container"] { border: 0; background: transparent; box-shadow: none; }
+html.ds-educaui [data-slot="table-header"] { background: #E1E7F8; }
+html.ds-educaui [data-slot="table-header"] [data-slot="table-row"] { border-bottom: 1px solid #E1E7F8; }
+html.ds-educaui [data-slot="table-head"] {
+    height: 3rem; padding-inline: 0.75rem; background: #E1E7F8 !important; box-shadow: none !important;
+    color: #444655; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.01em;
+}
+html.ds-educaui [data-slot="table-head"].bg-red-100 { background: #FFEBEB !important; color: #900303; }
+html.ds-educaui [data-slot="table-body"] [data-slot="table-row"] { border-color: #EDEFF1; transition: background-color .15s; }
+html.ds-educaui [data-slot="table-body"] [data-slot="table-row"]:last-child { border-bottom: 0; }
+html.ds-educaui [data-slot="table-body"] [data-slot="table-row"]:nth-child(even),
+html.ds-educaui [data-slot="table-body"] [data-slot="table-row"]:nth-child(even) [data-slot="table-cell"].sticky { background-color: #F8FAFC; }
+html.ds-educaui [data-slot="table-body"] [data-slot="table-row"]:nth-child(odd) [data-slot="table-cell"].sticky { background-color: #FFFFFF; }
+html.ds-educaui [data-slot="table-body"] [data-slot="table-row"]:hover,
+html.ds-educaui [data-slot="table-body"] [data-slot="table-row"]:hover [data-slot="table-cell"],
+html.ds-educaui [data-slot="table-body"] [data-slot="table-row"][data-foco],
+html.ds-educaui [data-slot="table-body"] [data-slot="table-row"][data-foco] [data-slot="table-cell"],
+/* coluna fixa (Ações) acende junto com a linha */
+html.ds-educaui [data-slot="table-body"] [data-slot="table-row"]:hover [data-slot="table-cell"].sticky,
+html.ds-educaui [data-slot="table-body"] [data-slot="table-row"][data-foco] [data-slot="table-cell"].sticky { background-color: #E1E7F8; }
+html.ds-educaui [data-slot="table-cell"] { height: 2.5rem; padding-inline: 0.75rem; color: #444655; font-size: 0.875rem; }
+html.ds-educaui [data-slot="table-body"] [data-slot="table-cell"]:first-child { color: #15161F; font-weight: 600; }
+html.ds-educaui [data-slot="table-cell"].sticky, html.ds-educaui [data-slot="table-head"].sticky { box-shadow: none !important; }
+/* Ações da linha: ícones soltos, com fundo só no hover */
+html.ds-educaui [data-slot="table-cell"] [data-slot="button"] { border-color: transparent; background: transparent; color: #1932D4; border-radius: 9999px; }
+html.ds-educaui [data-slot="table-cell"] [data-slot="button"]:hover { background: #E1E7F8; color: #0D2ACF; }
+/* Botão com texto na linha (3º nível: depois do principal e do outline com ícone na cor principal): só contorno, cor neutra */
+html.ds-educaui [data-slot="table-cell"] [data-slot="button"]:not([aria-label]) { border-color: #E1E7F8; background: #FFFFFF; color: #444655; border-radius: 9999px; }
+html.ds-educaui [data-slot="table-cell"] [data-slot="button"]:not([aria-label]):hover { background: #F2F4F6; color: #15161F; }
+/* Menu lateral: ícones em neutro mais claro que o texto; no item ativo, cor primária */
+html.ds-educaui [data-slot="sidebar-menu-button"] { color: #444655; }
+html.ds-educaui [data-slot="sidebar-menu-button"] > svg { color: #757687; }
+html.ds-educaui [data-slot="sidebar-menu-button"][data-active] > svg { color: #1932D4; }
+/* Menu lateral sem cor (estilo Monday): some no fundo da página, sem borda; item ativo em cartão branco */
+html.ds-educaui [data-slot="sidebar-container"] { padding: 0.75rem 0 0.75rem 0.75rem; }
+html.ds-educaui [data-variant="floating"] [data-slot="sidebar-inner"],
+html.ds-educaui [data-slot="sidebar-inner"] { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+html.ds-educaui [data-slot="sidebar-footer"] { border-top: 0; }
+html.ds-educaui [data-slot="sidebar-menu-button"] { height: 2.5rem; padding-inline: 0.75rem; color: #15161F; }
+html.ds-educaui [data-slot="sidebar-menu-button"]:hover { background: rgb(255 255 255 / 0.6); }
+/* Item ativo sem preenchimento: só texto e ícone na cor principal */
+html.ds-educaui [data-slot="sidebar-menu-button"][data-active] {
+    background: transparent; color: #0D2ACF; font-weight: 600; box-shadow: none;
+}
+html.ds-educaui [data-slot="sidebar-menu-button"][data-active] > svg { color: #1932D4; }
+/* Botão de abrir/fechar o menu na mesma cor dos ícones do menu */
+html.ds-educaui [data-slot="sidebar-trigger"] { color: #757687; }
+html.ds-educaui [data-slot="sidebar-trigger"]:hover { color: #15161F; background: rgb(255 255 255 / 0.7); }
+/* ── Ajustes de legibilidade ── */
+/* Modais, side navs e menus flutuantes: fundo sólido (sem transparência/blur) */
+html.ds-educaui [data-slot="sheet-content"],
+html.ds-educaui [data-slot="dialog-content"],
+html.ds-educaui [data-slot="select-content"],
+html.ds-educaui [data-slot="dropdown-menu-content"] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+/* Fundos (Figma): modal branco; sheet em Surface (#F8FAFC); menu e lista de seleção em Surface Container (#EDEFF1), raio 4px, elevação 2. */
+html.ds-educaui [data-slot="dialog-content"] { background-color: #FFFFFF !important; }
+html.ds-educaui [data-slot="sheet-content"] { background-color: #F8FAFC !important; }
+html.ds-educaui :is([data-slot="select-content"], [data-slot="dropdown-menu-content"]) {
+    background-color: #EDEFF1 !important; border-radius: 0.25rem; padding-block: 0.5rem;
+    box-shadow: 0 2px 6px 2px rgb(0 0 0 / 0.15), 0 1px 2px 0 rgb(0 0 0 / 0.3);
+}
+html.ds-educaui :is([data-slot="dropdown-menu-item"], [data-slot="dropdown-menu-checkbox-item"], [data-slot="dropdown-menu-radio-item"], [data-slot="select-item"]) { border-radius: 0; padding-inline: 0.75rem; }
+/* Tags de status: contorno no tom, para não "sumir" sobre fundos coloridos/cinza */
+html.ds-educaui [data-tone] { box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06); }
+html.ds-educaui [data-tone="green"] { box-shadow: inset 0 0 0 1px #B4EBB7; }
+html.ds-educaui [data-tone="blue"] { box-shadow: inset 0 0 0 1px #B3D9F7; }
+html.ds-educaui [data-tone="orange"] { box-shadow: inset 0 0 0 1px #F7D2A6; }
+html.ds-educaui [data-tone="red"] { box-shadow: inset 0 0 0 1px #F5C2C2; }
+html.ds-educaui [data-tone="gray"] { box-shadow: inset 0 0 0 1px #E1E7F8; }
+/* Ícones das ações da tabela sempre na cor principal */
+html.ds-educaui [data-slot="table-cell"] button[aria-label]:not(:disabled) { color: #1932D4; }
+/* Ícones de copiar (e-mail, telefone, nº em badge): sempre neutros, mesmo dentro das células */
+html.ds-educaui [data-slot="table-cell"] button[data-copiar][data-copiar]:not(:disabled), html.ds-educaui [data-acoes] button[data-copiar][data-copiar]:not(:disabled) { color: #757687; border-color: transparent; background: transparent; }
+html.ds-educaui [data-slot="table-cell"] button[data-copiar][data-copiar]:not(:disabled):hover, html.ds-educaui [data-acoes] button[data-copiar][data-copiar]:not(:disabled):hover { color: #15161F; background: #EDEFF1; }
+html.ds-educaui [data-slot="table-cell"] button[aria-label]:not(:disabled) svg { color: inherit; }
+/* Sem versão responsiva: largura mínima de desktop; em janelas menores, rola na horizontal. */
+html.ds-educaui body { min-width: 1280px; }
+/* Modo mobile (casca → Mobile): sem largura mínima de desktop. Demais regras no bloco "Modo Mobile" no fim do arquivo. */
+html.ds-educaui.ds-mobile body { min-width: 0; }
+html.ds-educaui:has(.design-system-page) body { min-width: 0; }
+/* Abas (padrão): trilho branco com borda; aba ativa em azul suave, como o item ativo do menu */
+/* Abas primárias: pílula cinza clara; a ativa "sobe" (branco, borda fina e sombra leve); ícone opcional antes do texto. */
+/* Abas (Figma: Tabs, estilo M3): altura 48px, fundo transparente com linha de base Outline Variant, rótulo Medium 14px.
+   Ativa: texto e indicador na cor primária (3px nas primárias, 2px nas secundárias `line`). Inativa: On Surface Variant. Hover: camada primária a 8%. */
+html.ds-educaui [data-slot="tabs-list"] { height: 3rem; padding: 0; gap: 0; background: transparent; border: 0; border-bottom: 1px solid var(--outline-variant); border-radius: 0; }
+html.ds-educaui [data-slot="tabs-list"] [data-slot="tabs-trigger"] { height: 100%; padding-inline: 1rem; gap: 0.5rem; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--on-surface-variant); font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+html.ds-educaui [data-slot="tabs-list"] [data-slot="tabs-trigger"]:hover:not([data-active]) { background: rgb(25 50 212 / 0.08); color: var(--foreground); }
+html.ds-educaui [data-slot="tabs-list"] [data-slot="tabs-trigger"][data-active] { background: transparent; color: var(--primary); border-color: transparent; box-shadow: none; }
+html.ds-educaui [data-slot="tabs-list"] [data-slot="tabs-trigger"]::after { inset-inline: 0; bottom: 0; height: 2px; background: var(--primary); }
+html.ds-educaui [data-slot="tabs-list"][data-variant="default"] [data-slot="tabs-trigger"]::after { height: 3px; border-radius: 3px 3px 0 0; }
+html.ds-educaui [data-slot="tabs-list"] [data-slot="tabs-trigger"][data-active]::after { opacity: 1; }
+/* Campos nunca transparentes sobre o fundo da página: sempre fundo branco */
+html.ds-educaui [data-slot="input"], html.ds-educaui [data-slot="textarea"], html.ds-educaui [data-slot="select-trigger"] { background-color: #FFFFFF; }
+/* Coluna de Ações (célula fixa à direita): todos os botões iguais — contorno neutro, ícone e texto na cor principal */
+/* (seletor por button/a: o tooltip troca o data-slot dos botões habilitados) */
+html.ds-educaui [data-acoes] :is(button, a),
+html.ds-educaui [data-slot="table-cell"].sticky :is(button, a) { border-color: #E1E7F8; background: #FFFFFF; color: #1932D4; border-radius: 9999px; }
+html.ds-educaui [data-acoes] :is(button, a):hover,
+html.ds-educaui [data-slot="table-cell"].sticky :is(button, a):hover { background: #E1E7F8; color: #0D2ACF; }
+/* Identificadores em badge (nº de proposta, turma, TAA, versão…): sempre neutros, nunca azul */
+html.ds-educaui span.bg-secondary:not([data-tone]) { background-color: #EDEFF1; color: #444655; border-color: transparent; }
+/* Itens da árvore: ícone logo depois do cotovelo da linha (sem o respiro à esquerda do botão) */
+html.ds-educaui .menu-arvore [data-slot="sidebar-menu-button"] { padding-left: 0.25rem; }
+/* Escala de espaçamento do protótipo (ritmo de 4/8px, estilo Airbnb): 4 · 8 · 12 · 16 · 24 · 32 · 48.
+   Valores fora da escala são arredondados para o degrau mais próximo. */
+html.ds-educaui .gap-0\.5, html.ds-educaui .gap-1 { gap: 0.25rem; }
+html.ds-educaui .gap-1\.5 { gap: 0.5rem; }
+html.ds-educaui .gap-2\.5 { gap: 0.75rem; }
+html.ds-educaui .gap-5 { gap: 1.5rem; }
+html.ds-educaui .gap-x-5 { column-gap: 1.5rem; }
+html.ds-educaui .gap-y-5 { row-gap: 1.5rem; }
+html.ds-educaui .space-y-0\.5 > :not(:last-child), html.ds-educaui .space-y-1 > :not(:last-child) { margin-block-end: 0.25rem; }
+html.ds-educaui .space-y-1\.5 > :not(:last-child) { margin-block-end: 0.5rem; }
+html.ds-educaui .space-y-5 > :not(:last-child) { margin-block-end: 1.5rem; }
+html.ds-educaui .py-2\.5 { padding-block: 0.75rem; }
+html.ds-educaui .px-2\.5 { padding-inline: 0.75rem; }
+html.ds-educaui .p-5 { padding: 1.5rem; }
+html.ds-educaui .px-5 { padding-inline: 1.5rem; }
+html.ds-educaui .py-5 { padding-block: 1.5rem; }
+/* Containers: cabeçalho, corpo e rodapé de sheets/dialogs e cards com o mesmo respiro (24px). */
+html.ds-educaui [data-slot="sheet-header"], html.ds-educaui [data-slot="sheet-footer"],
+html.ds-educaui [data-slot="card-header"], html.ds-educaui [data-slot="card-content"], html.ds-educaui [data-slot="card-footer"] { padding-inline: 1.5rem; }
+/* Formulários: 32px entre seções/blocos de um formulário. */
+html.ds-educaui [data-slot="sheet-content"] :is(.space-y-6, .space-y-8) > :not(:last-child),
+html.ds-educaui [data-slot="dialog-content"] :is(.space-y-6, .space-y-8) > :not(:last-child) { margin-block-end: 2rem; }
+/* Leitura leve (estilo Airbnb): menos peso e contraste nos elementos de apoio, mais respiro nas linhas. */
+html.ds-educaui body { line-height: 1.5; -webkit-font-smoothing: antialiased; }
+html.ds-educaui :is(.font-bold, h1, h2, h3) { font-weight: 600; }
+html.ds-educaui [data-slot="card"], html.ds-educaui [data-slot="input"], html.ds-educaui [data-slot="select-trigger"], html.ds-educaui [data-slot="textarea"] { border-color: #E1E7F8; }
+html.ds-educaui [data-slot="card"] { box-shadow: none; }
+html.ds-educaui [data-slot="separator"], html.ds-educaui [data-slot="table-row"] { border-color: #EDEFF1; }
+html.ds-educaui [data-slot="table-head"] { font-weight: 600; color: #444655; font-size: 0.75rem; }
+html.ds-educaui [data-slot="table-cell"] { padding-block: 0.375rem; }
+html.ds-educaui .text-muted-foreground { color: #444655; }
+/* Telas densas com mais respiro: dentro do conteúdo das telas e de sheets/dialogs, cada degrau sobe um nível
+   (12→16, 16→24, 24→32) e os blocos principais da página ficam a 20px (margens da página reduzidas à metade). Topbar e menu lateral não mudam. */
+html.ds-educaui [data-screen-content] { padding-inline: 0.25rem; }
+@media (min-width: 768px) { html.ds-educaui [data-screen-content] { padding-inline: 0.5rem; } }
+html.ds-educaui [data-screen-content] > * > :not(:last-child), html.ds-educaui [data-screen-content].space-y-6 > :not(:last-child) { margin-block-end: 1.25rem; }
+/* cartões de indicador dentro de uma grade nunca ganham a margem entre blocos (ficariam desalinhados) */
+html.ds-educaui [data-component="stat-card"] { margin-block-end: 0 !important; }
+html.ds-educaui :is([data-screen-content], [data-slot="sheet-content"], [data-slot="dialog-content"]) {
+  & .gap-3 { gap: 1rem; } & .gap-x-3 { column-gap: 1rem; } & .gap-y-3 { row-gap: 1rem; }
+  & .gap-4 { gap: 1.5rem; } & .gap-x-4 { column-gap: 1.5rem; } & .gap-y-4 { row-gap: 1.5rem; }
+  & .gap-6 { gap: 2rem; } & .gap-x-6 { column-gap: 2rem; }
+  & .space-y-3 > :not(:last-child) { margin-block-end: 1rem; }
+  & .space-y-4 > :not(:last-child) { margin-block-end: 1.5rem; }
+  & .space-y-6 > :not(:last-child) { margin-block-end: 2rem; }
+  & .p-4 { padding: 1.25rem; }
+  & [data-slot="card"] { --card-spacing: 1.5rem; }
+  & [data-slot="table-cell"]:first-child, & [data-slot="table-head"]:first-child { padding-left: 1rem; }
+}
+/* Áreas e blocos (cards, painéis, divs): bordas arredondadas pela metade. Botões, campos e pílulas não mudam. */
+html.ds-educaui .rounded-xl { border-radius: 0.5rem; }
+html.ds-educaui .rounded-2xl { border-radius: 0.625rem; }
+html.ds-educaui .rounded-3xl { border-radius: 0.75rem; }
+html.ds-educaui .rounded-\[1\.25rem\] { border-radius: 0.625rem; }
+html.ds-educaui .rounded-\[1rem\] { border-radius: 0.5rem; }
+html.ds-educaui [data-sonner-toast] {
+  --toast-cor: #6DDA72;
+  position: relative; overflow: hidden; align-items: center; gap: 0.75rem;
+  padding: 0.875rem 2.5rem 1rem 1rem; border: 0; border-radius: 0.25rem;
+  background: #313030; color: #F2F4F6; font-size: 0.875rem;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 4px 8px 3px rgb(0 0 0 / 0.15);
+}
+html.ds-educaui [data-sonner-toast][data-type="error"] { --toast-cor: #FF6262; }
+html.ds-educaui [data-sonner-toast][data-type="warning"] { --toast-cor: #FFAD51; }
+html.ds-educaui [data-sonner-toast][data-type="info"] { --toast-cor: #54B3FF; }
+html.ds-educaui [data-sonner-toast] [data-icon] { width: 1.5rem; height: 1.5rem; margin: 0; flex: none; align-items: center; justify-content: center; background: transparent; color: var(--toast-cor); }
+html.ds-educaui [data-sonner-toast] [data-title] { font-weight: 500; color: #F2F4F6; }
+html.ds-educaui [data-sonner-toast] [data-description] { color: #D9DBDC; font-size: 0.8125rem; }
+html.ds-educaui [data-sonner-toast] [data-button] { background: transparent; color: #C0C6FE; font-weight: 500; }
+html.ds-educaui [data-sonner-toast] [data-close-button] { position: absolute; top: 50%; right: 0.5rem; left: auto; transform: translateY(-50%); width: 1.5rem; height: 1.5rem; border: 0; background: transparent; color: #F2F4F6; }
+html.ds-educaui [data-sonner-toast] [data-close-button]:hover { background: rgb(242 244 246 / 0.12); color: #F2F4F6; }
+html.ds-educaui [data-sonner-toast]::after {
+  content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 3px; transform-origin: left center;
+  background: var(--toast-cor); animation: toast-progresso 5s linear forwards;
+}
+html.ds-educaui [data-sonner-toast][data-type="loading"]::after { display: none; }
+html.ds-educaui [data-sonner-toaster]:hover [data-sonner-toast]::after { animation-play-state: paused; }
+/* ══ Tema escuro do protótipo (html.ds-educaui.dark): troca os tokens e as cores fixas do DS por equivalentes escuros ══ */
+html.ds-educaui.dark {
+    color-scheme: dark;
+    --background: #121010; --foreground: #F8FAFC;
+    --card: #242429; --card-foreground: #F8FAFC;
+    --popover: #242429; --popover-foreground: #F8FAFC;
+    --primary: #1932D4; --primary-foreground: #FFFFFF;
+    --secondary: #313030; --secondary-foreground: #F8FAFC;
+    --muted: #313030; --muted-foreground: #ABAAB4;
+    --accent: #00117D; --accent-foreground: #C0C6FE;
+    --destructive: #FF6262;
+    --border: #444655; --input: #444655; --ring: #98A4FF;
+    --outline: #D9DBDC; --outline-variant: #444655; --on-surface-variant: #ABAAB4; --primary-strong: #C0C6FE; --primary-container: #0D2ACF;
+    --info: #54B3FF; --info-container: #003C6B; --on-info-container: #D6EDFF;
+    --success: #6DDA72; --success-container: #1D5620; --on-success-container: #D0FFD2;
+    --warning: #FFAD51; --warning-container: #773F00; --on-warning-container: #FFE8CD;
+    --error-container: #4C0000; --on-error-container: #FFEBEB;
+    --sidebar: #121010; --sidebar-foreground: #F8FAFC; --sidebar-border: #444655;
+    --sidebar-accent: #00117D; --sidebar-accent-foreground: #C0C6FE;
+    --ds-ink: #F8FAFC; --ds-contorno: #757687; --ds-divisoria: #444655; --ds-linha: #313030; --ds-apoio: #ABAAB4; --ds-superficie: #1B1A1C;
+}
+html.ds-educaui.dark body, html.ds-educaui.dark [data-slot="sidebar-wrapper"] { background: #121010; color: #F8FAFC; }
+html.ds-educaui.dark [data-slot="card"], html.ds-educaui.dark [data-slot="table-container"], html.ds-educaui.dark [data-slot="sidebar-inner"] { background-color: #242429; border-color: #444655; }
+html.ds-educaui.dark [data-slot="sheet-content"], html.ds-educaui.dark [data-slot="dialog-content"], html.ds-educaui.dark [data-slot="select-content"], html.ds-educaui.dark [data-slot="dropdown-menu-content"], html.ds-educaui.dark [data-slot="popover-content"] { background-color: #242429 !important; color: #F8FAFC; box-shadow: 0 12px 40px rgb(0 0 0 / 0.5); }
+html.ds-educaui.dark [data-slot="sheet-overlay"], html.ds-educaui.dark [data-slot="dialog-overlay"] { background-color: rgb(0 0 0 / 0.55); }
+html.ds-educaui.dark [data-slot="sheet-overlay"][data-lateral] { background-color: transparent; }
+html.ds-educaui.dark h1, html.ds-educaui.dark h2, html.ds-educaui.dark h3, html.ds-educaui.dark [data-slot="card-title"] { color: #F8FAFC; }
+html.ds-educaui.dark .text-muted-foreground { color: #ABAAB4; }
+html.ds-educaui.dark a.underline { color: #C0C6FE; text-decoration-color: rgb(192 198 254 / 0.4); }
+html.ds-educaui.dark [data-slot="separator"], html.ds-educaui.dark [data-slot="table-row"] { border-color: #313030; }
+html.ds-educaui.dark [data-slot="card"], html.ds-educaui.dark [data-slot="input"], html.ds-educaui.dark [data-slot="select-trigger"], html.ds-educaui.dark [data-slot="textarea"] { border-color: #444655; }
+/* campos */
+html.ds-educaui.dark [data-slot="input"], html.ds-educaui.dark [data-slot="textarea"], html.ds-educaui.dark [data-slot="select-trigger"] { background-color: #242429; color: #F8FAFC; }
+html.ds-educaui.dark input:disabled, html.ds-educaui.dark textarea:disabled { background-color: #313030; color: #757687; }
+/* tabelas */
+html.ds-educaui.dark [data-slot="data-table"] { border-color: #444655; background: #242429; }
+html.ds-educaui.dark [data-slot="table-header"] { background: #313030; }
+html.ds-educaui.dark [data-slot="table-header"] [data-slot="table-row"] { border-bottom-color: #444655; }
+html.ds-educaui.dark [data-slot="table-head"] { background: #313030 !important; color: #D9DBDC; }
+html.ds-educaui.dark [data-slot="table-head"].bg-red-100 { background: #4A1D1D !important; color: #FCA5A5; }
+html.ds-educaui.dark [data-slot="table-body"] [data-slot="table-row"] { border-color: #313030; }
+html.ds-educaui.dark [data-slot="table-body"] [data-slot="table-row"]:nth-child(even), html.ds-educaui.dark [data-slot="table-body"] [data-slot="table-row"]:nth-child(even) [data-slot="table-cell"].sticky { background-color: #2B2B2E; }
+html.ds-educaui.dark [data-slot="table-body"] [data-slot="table-row"]:nth-child(odd) [data-slot="table-cell"].sticky { background-color: #242429; }
+html.ds-educaui.dark [data-slot="table-body"] [data-slot="table-row"]:hover, html.ds-educaui.dark [data-slot="table-body"] [data-slot="table-row"]:hover [data-slot="table-cell"], html.ds-educaui.dark [data-slot="table-body"] [data-slot="table-row"][data-foco], html.ds-educaui.dark [data-slot="table-body"] [data-slot="table-row"][data-foco] [data-slot="table-cell"], html.ds-educaui.dark [data-slot="table-body"] [data-slot="table-row"]:hover [data-slot="table-cell"].sticky, html.ds-educaui.dark [data-slot="table-body"] [data-slot="table-row"][data-foco] [data-slot="table-cell"].sticky { background-color: #00117D; }
+html.ds-educaui.dark [data-slot="table-cell"] { color: #D9DBDC; }
+html.ds-educaui.dark [data-slot="table-body"] [data-slot="table-cell"]:first-child { color: #F8FAFC; }
+html.ds-educaui.dark [data-slot="table-cell"] [data-slot="button"]:hover { background: #00117D; color: #C0C6FE; }
+html.ds-educaui.dark [data-slot="table-cell"] [data-slot="button"]:not([aria-label]) { border-color: #444655; background: #242429; color: #D9DBDC; }
+html.ds-educaui.dark [data-slot="table-cell"] [data-slot="button"]:not([aria-label]):hover { background: #313030; color: #F8FAFC; }
+html.ds-educaui.dark [data-acoes] :is(button, a), html.ds-educaui.dark [data-slot="table-cell"].sticky :is(button, a) { border-color: #444655; background: #242429; color: #98A4FF; }
+html.ds-educaui.dark [data-acoes] :is(button, a):hover, html.ds-educaui.dark [data-slot="table-cell"].sticky :is(button, a):hover { background: #00117D; color: #C0C6FE; }
+html.ds-educaui.dark [data-slot="table-cell"] button[aria-label]:not(:disabled) { color: #98A4FF; }
+html.ds-educaui.dark [data-slot="table-cell"] button[data-copiar][data-copiar]:not(:disabled), html.ds-educaui.dark [data-acoes] button[data-copiar][data-copiar]:not(:disabled) { color: #ABAAB4; }
+html.ds-educaui.dark span.bg-secondary:not([data-tone]) { background-color: #313030; color: #D9DBDC; }
+/* tags de status */
+html.ds-educaui.dark [data-tone] { color: #D9DBDC; }
+html.ds-educaui.dark [data-tone="green"] { background-color: #1D5620; color: #6DDA72; box-shadow: inset 0 0 0 1px #2F7A33; }
+html.ds-educaui.dark [data-tone="blue"] { background-color: #003C6B; color: #54B3FF; box-shadow: inset 0 0 0 1px #0A5C9C; }
+html.ds-educaui.dark [data-tone="orange"] { background-color: #773F00; color: #FFAD51; box-shadow: inset 0 0 0 1px #9A5200; }
+html.ds-educaui.dark [data-tone="red"] { background-color: #4C0000; color: #FFEBEB; box-shadow: inset 0 0 0 1px #7A1F1F; }
+html.ds-educaui.dark [data-tone="gray"] { background-color: #313030; color: #ABAAB4; box-shadow: inset 0 0 0 1px #444655; }
+/* menu lateral e abas */
+html.ds-educaui.dark [data-slot="sidebar-menu-button"] { color: #D9DBDC; }
+html.ds-educaui.dark [data-slot="sidebar-menu-button"] > svg { color: #8B8B97; }
+html.ds-educaui.dark [data-slot="sidebar-menu-button"]:hover { background: rgb(255 255 255 / 0.06); }
+html.ds-educaui.dark [data-slot="sidebar-menu-button"][data-active] { color: #C0C6FE; }
+html.ds-educaui.dark [data-slot="sidebar-menu-button"][data-active] > svg { color: #98A4FF; }
+html.ds-educaui.dark [data-slot="sidebar-trigger"] { color: #8B8B97; }
+html.ds-educaui.dark [data-slot="sidebar-trigger"]:hover { color: #F8FAFC; background: rgb(255 255 255 / 0.08); }
+html.ds-educaui.dark .menu-arvore > li::before, html.ds-educaui.dark .menu-arvore > li:not(:last-child)::after { border-color: #444655; }
+html.ds-educaui.dark [data-slot="tabs-list"] [data-slot="tabs-trigger"]:hover:not([data-active]) { background: rgb(192 198 254 / 0.08); color: #F8FAFC; }
+html.ds-educaui.dark [data-slot="tabs-list"] [data-slot="tabs-trigger"][data-active] { color: #C0C6FE; }
+html.ds-educaui.dark [data-slot="tabs-list"] [data-slot="tabs-trigger"]::after { background: #C0C6FE; }
+/* toasts (Snackbar no escuro: Inverse Surface claro) */
+html.ds-educaui.dark [data-sonner-toast] { --toast-cor: #27862C; background: #EAEFF3; color: #242429; }
+html.ds-educaui.dark [data-sonner-toast][data-type="error"] { --toast-cor: #D41F1F; }
+html.ds-educaui.dark [data-sonner-toast][data-type="warning"] { --toast-cor: #BB6401; }
+html.ds-educaui.dark [data-sonner-toast][data-type="info"] { --toast-cor: #107CD1; }
+html.ds-educaui.dark [data-sonner-toast] [data-title] { color: #242429; }
+html.ds-educaui.dark [data-sonner-toast] [data-description] { color: #444655; }
+html.ds-educaui.dark [data-sonner-toast] [data-button] { color: #1932D4; }
+html.ds-educaui.dark [data-sonner-toast] [data-close-button] { color: #242429; }
+html.ds-educaui.dark [data-sonner-toast] [data-close-button]:hover { background: rgb(36 36 41 / 0.12); color: #242429; }
+/* superfícies claras usadas direto nos componentes (avisos, destaques, fundos) */
+html.ds-educaui.dark .bg-white, html.ds-educaui.dark .bg-background { background-color: #242429; }
+html.ds-educaui.dark .bg-amber-50, html.ds-educaui.dark .bg-yellow-50 { background-color: #3A2E12; }
+html.ds-educaui.dark .bg-amber-100 { background-color: #4A3A14; }
+html.ds-educaui.dark .bg-emerald-50, html.ds-educaui.dark .bg-green-50 { background-color: #1D5620; }
+html.ds-educaui.dark .bg-emerald-100 { background-color: #174536; }
+html.ds-educaui.dark .bg-red-50 { background-color: #4C0000; }
+html.ds-educaui.dark .bg-red-100 { background-color: #4A1D1D; }
+html.ds-educaui.dark .bg-sky-50, html.ds-educaui.dark .bg-blue-50 { background-color: #003C6B; }
+html.ds-educaui.dark .bg-sky-100, html.ds-educaui.dark .bg-blue-100 { background-color: #1B3560; }
+html.ds-educaui.dark .bg-violet-100 { background-color: #2E2150; }
+html.ds-educaui.dark .bg-orange-50 { background-color: #773F00; }
+html.ds-educaui.dark .text-amber-900, html.ds-educaui.dark .text-amber-800 { color: #FCD9A0; }
+html.ds-educaui.dark .text-emerald-900, html.ds-educaui.dark .text-emerald-800, html.ds-educaui.dark .text-emerald-700 { color: #86E5C0; }
+html.ds-educaui.dark .text-red-900, html.ds-educaui.dark .text-red-800, html.ds-educaui.dark .text-red-700 { color: #FFEBEB; }
+html.ds-educaui.dark .text-sky-800, html.ds-educaui.dark .text-blue-800 { color: #54B3FF; }
+html.ds-educaui.dark .text-violet-800 { color: #C4B5FD; }
+html.ds-educaui.dark .border-amber-200, html.ds-educaui.dark .border-amber-300 { border-color: #6A5320; }
+html.ds-educaui.dark .border-emerald-200 { border-color: #2F7A33; }
+html.ds-educaui.dark .border-red-200 { border-color: #7A1F1F; }
+html.ds-educaui.dark .text-black { color: #F8FAFC; }
+html.ds-educaui.dark .bg-\[\#EAEEF0\] { background-color: #313030; }
+html.ds-educaui.dark .bg-\[\#E6EAEC\] { background-color: #313030; }
+html.ds-educaui.dark .hover\:bg-\[\#FFEDE3\]:hover { background-color: #00117D; }
+html.ds-educaui.dark .bg-\[\#E9ECEE\], html.ds-educaui.dark .hover\:bg-\[\#E9ECEE\]:hover, html.ds-educaui.dark .aria-expanded\:bg-\[\#E9ECEE\][aria-expanded="true"] { background-color: #313030; }
+html.ds-educaui.dark :is([data-slot="select-content"], [data-slot="dropdown-menu-content"]) { background-color: #313030 !important; }
+/* Tooltip simples (Figma: Plain Tooltip): Inverse Surface (#313030), raio 4px, padding 4px 8px, texto 12/16. No escuro o Inverse Surface é claro (#EAEFF3). */
+html.ds-educaui [data-slot="tooltip-content"] { background-color: #313030; color: #F2F4F6; border-radius: 0.25rem; padding: 0.25rem 0.5rem; font-size: 0.75rem; line-height: 1rem; }
+html.ds-educaui.dark [data-slot="tooltip-content"] { background-color: #EAEFF3; color: #242429; }
+/* Tabelas HTML simples (fora do DataTable): marcar com data-linhas ganha linhas separadas e hover com destaque (azul claro) na linha inteira */
+html.ds-educaui table[data-linhas] tbody tr { border-bottom: 1px solid #EDEFF1; transition: background-color .15s; }
+html.ds-educaui table[data-linhas] tbody tr:hover,
+html.ds-educaui table[data-linhas] tbody tr:hover > :is(td, th):not([rowspan]) { background-color: #E1E7F8 !important; }
+html.ds-educaui [data-slot="table-body"] [data-slot="table-row"][data-novo],
+html.ds-educaui [data-slot="table-body"] [data-slot="table-row"][data-novo] [data-slot="table-cell"] { background-color: #E1E7F8; animation: linha-nova 1.4s ease-in-out 4; }
+html.ds-educaui [data-slot="table-body"] [data-slot="table-row"][data-novo] [data-slot="table-cell"]:first-child { box-shadow: inset 4px 0 0 #1932D4; }

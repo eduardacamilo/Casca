@@ -9,12 +9,15 @@ import { PinLayer } from '@/annotations/pin-layer'
 import { Spotlight } from '@/journey/spotlight'
 import { KnowledgeLayer } from '@/knowledge/knowledge-layer'
 import './index.css'
+import '@/projetos/estilos'
+import './mobile.css'
 import App from './App.tsx'
 import Components from '@/pages/components'
 import { Toaster } from '@/components/ui/sonner'
 import { MobileDevice } from '@/components/wf/mobile-device'
 import { modoMobile } from '@/hooks/use-mobile'
 import { appProduct } from '@/projeto'
+import { designSystemAtivo } from '@/projetos/design-system-neutro'
 import { PrototypeViewer } from '@/journey/prototype-viewer'
 import { aparelhoReal, openPrototypeOnPhone } from '@/journey/phone-entry'
 import { modoApresentacao } from '@/journey/presentation-mode'
@@ -26,9 +29,10 @@ document.title = appProduct
 const isDesign = new URLSearchParams(location.search).has('design')
 // ?largura= sem ?frame: página de "Abrir protótipo" na resolução escolhida na casca (src/journey/prototype-viewer.tsx)
 const isViewer = !isFrame && !isDesign && Number(new URLSearchParams(location.search).get('largura')) >= 320
-// Design System EducaUI só no protótipo (classe ds-educaui no <html>); a casca fica com o visual anterior.
+// Design System do projeto ativo só no protótipo (classe no <html>, ex.: ds-educaui); sem ela, tema neutro.
+// A casca de jornadas fica com o visual próprio.
 if (isFrame) {
-  document.documentElement.classList.add('ds-educaui')
+  if (designSystemAtivo.classe) document.documentElement.classList.add(designSystemAtivo.classe)
   // Desktop: largura fixa (em telas menores, rola em vez de se reorganizar). Mobile (?mobile=1, escolhido na casca):
   // largura do aparelho, sem largura mínima; as telas usam as classes responsivas do Tailwind.
   const mobile = new URLSearchParams(location.search).has('mobile')

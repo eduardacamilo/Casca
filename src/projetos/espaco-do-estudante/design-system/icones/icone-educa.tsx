@@ -1,15 +1,15 @@
 import type { CSSProperties, HTMLAttributes } from 'react'
 import { cn } from '@/lib/utils'
 import type { Icone } from '@/components/icons'
-import { iconesEduca, type NomeEmoji, type NomeIconeEduca } from './icones-educa-catalogo'
+import { iconesEduca, type NomeEmoji, type NomeIconeEduca } from './catalogo'
 import { categoriasAgenda, type CategoriaAgenda } from './agenda-categorias'
 
 // Ícones próprios do EducaUI (Figma "EducaUI - Design System", página Ícones). Os ícones de interface são
 // Material Symbols e vêm de '@/components/icons'; aqui ficam os ícones desenhados no arquivo e os componentes
 // de ícone com fundo (Icon_Circle, Icon_Highlight, Landing_Icon e as categorias da Agenda Digital).
 
-const svgs = import.meta.glob<string>('/src/assets/icones/*.svg', { eager: true, query: '?raw', import: 'default' })
-const emojis = import.meta.glob<string>('/src/assets/emojis/*.svg', { eager: true, query: '?url', import: 'default' })
+const svgs = import.meta.glob<string>('./svg/*.svg', { eager: true, query: '?raw', import: 'default' })
+const emojis = import.meta.glob<string>('./emojis/*.svg', { eager: true, query: '?url', import: 'default' })
 const porNome = new Map<string, (typeof iconesEduca)[number]>(iconesEduca.map((item) => [item.nome, item]))
 
 type IconeEducaProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
@@ -23,7 +23,7 @@ type IconeEducaProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
 /** Ícone próprio do EducaUI. Os monocromáticos (redes, menu, Agenda Digital) usam a cor do texto (currentColor). */
 export function IconeEduca({ nome, tamanho, rotulo, className, style, ...props }: IconeEducaProps) {
   const item = porNome.get(nome)
-  const svg = svgs[`/src/assets/icones/${nome}.svg`]
+  const svg = svgs[`./svg/${nome}.svg`]
   if (!item || !svg) return null
   const escala = tamanho ? tamanho / Math.max(item.largura, item.altura) : 1
   return <span
@@ -40,7 +40,7 @@ export function IconeEduca({ nome, tamanho, rotulo, className, style, ...props }
 
 /** Emoji do EducaUI (Noto e ilustrações do arquivo), 16px no Figma. */
 export function Emoji({ nome, tamanho = 16, rotulo, className }: { nome: NomeEmoji; tamanho?: number; rotulo?: string; className?: string }) {
-  const src = emojis[`/src/assets/emojis/${nome}.svg`]
+  const src = emojis[`./emojis/${nome}.svg`]
   if (!src) return null
   return <img src={src} width={tamanho} height={tamanho} alt={rotulo ?? ''} aria-hidden={rotulo ? undefined : true} data-emoji={nome} className={cn('inline-block shrink-0', className)} />
 }

@@ -1,0 +1,46 @@
+/* Carregado por src/main.tsx depois de index.css e do Design System do projeto (src/projetos/estilos.ts). */
+/* ══ Modo Mobile (casca → Mobile: html.ds-mobile, tela de 360 x 800 dentro do iframe) ══
+   O iframe é a tela do aparelho: scroll, modais, folhas, teclado (MobileVirtualKeyboard) e alertas ficam dentro dele.
+   Áreas seguras: --safe-top (barra de status) e --safe-bottom (indicador de início), desenhadas por MobileDevice. */
+html.ds-mobile { --safe-top: 44px; --safe-bottom: 24px; -webkit-tap-highlight-color: transparent; }
+/* Celular de verdade (site aberto no aparelho): as áreas seguras vêm do próprio aparelho (notch e indicador de início). */
+html.ds-mobile.ds-aparelho-real { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); }
+html.ds-mobile body { overscroll-behavior: none; -webkit-font-smoothing: antialiased; }
+/* Rolagem de tela nativa: sem barra de rolagem de desktop */
+html.ds-mobile, html.ds-mobile * { scrollbar-width: none; }
+html.ds-mobile *::-webkit-scrollbar { display: none; }
+/* Toque: sem mãozinha nem atraso de toque; retorno imediato ao pressionar botões, links e cartões clicáveis */
+html.ds-mobile :is(button, a[href], [role="button"], [role="tab"], [role="menuitem"], [role="option"], summary, label[for]) { cursor: default; touch-action: manipulation; }
+html.ds-mobile :is(button, a[href], [role="button"], [role="tab"], [role="menuitem"], [role="option"]):not(:disabled):not([aria-disabled="true"]):not([data-disabled]) { transition-property: transform, translate, scale, background-color, color, border-color, box-shadow, opacity; transition-duration: 150ms; }
+html.ds-mobile :is(button, a[href], [role="button"], [role="tab"], [role="menuitem"], [role="option"]):not(:disabled):not([aria-disabled="true"]):not([data-disabled]):active { transform: scale(0.95); }
+/* Barra de status e indicador de início (cor conforme o fundo da tela) */
+html.ds-mobile [data-mobile-status-bar] { color: #000000; background-color: var(--cor-barra-status, var(--background)); transition: color 150ms, background-color 150ms; }
+html.ds-mobile[data-barra-status="clara"] [data-mobile-status-bar] { color: #FFFFFF; }
+html.ds-mobile [data-mobile-home-indicator] > span { background-color: rgb(21 22 31 / 0.85); }
+html.ds-mobile.dark [data-mobile-home-indicator] > span { background-color: rgb(248 250 252 / 0.85); }
+/* Telas do sistema (AppShell): a casca não tem cabeçalho de app no modo mobile; o conteúdo do projeto começa abaixo da
+   área segura da barra de status e termina acima da barra de abas. */
+html.ds-mobile [data-slot="sidebar-inset"] { padding-top: var(--safe-top); padding-bottom: calc(3.5rem + var(--safe-bottom)); }
+html.ds-mobile [data-slot="sheet-content"][data-mobile="true"] { padding-top: var(--safe-top); padding-bottom: var(--safe-bottom); }
+/* Modais viram folhas inferiores (bottom sheets): presas à base, cantos superiores de 16px, alça de arraste;
+   arrastar a alça para baixo fecha (MobileDevice). */
+@keyframes folha-subir { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes folha-descer { from { transform: translateY(0); } to { transform: translateY(100%); } }
+html.ds-mobile [data-slot="dialog-content"] {
+    top: auto !important; bottom: 0 !important; left: 0 !important; right: 0 !important;
+    translate: none !important; width: 100% !important; max-width: none !important;
+    max-height: calc(100dvh - var(--safe-top) - 8px) !important; overflow-y: auto;
+    border-radius: 1rem 1rem 0 0 !important; padding-top: 2rem !important; padding-bottom: calc(1rem + var(--safe-bottom)) !important;
+    animation: folha-subir 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both !important;
+}
+html.ds-mobile [data-slot="dialog-content"][data-closed] { animation: folha-descer 200ms ease-in both !important; }
+html.ds-mobile :is([data-slot="dialog-content"], [data-slot="sheet-content"][data-side="bottom"])::before {
+    content: ""; position: absolute; top: 0.5rem; left: 50%; width: 2rem; height: 0.25rem; margin-left: -1rem;
+    border-radius: 9999px; background-color: var(--outline); opacity: 0.6; z-index: 1;
+}
+html.ds-mobile [data-slot="sheet-content"][data-side="bottom"] { padding-top: 1.5rem; padding-bottom: var(--safe-bottom); max-height: calc(100dvh - var(--safe-top) - 8px); }
+/* Sheets laterais (detalhes, filtros) ocupam a tela inteira no celular */
+html.ds-mobile [data-slot="sheet-content"]:is([data-side="right"], [data-side="left"]):not([data-mobile="true"]) {
+    width: 100% !important; max-width: none !important; border-radius: 0 !important;
+    padding-top: var(--safe-top); padding-bottom: var(--safe-bottom);
+}

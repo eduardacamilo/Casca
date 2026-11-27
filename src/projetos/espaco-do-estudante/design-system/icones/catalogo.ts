@@ -1,5 +1,5 @@
-// GERADO a partir do Figma EducaUI (página Ícones, nó 55594:2483). Lista dos ícones próprios em src/assets/icones
-// e dos emojis em src/assets/emojis, com o nome do componente no Figma e o tamanho original (px).
+// GERADO a partir do Figma EducaUI (página Ícones, nó 55594:2483). Lista dos ícones próprios em ./svg
+// e dos emojis em ./emojis, com o nome do componente no Figma e o tamanho original (px).
 // Para atualizar: exporte os SVGs do Figma com o mesmo nome de arquivo e acrescente a linha aqui.
 export type GrupoIcone = 'arquivos' | 'redes' | 'emojis' | 'tarefas' | 'paginas' | 'menu' | 'agenda'
 export const gruposIcones: Record<GrupoIcone, string> = { arquivos: 'Tipos de arquivo', redes: 'Redes sociais', emojis: 'Emojis', tarefas: 'Tarefas', paginas: 'Highlight Page', menu: 'Menu', agenda: 'Agenda Digital' }

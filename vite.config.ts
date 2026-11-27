@@ -44,7 +44,7 @@ export default defineConfig({
     compiler: 'jsx',
     jsx: 'react',
     // Ícones do Design System EducaUI: Material Symbols (~icons/material-symbols/*), 24px como no Figma.
-    // Os ícones próprios do EducaUI ficam em src/assets/icones (ver src/components/wf/icone-educa.tsx).
+    // Ícones próprios de um projeto ficam no Design System dele (ex.: src/projetos/espaco-do-estudante/design-system/icones).
     iconCustomizer(_collection, _icon, props) { props.width = '24'; props.height = '24' },
   })],
   resolve: {

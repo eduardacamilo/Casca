@@ -36,12 +36,33 @@ export type IdentidadeProjeto = {
   apresentacao: { versao?: string; situacao?: string; senhaHash?: string }
 }
 
+/**
+ * Design System do projeto. `classe` vai no <html> do protótipo e ativa os estilos do projeto (CSS registrado em
+ * src/projetos/estilos.ts, com todas as regras sob essa classe). Os valores dos tokens são lidos do CSS na vitrine.
+ */
+export type DesignSystemProjeto = {
+  nome: string
+  classe?: string
+  figma?: string
+  fonte: string
+  descricao: string
+  documentacao?: string
+  tokens: { name: string; use: string }[]
+  escalas?: { nome: string; tons: string[] }[]
+  tipografia?: [string, string][]
+  raios?: { rotulo: string; valor: string }[]
+  /** Cores com o nome do Figma, para a inspeção mostrar o token ao lado do hex. */
+  coresNomeadas?: { name: string; value: string }[]
+}
+
 /** Dados do projeto sem telas: podem ser lidos por qualquer módulo sem importar páginas. */
 export type DadosProjeto = {
   id: string
   nome: string
   descricao?: string
   identidade: IdentidadeProjeto
+  /** Sem Design System, o protótipo usa o tema neutro da casca (shadcn/ui padrão). */
+  designSystem?: DesignSystemProjeto
   perfis?: ProfileDef[]
   jornadas?: Journey[]
   estados?: Partial<ScreenStateRegistry>

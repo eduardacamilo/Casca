@@ -27,7 +27,10 @@ const [boasVindas, ...exemplos] = [
   { path: '/componentes', title: 'Componentes', group: 'Sistema', icon: Palette, component: Components, hidden: true },
 ] satisfies Screen[]
 // Ordem do menu: boas-vindas, telas do projeto, exemplos da casca e vitrine.
-export const screens: Screen[] = [boasVindas, ...(telasPorProjeto[projetoAtivo.id] ?? []), ...exemplos]
+// Se o projeto registra a rota '/', a página inicial dele substitui o "Bem-vindo ao ProtoShell".
+const telasDoProjeto = telasPorProjeto[projetoAtivo.id] ?? []
+const inicioDoProjeto = telasDoProjeto.find((tela) => tela.path === '/')
+export const screens: Screen[] = [inicioDoProjeto ?? boasVindas, ...telasDoProjeto.filter((tela) => tela !== inicioDoProjeto), ...exemplos]
 
 // Estados de preview (seletor de estado na barra da casca). Mostram variações de uma tela sem alterar os dados:
 // - query: a mesma rota com ?status=<valor>; a primeira opção é o estado padrão. A tela lê com useScreenStatus().

@@ -3,6 +3,7 @@ export type PinScope = 'elemento' | 'tela' | 'modal'
 
 export type Pin = {
   id: string
+  projeto?: string // projeto em que o comentário foi criado (sem ele: o primeiro projeto da lista, anotações antigas)
   screen: string // padrão da rota (ex.: /itens/:id), para valer em todas as instâncias da tela
   selector: string // elemento clicado (só registro; a posição usa px/py)
   scope?: PinScope // ausente em anotações antigas, que continuam sendo de elemento

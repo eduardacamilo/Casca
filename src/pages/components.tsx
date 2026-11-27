@@ -3,6 +3,12 @@ import { AlertCircle, Ban, Boxes, ChevronDown, LayoutGrid, Palette, Search, Tras
 import { designSections, libraryCount, projectCount } from '@/lib/design-catalog'
 import { componentDocs } from '@/lib/design-component-docs'
 import { SecaoIcones } from './components-icones'
+import { designSystemAtivo as ds } from '@/projetos/design-system-neutro'
+import { projetoAtivo } from '@/projetos/registro'
+import { secoesVitrinePorProjeto } from '@/projetos/vitrines'
+// Design System do projeto ativo (ou o tema neutro): tokens lidos do CSS em uso, escalas e tipografia do projeto.
+const secoesDoProjeto = secoesVitrinePorProjeto[projetoAtivo.id] ?? []
+const valorToken = (nome: string) => typeof document === 'undefined' ? '' : getComputedStyle(document.documentElement).getPropertyValue(nome).trim()
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
@@ -25,37 +31,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Annotation, AttachField, DocumentoItem, Campo, CampoGrupo, CopiaTexto, DataTable, DownloadMenu, EmptyState, LogoWordmark, MenuRecolher, Placeholder, PreviewDeviceFrame, TelaMobile, MensagemBalao, MensagemStatus, SectionCard, StatCard, TextLines } from '@/components/wf'
 import { ScreenStateSelect } from '@/components/wf/screen-state-select'
 
-const tokens = [
-  { name: '--primary', value: '#1932D4', use: 'Ação principal (Schemes/Primary)' },
-  { name: '--primary-foreground', value: '#FFFFFF', use: 'Texto sobre a ação principal (On Primary)' },
-  { name: '--secondary', value: '#15161F', use: 'Contorno de ação secundária (On Surface)' },
-  { name: '--secondary-foreground', value: '#15161F', use: 'Texto de ação secundária' },
-  { name: '--accent', value: '#E1E7F8', use: 'Destaque suave (Primary Fixed)' },
-  { name: '--accent-foreground', value: '#0D2ACF', use: 'Texto sobre destaque (Primary Container)' },
-  { name: '--foreground', value: '#15161F', use: 'Texto principal (On Surface)' },
-  { name: '--muted-foreground', value: '#757687', use: 'Texto de apoio (Outline)' },
-  { name: '--destructive', value: '#D41F1F', use: 'Alerta destrutivo (Feedback/Error)' },
-  { name: '--border', value: '#E1E7F8', use: 'Borda de cartões e divisores (Outline Variant)' },
-  { name: '--ring', value: '#98A4FF', use: 'Anel de foco (Primary Fixed Dim)' },
-  { name: '--background', value: '#FFFFFF', use: 'Superfície base do tema' },
-]
-
-const escalas = [
-  { nome: 'Azul (primária)', tons: ['#E1E7F8', '#C0C6FE', '#98A4FF', '#5166FF', '#3449E6', '#1932D4', '#0D2ACF', '#001EB8', '#00117D', '#000533'] },
-  { nome: 'Erro', tons: ['#FFEBEB', '#FFCACA', '#FF9090', '#FF6262', '#F63333', '#D41F1F', '#B20F0F', '#900303', '#6E0000', '#4C0000'] },
-  { nome: 'Sucesso', tons: ['#D0FFD2', '#ADFFB0', '#86F78B', '#6DDA72', '#57BD5B', '#43A047', '#27862C', '#256829', '#1D5620', '#154617'] },
-  { nome: 'Atenção (âmbar)', tons: ['#FFEDE0', '#FFD4B9', '#FFB689', '#FF9959', '#EE7326', '#D7641D', '#AA4607', '#883400', '#562201', '#401901'] },
-  { nome: 'Aqua', tons: ['#EFFFFB', '#CEF5ED', '#7CF2D8', '#60E6CA', '#3FCAAC', '#29AD91', '#3A9A87', '#1A9278', '#0A6954', '#01382C'] },
-  { nome: 'Neutros (cinza frio)', tons: ['#F8FAFC', '#F2F4F6', '#D9DBDC', '#ABAAB4', '#8B8B97', '#757687', '#444655', '#3A3B43', '#242429', '#15161F'] },
-]
-
-const escalaTipo = [
-  ['display-lg', '57 / 64'], ['display-md', '45 / 52'], ['display-sm', '36 / 44'],
-  ['headline-lg', '32 / 40'], ['headline-md', '28 / 36'], ['headline-sm', '24 / 32'],
-  ['title-lg', '22 / 28'], ['title-md', '16 / 24'], ['title-sm', '14 / 20'],
-  ['body-lg', '16 / 24'], ['body-md', '14 / 20'], ['body-sm', '12 / 16'],
-  ['label-xl', '16 / 20'], ['label-lg', '14 / 20'], ['label-md', '12 / 16'], ['label-sm', '11 / 16'],
-]
 
 const foundationLinks = [
   { id: 'fundamentos', title: 'Fundamentos' },
@@ -64,6 +39,7 @@ const foundationLinks = [
   { id: 'tipografia', title: 'Tipografia' },
   { id: 'border-radius', title: 'Border Radius' },
   { id: 'icones', title: 'Ícones' },
+  ...secoesDoProjeto.map((secao) => ({ id: secao.id, title: secao.titulo })),
   { id: 'configuracao-tema', title: 'Configuração do tema' },
 ]
 
@@ -263,23 +239,24 @@ export default function Components() {
       <main className="min-w-0 space-y-9 pb-10">
         <section id="fundamentos" className="scroll-mt-28 rounded-[1.5rem] border border-white/10 bg-[#111111] p-7">
           <p className="text-xs font-bold tracking-wider text-[#98A4FF] uppercase">01 · Fundamentos</p>
-          <h2 className="mt-2 text-3xl font-bold">A linguagem visual do ProtoShell</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#aab6bb]">Tokens de design, componentes da biblioteca visual e blocos próprios usados neste protótipo. A implementação usa componentes no padrão shadcn/ui, com primitivas Base UI, Tailwind CSS e ícones Material Symbols. Consulte <code>docs/design-system.md</code> para as escalas completas.</p>
+          <h2 className="mt-2 text-3xl font-bold">Design System: {ds.nome}</h2>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#aab6bb]">{ds.descricao} Projeto: <strong className="text-[#eef2f3]">{projetoAtivo.nome}</strong>. A implementação usa componentes no padrão shadcn/ui, com primitivas Base UI, Tailwind CSS e ícones Material Symbols.{ds.documentacao && <> Documentação: <code>{ds.documentacao}</code>.</>}{ds.figma && <> <a className="text-[#98A4FF] underline-offset-4 hover:underline" href={ds.figma} target="_blank" rel="noreferrer">Abrir no Figma</a>.</>}</p>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
             <a className="text-[#98A4FF] underline-offset-4 hover:underline" href="https://ui.shadcn.com/" target="_blank" rel="noreferrer">shadcn/ui · catálogo de componentes</a>
             <a className="text-[#98A4FF] underline-offset-4 hover:underline" href="https://base-ui.com/" target="_blank" rel="noreferrer">Base UI · primitivas</a>
             <a className="text-[#98A4FF] underline-offset-4 hover:underline" href="https://tailwindcss.com/" target="_blank" rel="noreferrer">Tailwind CSS · estilos</a>
             <a className="text-[#98A4FF] underline-offset-4 hover:underline" href="https://fonts.google.com/icons" target="_blank" rel="noreferrer">Material Symbols · ícones</a>
           </div>
-          <div className="mt-6 grid gap-3 sm:grid-cols-3"><div className="rounded-xl bg-[#00117D] p-4"><strong className="block text-2xl text-[#98A4FF]">{libraryCount}</strong><span className="text-sm">componentes da biblioteca</span></div><div className="rounded-xl bg-[#182c3d] p-4"><strong className="block text-2xl text-[#8abaff]">{projectCount}</strong><span className="text-sm">componentes próprios</span></div><div className="rounded-xl bg-[#292e32] p-4"><strong className="block text-2xl">Roboto</strong><span className="text-sm">tipografia do protótipo</span></div></div>
+          <div className="mt-6 grid gap-3 sm:grid-cols-3"><div className="rounded-xl bg-[#00117D] p-4"><strong className="block text-2xl text-[#98A4FF]">{libraryCount}</strong><span className="text-sm">componentes da biblioteca</span></div><div className="rounded-xl bg-[#182c3d] p-4"><strong className="block text-2xl text-[#8abaff]">{projectCount}</strong><span className="text-sm">componentes próprios</span></div><div className="rounded-xl bg-[#292e32] p-4"><strong className="block text-2xl">{ds.fonte}</strong><span className="text-sm">tipografia do protótipo</span></div></div>
         </section>
 
-        <section id="cores-primitivas" className="scroll-mt-28"><Panel title="Cores primitivas" note="Escalas de cor documentadas para o protótipo"><div className="space-y-4">{escalas.map((escala) => <div key={escala.nome}><p className="mb-1.5 text-xs font-semibold">{escala.nome}</p><div className="flex overflow-hidden rounded-lg border border-[#343b3f]">{escala.tons.map((tom) => <span key={tom} className="h-9 min-w-0 flex-1" style={{ background: tom }} title={tom} />)}</div><p className="mt-1 font-mono text-[10px] text-[#aab6bb]">{escala.tons.join(' · ')}</p></div>)}</div></Panel></section>
-        <section id="tokens-semanticos" className="scroll-mt-28"><Panel title="Tokens semânticos" note="Variáveis CSS reais definidas para o tema ds-educaui em src/index.css"><div className="grid gap-3 sm:grid-cols-2">{tokens.map((token) => <div key={token.name} className="flex items-center gap-3 rounded-lg border border-[#343b3f] p-3"><span className="size-10 shrink-0 rounded-lg border border-white/10" style={{ background: token.value }} /><span className="min-w-0"><code className="block text-xs font-semibold">{token.name}</code><span className="block text-xs text-[#aab6bb]">{token.value} · {token.use}</span></span></div>)}</div><p className="mt-4 text-xs text-[#aab6bb]">Estados de status usam os tons de <code>Badge</code> (<code>data-tone</code>); eles são definidos separadamente desses tokens globais.</p></Panel></section>
-        <section id="tipografia" className="scroll-mt-28"><Panel title="Tipografia" note="Roboto Variable · escala Material 3 do EducaUI (tamanho / altura de linha, em px)"><div className="grid gap-5 lg:grid-cols-2"><div className="space-y-3"><p className="text-3xl font-bold">Título de página</p><p className="text-xl font-semibold">Título de seção</p><p className="text-base">Texto de leitura e formulários</p><p className="text-sm text-[#aab6bb]">Interface e tabelas</p><p className="text-xs text-[#aab6bb]">Legendas e badges</p></div><div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">{escalaTipo.map(([nome, medidas]) => <div key={nome} className="flex justify-between gap-3 border-b border-[#343b3f] py-1"><span className="font-mono text-xs">{nome}</span><span className="text-[#aab6bb]">{medidas}</span></div>)}</div></div></Panel></section>
-        <section id="border-radius" className="scroll-mt-28"><Panel title="Border Radius e espaçamento"><div className="flex flex-wrap items-end gap-4"><span className="rounded-[1.25rem] border border-white/10 bg-[#111111] p-5 text-sm">Card · 20 px</span><span className="rounded-lg border border-white/10 p-3 text-xs">Campo · 8 px</span><span className="rounded-full border border-white/10 p-3 text-xs">Badge · circular</span></div><p className="mt-4 text-sm text-[#aab6bb]">Canvas #0a0a0a pontilhado, painéis #111111 e borda branca suave; espaçamentos de 4, 8, 12, 16, 24 e 32 px.</p></Panel></section>
-        <section id="icones" className="scroll-mt-28"><Panel title="Ícones" note="Material Symbols e ícones próprios do EducaUI (Figma, página Ícones)"><SecaoIcones /></Panel></section>
-        <section id="configuracao-tema" className="scroll-mt-28"><Panel title="Configuração do tema"><div className="space-y-2 text-sm"><p><strong>Base:</strong> shadcn/ui, Base UI, Tailwind CSS e Material Symbols.</p><p><strong>Tema:</strong> tokens de design em <code>src/index.css</code>.</p><p><strong>Domínio:</strong> componentes em <code>src/components/wf</code>.</p><p className="text-[#aab6bb]">O tema da interface do protótipo usa a classe <code>ds-educaui</code>.</p></div></Panel></section>
+        {!!ds.escalas?.length && <section id="cores-primitivas" className="scroll-mt-28"><Panel title="Cores primitivas" note="Escalas de cor documentadas para o protótipo"><div className="space-y-4">{ds.escalas.map((escala) => <div key={escala.nome}><p className="mb-1.5 text-xs font-semibold">{escala.nome}</p><div className="flex overflow-hidden rounded-lg border border-[#343b3f]">{escala.tons.map((tom) => <span key={tom} className="h-9 min-w-0 flex-1" style={{ background: tom }} title={tom} />)}</div><p className="mt-1 font-mono text-[10px] text-[#aab6bb]">{escala.tons.join(' · ')}</p></div>)}</div></Panel></section>}
+        <section id="tokens-semanticos" className="scroll-mt-28"><Panel title="Tokens semânticos" note={ds.classe ? `Variáveis CSS do tema ${ds.classe}, lidas do CSS em uso` : "Variáveis CSS do tema neutro (:root de src/index.css), lidas do CSS em uso"}><div className="grid gap-3 sm:grid-cols-2">{ds.tokens.map((token) => <div key={token.name} className="flex items-center gap-3 rounded-lg border border-[#343b3f] p-3"><span className="size-10 shrink-0 rounded-lg border border-white/10" style={{ background: `var(${token.name})` }} /><span className="min-w-0"><code className="block text-xs font-semibold">{token.name}</code><span className="block text-xs text-[#aab6bb]">{valorToken(token.name)} · {token.use}</span></span></div>)}</div><p className="mt-4 text-xs text-[#aab6bb]">Estados de status usam os tons de <code>Badge</code> (<code>data-tone</code>); eles são definidos separadamente desses tokens globais.</p></Panel></section>
+        <section id="tipografia" className="scroll-mt-28"><Panel title="Tipografia" note={ds.tipografia ? `${ds.fonte} · escala do ${ds.nome} (tamanho / altura de linha, em px)` : `${ds.fonte} · sem escala tipográfica própria`}><div className="grid gap-5 lg:grid-cols-2"><div className="space-y-3"><p className="text-3xl font-bold">Título de página</p><p className="text-xl font-semibold">Título de seção</p><p className="text-base">Texto de leitura e formulários</p><p className="text-sm text-[#aab6bb]">Interface e tabelas</p><p className="text-xs text-[#aab6bb]">Legendas e badges</p></div><div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">{(ds.tipografia ?? []).map(([nome, medidas]) => <div key={nome} className="flex justify-between gap-3 border-b border-[#343b3f] py-1"><span className="font-mono text-xs">{nome}</span><span className="text-[#aab6bb]">{medidas}</span></div>)}</div></div></Panel></section>
+        <section id="border-radius" className="scroll-mt-28"><Panel title="Border Radius e espaçamento"><div className="flex flex-wrap items-end gap-4">{(ds.raios ?? [{ rotulo: 'Raio base', valor: 'var(--radius)' }]).map((raio) => <span key={raio.rotulo} className="rounded-lg border border-white/10 p-3 text-xs">{raio.rotulo} · {raio.valor}</span>)}</div><p className="mt-4 text-sm text-[#aab6bb]">Canvas #0a0a0a pontilhado, painéis #111111 e borda branca suave; espaçamentos de 4, 8, 12, 16, 24 e 32 px.</p></Panel></section>
+        <section id="icones" className="scroll-mt-28"><Panel title="Ícones" note="Material Symbols, biblioteca de ícones da casca e dos protótipos"><SecaoIcones /></Panel></section>
+        {secoesDoProjeto.map(({ id, titulo, nota, Componente }) => <section key={id} id={id} className="scroll-mt-28"><Panel title={titulo} note={nota}><Componente /></Panel></section>)}
+        <section id="configuracao-tema" className="scroll-mt-28"><Panel title="Configuração do tema"><div className="space-y-2 text-sm"><p><strong>Base:</strong> shadcn/ui, Base UI, Tailwind CSS e Material Symbols.</p><p><strong>Tema:</strong> tokens de design em <code>src/index.css</code>.</p><p><strong>Domínio:</strong> componentes em <code>src/components/wf</code>.</p><p className="text-[#aab6bb]">{ds.classe ? <>O tema da interface do protótipo usa a classe <code>{ds.classe}</code> (Design System do projeto {projetoAtivo.nome}).</> : <>Sem Design System no projeto: tema neutro do shadcn/ui.</>}</p></div></Panel></section>
 
         <div id="biblioteca" className="scroll-mt-28 border-t border-white/10 pt-8"><p className="text-xs font-bold tracking-wider text-[#98A4FF] uppercase">02 · Componentes</p><h2 className="mt-1 text-2xl font-bold">Catálogo implementado</h2><p className="mt-1 text-sm text-[#aab6bb]">Biblioteca visual e componentes próprios usados no protótipo.</p></div>
         {visibleSections.map((section) => {

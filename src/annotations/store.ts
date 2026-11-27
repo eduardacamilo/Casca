@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import type { Pin, PinAnchor } from './types'
 import { storageKey } from '@/lib/storage-key'
+import { opcoesProjeto, projetoAtivo } from '@/projetos/registro'
 
 // Anotações compartilhadas no Supabase. Chave pública (anon): a tabela `pins` permite ler, criar
 // e excluir; editar e reposicionar usam substituição de registro. Configure o projeto Supabase em
@@ -19,6 +20,8 @@ export const canDelete = true // qualquer visitante exclui
 
 type Row = { id: string; data: Omit<Pin, 'id'> }
 const toPin = (r: Row): Pin => ({ ...r.data, id: r.id })
+// Cada projeto vê só os próprios comentários. Comentário sem projeto (criado antes da separação) é do primeiro projeto.
+const doProjetoAtivo = (pin: Pin) => (pin.projeto ?? opcoesProjeto[0].id) === projetoAtivo.id
 const moving = new Set<string>()
 const requireSupabase = (): SupabaseClient => {
   if (!supabase) throw new Error('Configure VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY (ver .env.example) para usar as anotações.')
@@ -38,10 +41,10 @@ export function usePins() {
       .from('pins')
       .select('id, data')
       .order('created_at')
-      .then(({ data }) => data && merge((data as Row[]).map(toPin)))
+      .then(({ data }) => data && merge((data as Row[]).map(toPin).filter(doProjetoAtivo)))
     const channel = supabase
       .channel(`pins:${crypto.randomUUID()}`)
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'pins' }, (e) => merge([toPin(e.new as Row)]))
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'pins' }, (e) => merge([toPin(e.new as Row)].filter(doProjetoAtivo)))
       .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'pins' }, (e) =>
         setPins((cur) => cur.filter((p) => p.id !== (e.old as { id: string }).id)),
       )
@@ -53,7 +56,8 @@ export function usePins() {
   const add = (pin: Pin) => {
     setPins((cur) => [...cur, pin])
     if (!supabase) return void console.warn('Anotação não salva: Supabase não configurado (ver .env.example).')
-    const { id, ...data } = pin
+    const { id, ...resto } = pin
+    const data = { ...resto, projeto: projetoAtivo.id }
     supabase.from('pins').insert({ id, data }).then(({ error }) => error && console.error('Falha ao salvar anotação', error))
   }
   const remove = (id: string) => {
