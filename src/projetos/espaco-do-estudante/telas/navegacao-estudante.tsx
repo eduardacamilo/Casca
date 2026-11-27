@@ -1,10 +1,11 @@
 import { useNavigate } from 'react-router-dom'
 import { BarraNavegacao, type ItemNavegacao } from '../design-system/componentes/navegacao-app'
 import { IconeEduca } from '../design-system/icones/icone-educa'
+import { rotasEstudante } from './rotas-estudante'
 
 // Barra inferior do app do Estudante (Figma: Início, Desempenho, Financeiro, Notificações, Perfil), com os Menu Icons
-// do EducaUI. Itens com rota navegam; os demais ainda não têm tela no protótipo.
-const rotas: Record<string, string | undefined> = { inicio: '/home-estudante-mobile', notificacoes: '/notificacoes' }
+// do EducaUI. Destinos iguais aos do protótipo do Figma (Nav_item → Home - Main, Desempenho, Financeiro, Notificações, Perfil).
+const rotas: Record<string, string> = { inicio: rotasEstudante.inicio, desempenho: rotasEstudante.desempenho, financeiro: rotasEstudante.financeiro, notificacoes: rotasEstudante.notificacoes, perfil: rotasEstudante.perfil }
 
 const itens: ItemNavegacao[] = [
   { id: 'inicio', rotulo: 'Início', icone: <IconeEduca nome="menu-home" tamanho={20} />, iconeAtivo: <IconeEduca nome="menu-home-filled" tamanho={20} /> },
@@ -16,5 +17,5 @@ const itens: ItemNavegacao[] = [
 
 export function RodapeEstudante({ ativo }: { ativo: string }) {
   const navigate = useNavigate()
-  return <BarraNavegacao itens={itens} ativo={ativo} onSelect={(id) => { const rota = rotas[id]; if (rota) navigate(rota) }} />
+  return <BarraNavegacao itens={itens} ativo={ativo} onSelect={(id) => { if (id !== ativo) navigate(rotas[id]) }} />
 }

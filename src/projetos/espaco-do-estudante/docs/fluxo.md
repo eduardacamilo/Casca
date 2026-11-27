@@ -7,6 +7,23 @@ Registro das regras de negócio do Espaço do Estudante e do percurso decidido. 
 1. **Home do Estudante** (`/home-estudante-mobile`): o estudante abre o app e vê horário do dia, acessos rápidos, notas e blog.
 2. **Notificações** (`/notificacoes`): abas Pendências (boletos e documentos a resolver), Avisos (com não lidos e "Marcar como lidas") e Notícias; aviso e notícia abrem o detalhe em folha.
 
+3. **Descubra seu futuro** (`/descubra-seu-futuro`): estudante novo toca no banner de desconto da Home, responde 3 perguntas (área, objetivo, horas por semana) e recebe cursos recomendados por área.
+
+### Navegação (protótipo do Figma, seção Home)
+| Origem | Ação | Destino |
+|---|---|---|
+| Home | ao abrir (0,3 s) | folha de avisos (1/N); imagem abre em tela cheia |
+| Home | Matrícula | menu de matrículas |
+| Home | Ajuda, botão de suporte | Central de ajuda |
+| Home | busca "Não achou algo?" e "Mais opções" | menu de serviços (a busca abre com o campo ativo) |
+| Home | Requerimentos, Certificados, Assinaturas | telas dos serviços |
+| Home | cartão do dia / Identificação Estudantil | Quadro de horários / Identificação estudantil |
+| Home (estudante novo) | banner de desconto | Descubra seu futuro |
+| Barra inferior | Início, Desempenho, Financeiro, Notificações, Perfil | telas das abas |
+| Menu de serviços | cada item | tela do serviço |
+| Notificações | engrenagem | configurações de notificações |
+Destinos ainda não prototipados abrem uma tela "em construção" com o nome do quadro do Figma.
+
 ## Perfis
 - **Estudante**: usa o app no celular; vê apenas os próprios dados (horário, notas, documentos e financeiro).
 

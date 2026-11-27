@@ -30,6 +30,17 @@ export const espacoDoEstudante: DadosProjeto = {
   ],
   jornadas: [
     {
+      id: 'descubra-seu-futuro',
+      title: 'Estudante novo: descubra seu futuro',
+      description: 'Teste de interesses que recomenda cursos com desconto (Figma ↳ Estudante, Home: Perguntas).',
+      profile: 'Estudante',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'Banner na Home', path: '/home-estudante-mobile', profile: 'Estudante', note: 'No seletor de estado da casca, escolha "Estudante novo": o banner de desconto aparece no lugar das Notas.', action: 'Toque no banner "Descubra as possibilidades do seu futuro".', result: 'Abre o teste de interesses.', availability: 'simulado' },
+        { title: 'Teste e cursos recomendados', path: '/descubra-seu-futuro', profile: 'Estudante', note: 'Início, 3 perguntas, análise automática e cursos recomendados por área.', action: 'Responda as perguntas e toque num curso.', result: 'O curso abre numa folha com "Saiba mais"; "Refazer teste" volta à 1ª pergunta.', availability: 'simulado' },
+      ],
+    },
+    {
       id: 'home-estudante-mobile',
       title: 'Home do Estudante',
       profile: 'Estudante',
