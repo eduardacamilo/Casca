@@ -421,3 +421,28 @@ Ficam em `design-system/componentes/` e aparecem na vitrine (seções do projeto
 ### Seletor de horário (`componentes/horario.tsx`)
 - `SeletorHorario` (Keyboard picker, 24 horas): cartão branco raio 28, hora e minuto em caixas 96x72 com números 57/64 (foco em Primary Fixed), ações Cancelar / OK. Use dentro de Dialog ou folha. O relógio (Dial picker) não foi reproduzido.
 
+## Fundamentos complementares
+
+### Marca e imagens (`marca/`)
+- `<Marca nome="senai | sesi | sesi-senai" cor="cor | branco | preto" altura={32} />` (Figma Brand: Logo-senai, logo-sesi, logo-sesi-senai). Branco sobre fundo escuro ou colorido; preto para impressão e fundo claro neutro.
+- Logos do produto: `espaco-estudante-vertical`, `espaco-estudante-horizontal` (nomes do Figma: "Logo EE-vertical" é o logo largo e "Logo EE-horizontal" o empilhado), `logo` e `escola-sesi`.
+- `<Imagem src alt tamanho circulo />` (Image_Size): sm 52px e md 76px (quadrado raio 8 ou círculo), grande 196x126 raio 8; a foto cobre a área (`object-cover`).
+
+### Grids de layout (Figma Grids, Layout breakpoints)
+| Classe | Largura (px) | Colunas | Gutter | Margem |
+|---|---|---|---|---|
+| Compact | 0–599 | 4 | 16 | 16 |
+| Medium | 600–839 | 8 | 16 | 32 |
+| Expanded | 840–1199 | 12 | 24 | 24 |
+| Large | 1200–1599 | 12 | 24 | 200 |
+| Extra-large | 1600+ | 12 | 24 | centralizado |
+Com região de navegação (Rail/Drawer), a coluna da navegação fica fora da grade.
+
+### Acessibilidade (Figma Diretrizes de Acessibilidade)
+- **Design:** contraste mínimo para texto (WCAG AA: 4,5:1 no texto normal, 3:1 no grande); conferir o modo de daltonismo; não usar tamanho de fonte abaixo da escala (mínimo 12px; 10px só nos rótulos da barra de navegação).
+- **Código:** estrutura semântica e hierarquia de títulos (um `h1` por tela); foco visível; navegação por TAB em todas as ações, na ordem de leitura.
+- **Ações:** botão com texto descreve a ação ("Enviar requerimento", não "OK" solto); botão só de ícone tem `aria-label`; todo campo tem rótulo ligado (`label`).
+- **Imagens:** texto alternativo descritivo; imagens de fundo e decorativas ignoradas (`alt=""`, como `Ilustracao` e `IconeEduca` sem `rotulo`).
+- **Vídeo:** legendas, transcrição e texto alternativo.
+- Os componentes do projeto seguem essas regras (rótulos, `aria-*`, teclado nas abas, segmentado e deslizantes); ao montar telas, confira com a ferramenta de inspeção da casca.
+

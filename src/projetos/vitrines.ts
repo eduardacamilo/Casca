@@ -8,11 +8,14 @@ import { VitrineBotoes, VitrineCampos, VitrineChips } from './espaco-do-estudant
 import { VitrineIlustracoes } from './espaco-do-estudante/design-system/ilustracoes/vitrine-ilustracoes'
 import { VitrineBusca, VitrineFlutuantes, VitrineSelecao } from './espaco-do-estudante/design-system/componentes/vitrine-m3'
 import { VitrineCarrossel, VitrineHorario, VitrineNavegacaoApp } from './espaco-do-estudante/design-system/componentes/vitrine-navegacao-app'
+import { VitrineGrids, VitrineMarca } from './espaco-do-estudante/design-system/marca/vitrine-fundamentos'
 
 export type SecaoVitrine = { id: string; titulo: string; nota?: string; Componente: ComponentType }
 
 export const secoesVitrinePorProjeto: Record<string, SecaoVitrine[]> = {
   'espaco-do-estudante': [
+    { id: 'marca-educaui', titulo: 'Marca e imagens', nota: 'Figma: Foundations → Brand e Imagery', Componente: VitrineMarca },
+    { id: 'grids-educaui', titulo: 'Grids de layout', nota: 'Figma: Foundations → Grids (Layout breakpoints)', Componente: VitrineGrids },
     { id: 'cabecalhos-educaui', titulo: 'Cabeçalhos', nota: 'Figma: Nav/Top bars (Top_App_Bar, Header_Types) e Modais (Header_ModalSheet)', Componente: VitrineCabecalhos },
     { id: 'abas-educaui', titulo: 'Abas em pílula', nota: 'Figma: Nav/Tabs → Tab_Nav (basico e destaque, md e sm, com aviso)', Componente: VitrineAbas },
     { id: 'listas-educaui', titulo: 'Listas', nota: 'Figma: Lists → List item 0 / -2 / -4 Density', Componente: VitrineListas },

@@ -17,12 +17,12 @@ THUMBNAIL, DOCUMENTATION, PLAYGROUND (↳ Ignorar, ↳ Melhorias) e as páginas-
 | Colors | tokens Light/Dark, `.Shape`, Cores - Perfis | feito (temas por curso aplicados pelo perfil na casca) |
 | Typography | escala M3 | feito |
 | Icones | Material + ícones próprios + Agenda Digital | feito |
-| Brand | Logo-senai [3], logo-sesi-senai [3], logo-sesi [3], Logos [2], Logo EE vertical/horizontal | falta |
-| Grids | Examples/Layout grid [11] | falta (colunas, margens e gutters por breakpoint) |
+| Brand | Logo-senai [3], logo-sesi-senai [3], logo-sesi [3], Logos [2], Logo EE vertical/horizontal | feito: `Marca` |
+| Grids | Examples/Layout grid [11] | feito (documentado + vitrine) |
 | Ilustrações | 14 Empty_* (estados vazios), Ilustra_Ok/Mail, Feedback positivo/negativo, Avatar_Emoji [57], Grafismo_Escola [5] | feito: `Ilustracao` + `EmptyState ilustracao` (faltam Avatar_Emoji e Grafismo_Escola) |
-| Imagery | Image_Size [5], proporções de imagem | falta |
+| Imagery | Image_Size [5], proporções de imagem | feito: `Imagem` |
 | Utilities | Scrim, Keyboard [12], Device frame, Home indicator, Chrome Browser & URL [2], Project status [6], Identification [2] | parcial (teclado, moldura e scrim já existem na casca) |
-| Diretrizes de Acessibilidade | página de diretrizes | falta (vira seção do `design-system.md`) |
+| Diretrizes de Acessibilidade | página de diretrizes | feito (seção do `design-system.md`) |
 
 ## Fase 2 — Componentes M3 genéricos
 | Página | Conjuntos | Situação |
@@ -99,7 +99,7 @@ Composições próprias do app; ficam no projeto, agrupadas por domínio.
 1. ~~Temas por perfil de curso~~ (feito).
 2. **Fase 2 pelos mais usados**: ~~Top_App_Bar e Header_Types; Header_ModalSheet~~ (feitos); ~~Tab_Nav; listas M3; etapas~~ (feitos); ~~Button_Link_Profile; chips assistivo e de filtro; Badge_Marker; FAB pequeno de fechar; Thumbs_Button; Textarea e Upload~~ (feitos).
 3. ~~Ilustrações~~ (feito).
-4. ~~Restante da Fase 2~~ (feito) e Fase 1: Brand, Grids, Imagery, Acessibilidade.
+4. ~~Restante da Fase 2 e Fase 1~~ (feitos).
 5. Fase 3 sob demanda, começando por List_UC_Item_Info, Card_Summary_Details, Card_Events_Types, chat e Card_Register Info_Selectable.
 6. Fase 4.
 
