@@ -42,7 +42,10 @@ export const espacoDoEstudante: DadosProjeto = {
   ],
   // Estados de preview das telas do projeto (seletor de estado da casca; ver src/screens.ts)
   estados: {
-    query: [{ entity: 'notificações', path: '/notificacoes', options: [{ value: 'com-itens', label: 'Com notificações' }, { value: 'vazio', label: 'Sem notificações (estados vazios)' }] }],
+    query: [
+      { entity: 'home do estudante', path: '/home-estudante-mobile', options: [{ value: 'com-notas', label: 'Com notas e destaques' }, { value: 'sem-notas', label: 'Estudante novo (sem notas, banner de curso)' }] },
+      { entity: 'notificações', path: '/notificacoes', options: [{ value: 'com-itens', label: 'Com notificações' }, { value: 'vazio', label: 'Sem notificações (estados vazios)' }] },
+    ],
   },
   // rastreabilidade: { stories: [], ... },      HUs, telas, elementos, fluxos e lacunas (ver src/traceability.ts)
 }

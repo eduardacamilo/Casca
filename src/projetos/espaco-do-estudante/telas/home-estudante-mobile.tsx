@@ -1,4 +1,6 @@
 import { useState, type ReactNode } from 'react'
+import { useScreenStatus } from '@/hooks/use-screen-status'
+import { storageKey } from '@/lib/storage-key'
 import { Check, ChevronDown, EllipsisVertical, MessageSquareText, Search } from '@/components/icons'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -16,17 +18,28 @@ import { IconeDestaque, IconeEduca } from '../design-system/icones/icone-educa'
 import { MarcadorBadge } from '../design-system/componentes/chips'
 import { RodapeEstudante } from './navegacao-estudante'
 import { FolhaNoticia, type Noticia } from './folha-noticia'
+import { FolhaCurso, MenuMaisOpcoes } from './home-extras'
+import { Carrossel } from '../design-system/componentes/carrossel'
 
 // Home do Estudante (Figma Espaço do Estudante - EducaUI, ↳ Estudante, "Home - Main", nó 96862:8736), montada com os
 // componentes do EducaUI. A cor principal acompanha o tema do curso (subperfil do Estudante na casca). Dados fictícios;
 // fotos substituídas por degradês.
 const matriculas = [{ id: '123321', curso: 'Técnico em Sistemas de Energia Renovável' }, { id: '998877', curso: 'Inglês Básico' }]
 const atalhos = [
-  { rotulo: 'Requerimentos', icone: <IconAssignment /> },
-  { rotulo: 'Certificados', icone: <IconBook /> },
-  { rotulo: 'Assinaturas', icone: <IconSignature /> },
-  { rotulo: 'Mais opções', icone: <EllipsisVertical /> },
+  { id: 'requerimentos', rotulo: 'Requerimentos', icone: <IconAssignment /> },
+  { id: 'certificados', rotulo: 'Certificados', icone: <IconBook /> },
+  { id: 'assinaturas', rotulo: 'Assinaturas', icone: <IconSignature /> },
+  { id: 'mais', rotulo: 'Mais opções', icone: <EllipsisVertical /> },
 ]
+// Avisos em destaque (Figma "Modal sheet - Aviso"): abrem uma vez por sessão ao entrar na Home, com 1/N e setas.
+const avisos: Noticia[] = [
+  { id: 'v1', titulo: 'Vem aí 8º Encontro do nosso Clube de Leitura online', quando: 'Há 3 horas' },
+  { id: 'v2', titulo: 'Meia-entrada só com o legítimo Documento do Estudante', quando: 'Há 1 dia', texto: <p>A Carteira de Estudante padronizada pelas entidades nacionais garante a meia-entrada. Solicite pelo app.</p> },
+  { id: 'v3', titulo: 'Rematrícula aberta até 15/12', quando: 'Há 2 dias', texto: <p>Renove sua matrícula pelo app, no menu Rematrícula.</p> },
+]
+const banners = ['from-[var(--edu-p-900)] to-[var(--edu-p-500)]', 'from-[#F86EAB] to-[#6F3FCF]', 'from-[#27862C] to-[#3A9A87]', 'from-[#D7641D] to-[#FFB689]']
+const chaveAviso = storageKey('home-estudante:avisos-vistos')
+const avisosJaVistos = () => { try { return sessionStorage.getItem(chaveAviso) === '1' } catch { return true } }
 const aulas = [
   { titulo: 'Ciências Humanas e Sociais Aplicadas', hora: '07:10', sala: 'TJ - LABINFO - 01 OK', cor: '#C243B5' },
   { titulo: 'Matemática e suas Tecnologias I', hora: '08:10', sala: 'TJ - LABINFO - 01 OK', cor: '#43A047' },
@@ -54,6 +67,12 @@ export default function HomeEstudanteMobile() {
   const [matricula, setMatricula] = useState(matriculas[0].id)
   const [post, setPost] = useState<(typeof posts)[number] | null>(null)
   const indice = post ? posts.indexOf(post) : -1
+  // Estado de preview "sem-notas" (estudante novo, Figma Home de 1380px): sem Notas, com o banner de desconto em curso.
+  const semNotas = useScreenStatus() === 'sem-notas'
+  const [menu, setMenu] = useState(false)
+  const [curso, setCurso] = useState(false)
+  const [aviso, setAviso] = useState<number | null>(() => avisosJaVistos() ? null : 0)
+  const fecharAviso = () => { setAviso(null); try { sessionStorage.setItem(chaveAviso, '1') } catch { /* sem armazenamento */ } }
   return (
     <>
       {!modoMobile && <>
@@ -91,7 +110,7 @@ export default function HomeEstudanteMobile() {
             <input type="search" placeholder="Não achou algo? Busque aqui!" className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/60" />
           </label>
           <nav aria-label="Atalhos" className="grid grid-cols-4 gap-2">
-            {atalhos.map((a) => <button key={a.rotulo} type="button" className="flex flex-col items-center gap-2 text-xs leading-4 font-medium active:scale-95">
+            {atalhos.map((a) => <button key={a.rotulo} type="button" onClick={() => a.id === 'mais' && setMenu(true)} className="flex flex-col items-center gap-2 text-xs leading-4 font-medium active:scale-95">
               <span className="grid h-11 w-full place-items-center rounded-full bg-[var(--edu-p-800)] [&_svg]:size-6">{a.icone}</span>{a.rotulo}
             </button>)}
           </nav>
@@ -135,7 +154,12 @@ export default function HomeEstudanteMobile() {
             </div>
           </Secao>
 
-          <Secao titulo="Notas">
+          {semNotas && <button type="button" onClick={() => setCurso(true)} className="relative mx-4 flex h-[90px] w-[calc(100%-32px)] items-center overflow-hidden rounded-xl bg-gradient-to-r from-[#107CD1] to-[#86C9FF] p-4 text-left active:scale-[0.99]">
+            <span className="relative z-10 max-w-[180px] text-xs leading-4 font-bold text-white">Descubra as possibilidades do seu futuro, e ganhe até 30% de desconto</span>
+            <span aria-hidden className="absolute top-2 -right-2 grid h-20 w-28 rotate-12 place-items-center rounded-xl border-2 border-dashed border-[var(--edu-p-600)] bg-white/90 text-3xl font-bold text-[var(--edu-p-600)]">30<span className="text-base">%</span></span>
+          </button>}
+
+          {!semNotas && <Secao titulo="Notas">
             <div className="mx-4 rounded-2xl bg-white py-4">
               <div className="flex gap-2 overflow-x-auto px-4 [scrollbar-width:none]">
                 {notas.map((n) => <article key={n.disciplina} className="w-[196px] shrink-0 rounded-xl border border-[#E1E7F8] p-2">
@@ -147,7 +171,11 @@ export default function HomeEstudanteMobile() {
                 </article>)}
               </div>
             </div>
-          </Secao>
+          </Secao>}
+
+          {!semNotas && <Carrossel layout="destaque" larguraItem={328} altura={128} pontos rotulo="Destaques" className="-mx-0">
+            {banners.map((b, i) => <div key={b} className={`flex h-full items-end bg-gradient-to-br p-4 text-sm font-bold text-white ${b}`}>Destaque {i + 1}</div>)}
+          </Carrossel>}
 
           <Secao titulo="Blog SESI SENAI">
             <ul className="space-y-4 px-4">
@@ -162,6 +190,9 @@ export default function HomeEstudanteMobile() {
           </Secao>
         </div>
       </TelaMobile>
+      <MenuMaisOpcoes aberto={menu} onFechar={() => setMenu(false)} />
+      <FolhaCurso aberto={curso} onFechar={() => setCurso(false)} />
+      <FolhaNoticia noticia={aviso !== null ? avisos[aviso] : null} onFechar={fecharAviso} paginacao={aviso !== null ? { atual: aviso + 1, total: avisos.length, onAnterior: () => setAviso(Math.max(0, aviso - 1)), onProxima: () => setAviso(Math.min(avisos.length - 1, aviso + 1)) } : undefined} />
       <FolhaNoticia noticia={post} onFechar={() => setPost(null)} paginacao={post ? { atual: indice + 1, total: posts.length, onAnterior: () => setPost(posts[indice - 1] ?? post), onProxima: () => setPost(posts[indice + 1] ?? post) } : undefined} />
     </>
   )
