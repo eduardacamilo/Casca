@@ -56,7 +56,7 @@ THUMBNAIL, DOCUMENTATION, PLAYGROUND (↳ Ignorar, ↳ Melhorias) e as páginas-
 | Time pickers | Dial picker [4], Keyboard picker [2] | falta |
 | Calendar | Date_Complet_Calendar [13], Work_Day [4], Line_Event/Time [2/3], Card_Events_Types [8], Desktop_Calendar_Base | parcial |
 | Dialogs | Basic [2], List [2], Scrollable list [2] | feito (estilo M3: `#EAEFF3`, raio 28px) |
-| Modais | Header_ModalSheet [3], ModalView_Image_* [4/4], Modal_ChatAI_Text [8] + templates | parcial |
+| Modais | Header_ModalSheet [3], ModalView_Image_* [4/4], Modal_ChatAI_Text [8] + templates | parcial (Header_ModalSheet feito: `CabecalhoFolha`) |
 | Sheets | Side Sheet [4], Bottom sheet [2] | feito |
 | | ModalSheet_Comment_Variable [6], Comment_Types [7], Upload/Privacy/Credit card (templates) | falta (produto) |
 | Snackbar | Snackbar [10] | feito (azul escuro `#00117D`) |
@@ -67,7 +67,7 @@ THUMBNAIL, DOCUMENTATION, PLAYGROUND (↳ Ignorar, ↳ Melhorias) e as páginas-
 | Nav/Tabs | Primary/Secondary tabs, Tabs [10], Tab_Nav [6], Tab_Neutral_Base [2] | feito (falta Tab_Nav) |
 | Nav/Menu | Menu [3] e list items por densidade | feito |
 | Nav/Navigation | Navigation bar [6], Navigation Rail [3], Navigation Drawer, Nav items | parcial (barra inferior do mobile existe; faltam Rail e Drawer) |
-| Nav/Top bars | Top_App_Bar [12], Header_Types [27], Top_Chat Mobile/Desktop [6/7] | parcial |
+| Nav/Top bars | Top_App_Bar [12], Header_Types [27], Top_Chat Mobile/Desktop [6/7] | feito: `CabecalhoApp`, `CabecalhoDesktop` (falta busca e chat) |
 
 ## Fase 3 — Componentes do produto (Espaço do Estudante)
 Composições próprias do app; ficam no projeto, agrupadas por domínio.
@@ -97,7 +97,7 @@ Composições próprias do app; ficam no projeto, agrupadas por domínio.
 
 ## Ordem (revista pelo uso real nas telas, ver [`telas-figma.md`](./telas-figma.md))
 1. ~~Temas por perfil de curso~~ (feito).
-2. **Fase 2 pelos mais usados**: Top_App_Bar e Header_Types; Header_ModalSheet; Tab_Nav; listas M3 (densidade 0); etapas (Step_Line e marcadores); Button_Link_Profile; chips assistivo e de filtro; Badge_Marker; FAB pequeno de fechar; Thumbs_Button; Textarea e Upload completos.
+2. **Fase 2 pelos mais usados**: ~~Top_App_Bar e Header_Types; Header_ModalSheet~~ (feitos); Tab_Nav; listas M3 (densidade 0); etapas (Step_Line e marcadores); Button_Link_Profile; chips assistivo e de filtro; Badge_Marker; FAB pequeno de fechar; Thumbs_Button; Textarea e Upload completos.
 3. **Ilustrações**: Ilustra_Ok, feedback positivo/negativo e os estados vazios (no `EmptyState`).
 4. Restante da Fase 2 (Segmented, FAB completo, Navigation Rail/Drawer, Search View, tooltip rico, sliders, carrossel, time picker) e da Fase 1 (Brand, Grids, Imagery, Acessibilidade).
 5. Fase 3 sob demanda, começando por List_UC_Item_Info, Card_Summary_Details, Card_Events_Types, chat e Card_Register Info_Selectable.

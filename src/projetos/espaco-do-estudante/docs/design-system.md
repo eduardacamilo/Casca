@@ -350,3 +350,15 @@ A cor principal do EducaUI muda com o tipo de curso do estudante e com o perfil 
 - **Na vitrine:** botões "Temas por perfil de curso" para pré-visualizar.
 - Cor nova no CSS do EducaUI: use `var(--edu-p-600)` (e demais posições) em vez do hex do azul, para acompanhar o tema.
 - SCTEC (verde, `md8_SCTEC`) existe no Figma só para Login e Recuperar conta; não entrou como tema.
+
+## Componentes do EducaUI no projeto
+Ficam em `design-system/componentes/` e aparecem na vitrine (seções do projeto). Use nas telas do Espaço do Estudante.
+
+### Cabeçalhos (`componentes/cabecalhos.tsx`)
+- **`CabecalhoApp`** = Top_App_Bar + Header_Types. Linha de 40px com padding 16px: `inicio` ("voltar" com seta, "cancelar" ou nó próprio), título 16/24 Bold (centralizado quando há início; `alinhamento="esquerda"` para títulos à esquerda), `subtitulo` 12/16 e `acoes` à direita (`IconeCabecalho` 40px com ícone 24px na cor principal, ou `BotaoCabecalho` de texto, com `destaque` para o botão preenchido como "Publicar").
+  - Título grande abaixo da linha (`tituloGrande`): `tamanho` pequeno 22/28 (Tertiary), medio 28/36 (Primary), grande 32/40 (Secundary).
+  - `elevacao`: flat (sem fundo), rolagem (on-scroll: branco com sombra) e gradiente (sobre imagem, texto branco). `cor="inversa"` para fundo colorido.
+- **`CabecalhoDesktop`** = Header_Types Desktop: botão circular de voltar (32px, contorno Outline Variant) e título 20/28 Bold.
+- **`CabecalhoFolha`** = Header_ModalSheet: título 16/24 Medium e linha inferior `#E1E7F8`; `tipo` fechar (X em círculo `#F2F4F6` de 30px), voltar (seta em círculo com contorno) e duplo (Voltar, título central e X). No modo Mobile a alça de arraste é desenhada pela casca.
+- Ainda não feitos: Header_Types de busca (tipo 8; usar `Search_Bar`) e de chat (tipo 14 e Top_Chat; entram com o chat).
+
