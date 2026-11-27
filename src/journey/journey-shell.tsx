@@ -28,12 +28,13 @@ import { SystemCorePanel } from './system-core-panel'
 import { ProjectMarkdownPanel } from './project-markdown-panel'
 import { ActorPermissionsPanel } from './actor-permissions-panel'
 import { MvpPresentation } from './mvp-presentation'
-import { addressPath, appHost, appProduct, apresentacao, opcoesProjeto, projetoAtivo, trocarProjeto } from '@/projeto'
+import { addressPath, appHost, appProduct, apresentacao, projetoAtivo } from '@/projeto'
 import { encerrarAcesso, linkApresentacao, modoApresentacao } from './presentation-mode'
 import { StepDetail } from './journey-step-detail'
 import IndicadoresTelas from '@/pages/indicadores-telas'
 import { PreviewAnnotations, PreviewAnnotateButton, AnnotatedPreviewFrame, PreviewAnnotationPanel } from '@/annotations/preview'
 import { PreviewStateSelect } from './preview-state-select'
+import { ProjectSelect } from './project-select'
 import { ScreenStateSelect } from '@/components/wf/screen-state-select'
 import { storageKey } from '@/lib/storage-key'
 
@@ -647,17 +648,7 @@ export function JourneyShell() {
     return (
       <div className="dark flex h-svh flex-col bg-[#0b0c0e] text-foreground" data-presentation>
         <header className="flex shrink-0 flex-wrap items-center gap-2 px-3 py-2">
-          {modoApresentacao ? <span className="mr-1 flex items-center gap-2 text-sm font-semibold text-white"><Presentation className="size-4 opacity-70" aria-hidden />{appProduct}</span> : <DropdownMenu>
-            <DropdownMenuTrigger render={<button type="button" className="mr-1 flex items-center gap-2 rounded-md px-1.5 py-1 text-sm font-semibold text-white hover:bg-white/10" aria-label={`Projeto: ${projetoAtivo.nome}. Trocar projeto`} title="Trocar projeto" />}>
-              <Presentation className="size-4 opacity-70" aria-hidden />{appProduct}<ChevronDown className="size-3.5 opacity-60" aria-hidden />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="dark w-64">
-              {opcoesProjeto.map((p) => <DropdownMenuItem key={p.id} onClick={() => trocarProjeto(p.id)} className="items-start">
-                <Check className={cn('mt-0.5 size-4 shrink-0', p.id !== projetoAtivo.id && 'invisible')} aria-hidden />
-                <span className="min-w-0"><span className="block font-medium">{p.nome}</span>{p.descricao && <span className="block text-xs text-muted-foreground">{p.descricao}</span>}</span>
-              </DropdownMenuItem>)}
-            </DropdownMenuContent>
-          </DropdownMenu>}
+          <span className="mr-1 flex items-center gap-2 text-sm font-semibold text-white"><Presentation className="size-4 opacity-70" aria-hidden />{appProduct}</span>
           <DropdownMenu>
             <DropdownMenuTrigger render={<button type="button" className={pilula} aria-label={`Perfil: ${grupoDe(profile)}`} />}>
               <span className="size-2 rounded-full" style={{ background: profileDef.color }} aria-hidden />{grupoDe(profile)}<ChevronDown className="size-3.5 opacity-70" />
@@ -912,6 +903,8 @@ export function JourneyShell() {
             <div className="relative flex h-full min-h-0 flex-col transition-[width]" style={{ width: devices.find((d) => d.id === device)!.width, maxWidth: designSystemOpen || knowledgeOpen ? 'none' : largura + 48 }}>
             {/* Perfil da etapa atual, separado do topo */}
             {(!analysisActive || sideWorkspace) && !designSystemOpen && <div className="mt-3 mb-3 flex items-start gap-2">
+              {/* Projeto carregado na casca (src/projetos) */}
+              <ProjectSelect />
               {/* Troca de perfil: abre a 1ª jornada iniciada por ele, na 1ª etapa */}
               <DropdownMenu>
                 <DropdownMenuTrigger
