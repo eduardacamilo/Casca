@@ -21,7 +21,10 @@ import { RodapeEstudante } from './navegacao-estudante'
 import { FolhaNoticia, type Noticia } from './folha-noticia'
 import { MenuMaisOpcoes } from './home-extras'
 import { Carrossel } from '../design-system/componentes/carrossel'
-import { QuadroHorarioHome } from './quadro-horario-home'
+import { GrupoQuadroHorario } from '../design-system/componentes/quadro-horario'
+import { instituicaoDoTema } from '../design-system/componentes/instituicao'
+import { profileOf } from '@/journey/profiles'
+import { useProfile } from '@/journey/profile'
 import { rotasEstudante, type DestinoEstudante } from './rotas-estudante'
 
 // Home do Estudante (Figma Espaço do Estudante - EducaUI, ↳ Estudante, "Home - Main", nó 96862:8736), montada com os
@@ -73,6 +76,8 @@ export default function HomeEstudanteMobile() {
   // Estado de preview "sem-notas" (estudante novo, Figma Home de 1380px): sem Notas, com o banner de desconto em curso.
   const semNotas = useScreenStatus() === 'sem-notas'
   const navigate = useNavigate()
+  // Cartão de identificação da instituição do curso escolhido na casca (Padrão = SESI)
+  const instituicao = instituicaoDoTema(profileOf(useProfile()).tema)
   const ir = (destino: DestinoEstudante) => navigate(rotasEstudante[destino])
   // Menu de serviços: aberto pelo atalho "Mais opções" ou pela busca (no Figma, a busca abre o mesmo menu)
   const [menu, setMenu] = useState<false | 'menu' | 'busca'>(false)
@@ -122,7 +127,7 @@ export default function HomeEstudanteMobile() {
         </header>
 
         <div className="space-y-6 py-4">
-          <QuadroHorarioHome diaSemana="Qua" dia="23" eventos={aulas} totalEventos={4} onAbrirQuadro={() => ir('quadro')} onAbrirIdentificacao={() => ir('identificacao')} />
+          <GrupoQuadroHorario diaSemana="Qua" dia="23" aulas={aulas} totalEventos={4} instituicao={instituicao} onAbrirQuadro={() => ir('quadro')} onAbrirIdentificacao={() => ir('identificacao')} />
 
           <Secao titulo="Acessar">
             <div className="grid grid-cols-[1.1fr_1fr] gap-2 px-4">

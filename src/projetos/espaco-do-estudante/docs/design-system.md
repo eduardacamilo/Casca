@@ -446,3 +446,10 @@ Com região de navegação (Rail/Drawer), a coluna da navegação fica fora da g
 - **Vídeo:** legendas, transcrição e texto alternativo.
 - Os componentes do projeto seguem essas regras (rótulos, `aria-*`, teclado nas abas, segmentado e deslizantes); ao montar telas, confira com a ferramenta de inspeção da casca.
 
+### Quadro de horário e identificação (`componentes/quadro-horario.tsx`, Figma ↳ Cards → Cards - Conjunto)
+- `GrupoQuadroHorario` (Group_Home_Calendar_ID_Mobile): título "Quadro de horário" 16/24 Bold + "Hoje" 16/24 Medium `#8B8B97`; faixa com rolagem horizontal e encaixe com o cartão do dia e o de identificação. É o bloco usado na Home.
+- `CartaoCalendarioDia` (Card_Calendar_Widget_Date_Event, 304x148, raio 12, padding 12/16): dia da semana 14/20 Bold, dia 36/44, "N eventos" 12/16 `#8B8B97` e até 3 aulas.
+- `CartaoCalendarioDiaDesktop` (CardDesktop_Calendar_Widget_Date_Event, 604x186): minicalendário do mês (fins de semana em cinza, dia atual em círculo na cor principal), até 3 aulas e "+N eventos".
+- `EventoAula` (Card_Events_Types): `widget` = faixa de 32px na cor da disciplina, título 10/12 Bold e horário/sala 10/12; `desktop` = barra lateral de 5px na cor, fundo `#F8FAFC` e contorno `#E1E7F8`.
+- `CartaoIdentificacao` (Card_ID_Widget): `instituicao` sesi (Grafismo_Escola), senai ou unisenai (ícones da marca) × `dispositivo` mobile (108x148, título em cima e foto de 70px) ou desktop (371x102, foto e título lado a lado). Na Home, a instituição segue o curso do perfil na casca (`instituicaoDoTema`: Padrão = SESI, Uni Senai = Uni SENAI, demais = SENAI).
+

@@ -9,6 +9,7 @@ import { VitrineIlustracoes } from './espaco-do-estudante/design-system/ilustrac
 import { VitrineBusca, VitrineFlutuantes, VitrineSelecao } from './espaco-do-estudante/design-system/componentes/vitrine-m3'
 import { VitrineCarrossel, VitrineHorario, VitrineNavegacaoApp } from './espaco-do-estudante/design-system/componentes/vitrine-navegacao-app'
 import { VitrineGrids, VitrineMarca } from './espaco-do-estudante/design-system/marca/vitrine-fundamentos'
+import { VitrineQuadro } from './espaco-do-estudante/design-system/componentes/vitrine-quadro'
 
 export type SecaoVitrine = { id: string; titulo: string; nota?: string; Componente: ComponentType }
 
@@ -27,6 +28,7 @@ export const secoesVitrinePorProjeto: Record<string, SecaoVitrine[]> = {
     { id: 'flutuantes-educaui', titulo: 'FAB e dica rica', nota: 'Figma: Buttons → FAB_Small, FAB_Small_Label; Tooltips → Tooltip, Rich Tooltip', Componente: VitrineFlutuantes },
     { id: 'busca-educaui', titulo: 'Busca aberta', nota: 'Figma: Search → Search_View full-screen, Search_View_Modal', Componente: VitrineBusca },
     { id: 'navegacao-app-educaui', titulo: 'Navegação do app', nota: 'Figma: Nav/Navigation → Nav_Bar_Base, Navigation Rail, Navigation Drawer', Componente: VitrineNavegacaoApp },
+    { id: 'quadro-educaui', titulo: 'Quadro de horário e identificação', nota: 'Figma: ↳ Cards → Cards - Conjunto (Group_Home_Calendar_ID_Mobile, Card_Calendar_Widget_Date_Event, Card_ID_Widget)', Componente: VitrineQuadro },
     { id: 'carrossel-educaui', titulo: 'Carrossel', nota: 'Figma: Carousel e Dots_Slide', Componente: VitrineCarrossel },
     { id: 'horario-educaui', titulo: 'Seletor de horário', nota: 'Figma: Time pickers → Keyboard picker', Componente: VitrineHorario },
     { id: 'ilustracoes-educaui', titulo: 'Ilustrações', nota: 'Figma: Ilustrações → estados vazios, confirmação, feedback e apoio', Componente: VitrineIlustracoes },
