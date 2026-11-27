@@ -325,3 +325,9 @@ O formato é pílula (Figma: Tag_Types). O contorno de cada tag (`box-shadow` in
 | fonte | Roboto |
 
 **Contornos (decisão):** os campos usam **Outline Variant** (`#E1E7F8` no claro, `#444655` no escuro) para manter o visual leve. O **Outline** (`#757687` no claro, `#D9DBDC` no escuro) fica guardado para situações futuras que pedem mais contraste. Os dois existem como `--outline` e `--outline-variant` e como utilitários Tailwind `border-outline`, `border-outline-variant`, `text-outline` etc.
+
+## Decisões de 2026-11 (plano de completar o DS)
+- **Dialog**: estilo M3 do Figma (Surface Container High `#EAEFF3`, raio 28px, padding 24px). No modo Mobile continua virando folha inferior.
+- **Snackbar**: azul escuro, Blue 900 `#00117D` com texto branco (tema escuro: `#001EB8`).
+- **Tabela**: linha de **56 px**, equilíbrio entre os 40 px densos e os 72 px do Figma.
+- Plano completo: [`plano-design-system.md`](./plano-design-system.md).

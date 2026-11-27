@@ -97,7 +97,8 @@ html.ds-educaui [data-slot="dropdown-menu-content"] {
     -webkit-backdrop-filter: blur(24px) saturate(1.4);
     box-shadow: 0 12px 40px rgb(21 22 31 / 0.14);
 }
-html.ds-educaui [data-slot="dialog-content"] { border-radius: 1rem; }
+/* Dialog M3 (decisão: estilo M3 do Figma "Dialogs"): Surface Container High #EAEFF3, raio 28px, padding 24px. */
+html.ds-educaui [data-slot="dialog-content"] { border-radius: 1.75rem; padding: 1.5rem; }
 html.ds-educaui [data-slot="sheet-overlay"],
 html.ds-educaui [data-slot="dialog-overlay"] {
     background-color: rgb(18 16 16 / 0.32); /* Scrim do Figma */
@@ -203,7 +204,7 @@ html.ds-educaui [data-slot="table-body"] [data-slot="table-row"][data-foco] [dat
 /* coluna fixa (Ações) acende junto com a linha */
 html.ds-educaui [data-slot="table-body"] [data-slot="table-row"]:hover [data-slot="table-cell"].sticky,
 html.ds-educaui [data-slot="table-body"] [data-slot="table-row"][data-foco] [data-slot="table-cell"].sticky { background-color: #E1E7F8; }
-html.ds-educaui [data-slot="table-cell"] { height: 2.5rem; padding-inline: 0.75rem; color: #444655; font-size: 0.875rem; }
+html.ds-educaui [data-slot="table-cell"] { height: 3.5rem; padding-inline: 0.75rem; color: #444655; font-size: 0.875rem; }
 html.ds-educaui [data-slot="table-body"] [data-slot="table-cell"]:first-child { color: #15161F; font-weight: 600; }
 html.ds-educaui [data-slot="table-cell"].sticky, html.ds-educaui [data-slot="table-head"].sticky { box-shadow: none !important; }
 /* Ações da linha: ícones soltos, com fundo só no hover */
@@ -241,7 +242,7 @@ html.ds-educaui [data-slot="dropdown-menu-content"] {
     -webkit-backdrop-filter: none !important;
 }
 /* Fundos (Figma): modal branco; sheet em Surface (#F8FAFC); menu e lista de seleção em Surface Container (#EDEFF1), raio 4px, elevação 2. */
-html.ds-educaui [data-slot="dialog-content"] { background-color: #FFFFFF !important; }
+html.ds-educaui [data-slot="dialog-content"] { background-color: #EAEFF3 !important; }
 html.ds-educaui [data-slot="sheet-content"] { background-color: #F8FAFC !important; }
 html.ds-educaui :is([data-slot="select-content"], [data-slot="dropdown-menu-content"]) {
     background-color: #EDEFF1 !important; border-radius: 0.25rem; padding-block: 0.5rem;
@@ -348,15 +349,15 @@ html.ds-educaui [data-sonner-toast] {
   --toast-cor: #6DDA72;
   position: relative; overflow: hidden; align-items: center; gap: 0.75rem;
   padding: 0.875rem 2.5rem 1rem 1rem; border: 0; border-radius: 0.25rem;
-  background: #313030; color: #F2F4F6; font-size: 0.875rem;
+  background: #00117D; color: #FFFFFF; font-size: 0.875rem;
   box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 4px 8px 3px rgb(0 0 0 / 0.15);
 }
 html.ds-educaui [data-sonner-toast][data-type="error"] { --toast-cor: #FF6262; }
 html.ds-educaui [data-sonner-toast][data-type="warning"] { --toast-cor: #FFAD51; }
 html.ds-educaui [data-sonner-toast][data-type="info"] { --toast-cor: #54B3FF; }
 html.ds-educaui [data-sonner-toast] [data-icon] { width: 1.5rem; height: 1.5rem; margin: 0; flex: none; align-items: center; justify-content: center; background: transparent; color: var(--toast-cor); }
-html.ds-educaui [data-sonner-toast] [data-title] { font-weight: 500; color: #F2F4F6; }
-html.ds-educaui [data-sonner-toast] [data-description] { color: #D9DBDC; font-size: 0.8125rem; }
+html.ds-educaui [data-sonner-toast] [data-title] { font-weight: 500; color: #FFFFFF; }
+html.ds-educaui [data-sonner-toast] [data-description] { color: #E1E7F8; font-size: 0.8125rem; }
 html.ds-educaui [data-sonner-toast] [data-button] { background: transparent; color: #C0C6FE; font-weight: 500; }
 html.ds-educaui [data-sonner-toast] [data-close-button] { position: absolute; top: 50%; right: 0.5rem; left: auto; transform: translateY(-50%); width: 1.5rem; height: 1.5rem; border: 0; background: transparent; color: #F2F4F6; }
 html.ds-educaui [data-sonner-toast] [data-close-button]:hover { background: rgb(242 244 246 / 0.12); color: #F2F4F6; }
@@ -439,16 +440,8 @@ html.ds-educaui.dark .menu-arvore > li::before, html.ds-educaui.dark .menu-arvor
 html.ds-educaui.dark [data-slot="tabs-list"] [data-slot="tabs-trigger"]:hover:not([data-active]) { background: rgb(192 198 254 / 0.08); color: #F8FAFC; }
 html.ds-educaui.dark [data-slot="tabs-list"] [data-slot="tabs-trigger"][data-active] { color: #C0C6FE; }
 html.ds-educaui.dark [data-slot="tabs-list"] [data-slot="tabs-trigger"]::after { background: #C0C6FE; }
-/* toasts (Snackbar no escuro: Inverse Surface claro) */
-html.ds-educaui.dark [data-sonner-toast] { --toast-cor: #27862C; background: #EAEFF3; color: #242429; }
-html.ds-educaui.dark [data-sonner-toast][data-type="error"] { --toast-cor: #D41F1F; }
-html.ds-educaui.dark [data-sonner-toast][data-type="warning"] { --toast-cor: #BB6401; }
-html.ds-educaui.dark [data-sonner-toast][data-type="info"] { --toast-cor: #107CD1; }
-html.ds-educaui.dark [data-sonner-toast] [data-title] { color: #242429; }
-html.ds-educaui.dark [data-sonner-toast] [data-description] { color: #444655; }
-html.ds-educaui.dark [data-sonner-toast] [data-button] { color: #1932D4; }
-html.ds-educaui.dark [data-sonner-toast] [data-close-button] { color: #242429; }
-html.ds-educaui.dark [data-sonner-toast] [data-close-button]:hover { background: rgb(36 36 41 / 0.12); color: #242429; }
+/* toasts (Snackbar azul escuro também no tema escuro, um tom acima para destacar do fundo) */
+html.ds-educaui.dark [data-sonner-toast] { background: #001EB8; }
 /* superfícies claras usadas direto nos componentes (avisos, destaques, fundos) */
 html.ds-educaui.dark .bg-white, html.ds-educaui.dark .bg-background { background-color: #242429; }
 html.ds-educaui.dark .bg-amber-50, html.ds-educaui.dark .bg-yellow-50 { background-color: #3A2E12; }
