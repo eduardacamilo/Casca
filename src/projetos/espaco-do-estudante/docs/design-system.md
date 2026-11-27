@@ -390,3 +390,10 @@ Ficam em `design-system/componentes/` e aparecem na vitrine (seções do projeto
 - `EnvioArquivo` (Upload_File): cartão com contorno e raio 12px, botão "Anexar arquivo" e formatos aceitos (11/16 Medium). O envio é simulado (progresso no navegador).
 - `DocumentoAnexado` (Upload_Document): ícone por tipo (documento, imagem, vídeo), nome 12/16, tamanho 10/12, progresso circular rosa, remover ou baixar.
 
+### Ilustrações (`ilustracoes/`)
+- `<Ilustracao nome="…" tamanho={…} />` mostra a ilustração do Figma (SVG em `ilustracoes/svg`; lista e uso em `ilustracoes/catalogo.ts`). Decorativa por padrão; `rotulo` quando a imagem informa algo.
+- Estados vazios (14): notificação, dados, mensagem, arquivo, registro, certificado, foto, pessoa, conversa, busca, calendário e carteira. Use com o `EmptyState` da casca: `<EmptyState ilustracao={<Ilustracao nome="vazio-arquivo" />} semBorda title="…" />`.
+- Confirmação e feedback: `confirmacao` (Ilustra_Ok, telas de conclusão), `email` (Ilustra_Mail), `feedback-positivo` e `feedback-negativo`.
+- Apoio: recuperação de conta, enviado, arquivo, grupo e alerta de tempo.
+- Ainda não incluídos: Avatar_Emoji (57) e Grafismo_Escola (5).
+

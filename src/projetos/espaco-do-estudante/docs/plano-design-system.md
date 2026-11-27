@@ -19,7 +19,7 @@ THUMBNAIL, DOCUMENTATION, PLAYGROUND (↳ Ignorar, ↳ Melhorias) e as páginas-
 | Icones | Material + ícones próprios + Agenda Digital | feito |
 | Brand | Logo-senai [3], logo-sesi-senai [3], logo-sesi [3], Logos [2], Logo EE vertical/horizontal | falta |
 | Grids | Examples/Layout grid [11] | falta (colunas, margens e gutters por breakpoint) |
-| Ilustrações | 14 Empty_* (estados vazios), Ilustra_Ok/Mail, Feedback positivo/negativo, Avatar_Emoji [57], Grafismo_Escola [5] | falta |
+| Ilustrações | 14 Empty_* (estados vazios), Ilustra_Ok/Mail, Feedback positivo/negativo, Avatar_Emoji [57], Grafismo_Escola [5] | feito: `Ilustracao` + `EmptyState ilustracao` (faltam Avatar_Emoji e Grafismo_Escola) |
 | Imagery | Image_Size [5], proporções de imagem | falta |
 | Utilities | Scrim, Keyboard [12], Device frame, Home indicator, Chrome Browser & URL [2], Project status [6], Identification [2] | parcial (teclado, moldura e scrim já existem na casca) |
 | Diretrizes de Acessibilidade | página de diretrizes | falta (vira seção do `design-system.md`) |
@@ -98,7 +98,7 @@ Composições próprias do app; ficam no projeto, agrupadas por domínio.
 ## Ordem (revista pelo uso real nas telas, ver [`telas-figma.md`](./telas-figma.md))
 1. ~~Temas por perfil de curso~~ (feito).
 2. **Fase 2 pelos mais usados**: ~~Top_App_Bar e Header_Types; Header_ModalSheet~~ (feitos); ~~Tab_Nav; listas M3; etapas~~ (feitos); ~~Button_Link_Profile; chips assistivo e de filtro; Badge_Marker; FAB pequeno de fechar; Thumbs_Button; Textarea e Upload~~ (feitos).
-3. **Ilustrações**: Ilustra_Ok, feedback positivo/negativo e os estados vazios (no `EmptyState`).
+3. ~~Ilustrações~~ (feito).
 4. Restante da Fase 2 (Segmented, FAB completo, Navigation Rail/Drawer, Search View, tooltip rico, sliders, carrossel, time picker) e da Fase 1 (Brand, Grids, Imagery, Acessibilidade).
 5. Fase 3 sob demanda, começando por List_UC_Item_Info, Card_Summary_Details, Card_Events_Types, chat e Card_Register Info_Selectable.
 6. Fase 4.

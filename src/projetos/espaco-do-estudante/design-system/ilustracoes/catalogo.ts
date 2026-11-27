@@ -1,0 +1,25 @@
+// Ilustrações do EducaUI (Figma página Ilustrações): nome no código, componente no Figma, tamanho original e uso.
+export const ilustracoes = {
+  'confirmacao': { figma: 'Ilustra_Ok', largura: 254, altura: 270, uso: 'Confirmação de ação concluída (requerimento enviado, senha alterada)' },
+  'email': { figma: 'Ilustra_Mail', largura: 246, altura: 246, uso: 'E-mail enviado / verifique seu e-mail' },
+  'vazio-notificacao': { figma: 'Empty_Notification', largura: 110, altura: 100, uso: 'Sem notificações' },
+  'vazio-dados': { figma: 'Empty_Data', largura: 106, altura: 106, uso: 'Sem dados para mostrar' },
+  'vazio-mensagem': { figma: 'Empty_Message', largura: 128, altura: 116, uso: 'Sem mensagens' },
+  'vazio-arquivo': { figma: 'Empty_File', largura: 140, altura: 102, uso: 'Sem documentos ou arquivos' },
+  'vazio-registro': { figma: 'Empty_Register', largura: 106, altura: 106, uso: 'Sem registros (requerimentos, pendências)' },
+  'vazio-certificado': { figma: 'Empty_Certification', largura: 106, altura: 106, uso: 'Sem certificados' },
+  'vazio-foto': { figma: 'Empty_Photo', largura: 106, altura: 106, uso: 'Sem fotos (memórias)' },
+  'vazio-pessoa': { figma: 'Empty_person', largura: 106, altura: 106, uso: 'Sem pessoas (dependentes, contatos)' },
+  'vazio-conversa': { figma: 'Empty_MessageBallon', largura: 102, altura: 102, uso: 'Sem conversas' },
+  'vazio-busca': { figma: 'Empty_Search', largura: 118, altura: 118, uso: 'Busca sem resultado' },
+  'vazio-calendario': { figma: 'Empty_calendar', largura: 118, altura: 118, uso: 'Sem aulas ou eventos' },
+  'vazio-carteira': { figma: 'Empty_Wallet', largura: 118, altura: 118, uso: 'Sem pagamentos ou cartões' },
+  'recuperacao-conta': { figma: 'Recuperação de conta', largura: 74, altura: 54, uso: 'Recuperar conta' },
+  'enviado': { figma: 'Enviado', largura: 61, altura: 54, uso: 'Enviado' },
+  'arquivo': { figma: 'Arquivo', largura: 64, altura: 64, uso: 'Arquivo' },
+  'grupo': { figma: 'Group', largura: 63, altura: 65, uso: 'Grupo de pessoas' },
+  'alerta-tempo': { figma: 'Warning Time', largura: 65, altura: 66, uso: 'Prazo ou tempo esgotado' },
+  'feedback-positivo': { figma: 'Feedback_Positive', largura: 72, altura: 72, uso: 'Resposta positiva (sucesso)' },
+  'feedback-negativo': { figma: 'Feedback_Negative', largura: 72, altura: 72, uso: 'Resposta negativa (erro)' },
+} as const
+export type NomeIlustracao = keyof typeof ilustracoes
