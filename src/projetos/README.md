@@ -25,7 +25,7 @@ Projeto não altera arquivo da casca, e a casca não conhece projeto específico
 
 ## Escolher o projeto
 
-- Na casca: grupo **Projeto**, no painel lateral. A casca recarrega do início.
+- Na casca: clique no nome do projeto, no topo do painel lateral. A casca recarrega do início.
 - Por link: `?projeto=<id>` (ex.: `http://localhost:5173/?projeto=espaco-do-estudante`). Os links de apresentação e de "Abrir protótipo" já levam o projeto.
 - A escolha fica salva no navegador. "Somente a casca" mostra só as telas de exemplo.
 - Cada projeto guarda dados fictícios e preferências no próprio namespace (`identidade.storageNamespace`).

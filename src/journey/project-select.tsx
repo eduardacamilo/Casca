@@ -1,13 +1,12 @@
-import { Check, ChevronDown, Layers } from '@/components/icons'
+import { Check, ChevronDown } from '@/components/icons'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/utils'
 import { opcoesProjeto, projetoAtivo, trocarProjeto } from '@/projetos/registro'
 
-// Seletor do projeto carregado na casca (src/projetos/registro.ts), no painel lateral. Trocar recarrega a casca do início.
+// Seletor do projeto carregado na casca (src/projetos/registro.ts): é o nome do projeto no topo do painel lateral. Trocar recarrega a casca do início.
 export function ProjectSelect({ className }: { className?: string }) {
   return <DropdownMenu>
-    <DropdownMenuTrigger render={<button type="button" className={cn('flex w-full min-w-0 items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm font-medium text-white hover:bg-white/10', className)} aria-label={`Projeto: ${projetoAtivo.nome}. Trocar projeto`} title="Trocar projeto" />}>
-      <Layers className="size-4 shrink-0 opacity-70" aria-hidden />
+    <DropdownMenuTrigger render={<button type="button" className={cn('-ml-1 flex w-full min-w-0 items-center gap-1.5 rounded-md px-1 py-1 text-left text-sm font-semibold tracking-tight text-foreground hover:bg-white/10', className)} aria-label={`Projeto: ${projetoAtivo.nome}. Trocar projeto`} title="Trocar projeto" />}>
       <span className="min-w-0 flex-1 truncate">{projetoAtivo.nome}</span>
       <ChevronDown className="size-3.5 shrink-0 opacity-70" aria-hidden />
     </DropdownMenuTrigger>

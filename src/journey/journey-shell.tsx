@@ -772,13 +772,9 @@ export function JourneyShell() {
             {/* Alça de redimensionar (só diminui a partir do padrão) */}
             <div role="separator" aria-label="Redimensionar painel" title="Arraste para diminuir o painel" onPointerDown={arrastarPainel} className="absolute top-0 right-0 z-10 h-full w-1.5 cursor-col-resize hover:bg-white/20" />
             <div className="flex items-center justify-between gap-2 px-1 py-1">
-              <h1 className="text-sm font-semibold tracking-tight text-foreground">{appProduct}</h1>
+              {/* Nome do projeto = seletor do projeto carregado na casca (src/projetos) */}
+              <h1 className="min-w-0 flex-1"><ProjectSelect /></h1>
               <Button size="icon-sm" variant="outline" aria-label="Recolher painel" tooltip="Recolher painel" title="Recolher painel" onClick={() => setPainelMin(true)}><PanelLeftClose /></Button>
-            </div>
-            {/* Projeto carregado na casca (src/projetos) */}
-            <div className="casca-grupo grid gap-1 rounded-xl border p-3">
-              <span className="px-1.5 pt-0.5 pb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">Projeto</span>
-              <ProjectSelect />
             </div>
             <div className="casca-grupo grid rounded-xl border p-2">
               <Button size="sm" variant="ghost" className="justify-start" aria-pressed={!designSystemOpen && !analysisActive && !componentsOpen && !indicadoresOpen && !jornadaAberta} onClick={showPrototype}>
