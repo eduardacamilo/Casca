@@ -1,0 +1,88 @@
+include:
+- project: desenvolvimento-interno/tribo-devops/pipelines/pipelines
+  file: .build-gitlab-ci.yml
+
+# O pipeline compartilhado escolhe o build por FRAMEWORK: "nginx" = build do
+# docker/Dockerfile servindo estático. Push no master publica em prd sozinho só quando a
+# variável PIPELINE_TRIGGER=true estiver no projeto (Settings > CI/CD); fora isso,
+# execução manual (Build > Pipelines > Run pipeline). Ver docs/deploy.md.
+variables:
+  ENVIRONMENT:
+    value: hml1
+    description: Informe o ambiente para deploy (hml1=homologação, prd=produção)
+  FRAMEWORK: nginx
+  IMAGE_NAME: web
+
+# Portão de qualidade (tipos e lint). Anulado no CI: exige o runner `k8s-docker`, que a infra
+# compartilhada não ativa, e por isso prendia a pipeline na fase `.pre`. Como este repositório é
+# só um mostruário, o job fica desligado (`when: never`). As mesmas verificações continuam a
+# correr localmente no hook `.githooks/pre-push` antes de cada push.
+verificar:
+  stage: .pre
+  image: node:24-alpine
+  rules:
+  - when: never
+  cache:
+    key:
+      files:
+      - package-lock.json
+    paths:
+    - node_modules/
+  script:
+  # A instalação tenta duas vezes (registry oscila); a verificação, uma só.
+  - npm ci --ignore-scripts --prefer-offline --no-audit --no-fund || npm ci --ignore-scripts --prefer-offline --no-audit --no-fund
+  - npx tsc -b
+  - npx oxlint --quiet
+
+# Publicação do protótipo no GitLab Pages, feita por nós (a infra compartilhada não ativa o
+# runner Docker `k8s-docker`). São dois jobs:
+#
+# build_prototipo: faz o build do Vite num runner Docker (precisa de Node/npm na imagem). O Vite
+#   gera `dist`, que já contém a `public` versionada do repositório — por isso a `public` é
+#   descartada antes do rename. Publica `public` como artefacto.
+#   ATENÇÃO: a tag `docker` é uma suposição; confirme qual tag seleciona um runner Docker neste
+#   GitLab (Settings > CI/CD > Runners) e ajuste se necessário, senão o job fica pendente.
+#
+# pages: roda no runner Shell `gitpages` (sem Node), só recebe o artefacto `public` do
+#   build_prototipo via `needs` e o entrega ao Pages. O stage é `.post` porque o pipeline
+#   compartilhado não define um stage `deploy` (só `build`, `push`, `trigger_deploy`); apontar
+#   para um stage inexistente invalidaria o `.gitlab-ci.yml` inteiro. `.post` existe sempre e
+#   vem depois de `build`, preservando a ordem build → pages.
+#
+# Hoje o workflow compartilhado não cria pipeline em push na main: para publicar, use
+# Build > Pipelines > Run pipeline, escolhendo a main.
+build_prototipo:
+  stage: build
+  image: node:24-alpine
+  tags:
+  - docker
+  rules:
+  - if: $CI_COMMIT_BRANCH == "main"
+  script:
+  - npm ci --ignore-scripts --no-audit --no-fund || npm ci --ignore-scripts --no-audit --no-fund
+  - npm run build
+  - rm -rf public && mv dist public
+  artifacts:
+    paths:
+    - public
+
+pages:
+  stage: .post
+  tags:
+  - gitpages
+  needs:
+  - build_prototipo
+  rules:
+  - if: $CI_COMMIT_BRANCH == "main"
+  script:
+  - echo "Publicando o protótipo no GitLab Pages..."
+  artifacts:
+    paths:
+    - public
+
+# Deploy herdado da infra compartilhada (dispara o pipeline de Helm/K8s). Anulado: o protótipo
+# publica no GitLab Pages pelos jobs acima, não no cluster. Só sobrescreve as `rules`; o resto da
+# definição vem do pipeline incluído.
+trigger_deploy:
+  rules:
+  - when: never

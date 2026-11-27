@@ -1,0 +1,8 @@
+{
+  "name": "protoshell-ajuda-videos",
+  "private": true,
+  "type": "module",
+  "description": "Gera os vídeos de ajuda (public/videos) gravando o protótipo e narrando com voz neural. Não faz parte do build do sistema.",
+  "scripts": { "gerar": "node gerar.mjs" },
+  "dependencies": { "ffmpeg-static": "^5.2.0", "puppeteer-core": "^24.0.0" }
+}

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Mesmas verificações do job "verificar" do GitLab, antes de subir.
+# Ligado pelo "prepare" do package.json (roda no npm install).
+npx tsc -b && npx oxlint --quiet

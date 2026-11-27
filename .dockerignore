@@ -1,0 +1,24 @@
+node_modules
+dist
+.git
+.github
+.githooks
+.claude
+.vscode
+.env
+.env.*
+*.log
+*.tsbuildinfo
+# Markdown é ignorado por padrão, MAS o build do Vite importa alguns .md como ?raw
+# (src/trace/sources.ts e src/journey/*-panel.tsx): PROJECT.md e os docs/*.md.
+# Por isso a pasta docs/ e o PROJECT.md precisam entrar no contexto de build.
+*.md
+!PROJECT.md
+# A pasta docker/ é ignorada, exceto o nginx.conf, que o Dockerfile copia no stage de produção.
+docker
+!docker/nginx.conf
+.dockerignore
+.gitlab-ci.yml
+# Imagens e vídeos de demonstração não vão para a imagem
+demos
+tools
