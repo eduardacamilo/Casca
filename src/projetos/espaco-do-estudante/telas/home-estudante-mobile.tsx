@@ -1,18 +1,13 @@
 import { useState } from 'react'
-import { Bell, BookMarked, ChartColumn, ChevronDown, ClipboardCheck, EllipsisVertical, GraduationCap, Headset, House, Image as ImageIcon, Mail, MessageSquareText, PenLine, Search, User, Wallet } from '@/components/icons'
+import { useNavigate } from 'react-router-dom'
+import { Bell, BookMarked, ChartColumn, ChevronDown, ClipboardCheck, EllipsisVertical, GraduationCap, Headset, Image as ImageIcon, Mail, MessageSquareText, PenLine, Search } from '@/components/icons'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
-import { PageHeader, TelaMobile, type AbaMobile } from '@/components/wf'
+import { PageHeader, TelaMobile } from '@/components/wf'
+import { RodapeEstudante } from './navegacao-estudante'
 import { modoMobile } from '@/hooks/use-mobile'
 
 // Tela de teste: "Home - Main" do Espaço do Estudante (Figma EducaUI, node 96862:8736), em formato mobile.
 // Dados fictícios; imagens do blog substituídas por espaços reservados.
-const abas: AbaMobile[] = [
-  { id: 'inicio', rotulo: 'Início', icone: House },
-  { id: 'desempenho', rotulo: 'Desempenho', icone: ChartColumn },
-  { id: 'financeiro', rotulo: 'Financeiro', icone: Wallet },
-  { id: 'notificacoes', rotulo: 'Notificações', icone: Bell },
-  { id: 'perfil', rotulo: 'Perfil', icone: User },
-]
 
 const atalhos = [
   { rotulo: 'Requerimentos', icone: ClipboardCheck },
@@ -39,8 +34,8 @@ const posts = [
 ]
 
 export default function HomeEstudanteMobile() {
-  const [aba, setAba] = useState('inicio')
   const [busca, setBusca] = useState('')
+  const navigate = useNavigate()
   return (
     <>
       {!modoMobile && <>
@@ -63,7 +58,7 @@ export default function HomeEstudanteMobile() {
         acoes={
           <>
             <button type="button" aria-label="Ajuda" className="flex size-11 items-center justify-center rounded-full"><MessageSquareText className="size-6" /></button>
-            <button type="button" aria-label="Notificações: 2 novas" className="relative flex size-11 items-center justify-center rounded-full">
+            <button type="button" onClick={() => navigate('/notificacoes')} aria-label="Notificações: 2 novas" className="relative flex size-11 items-center justify-center rounded-full">
               <Bell className="size-6" />
               <span className="absolute top-2 right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-label-sm text-white">2</span>
             </button>
@@ -72,9 +67,7 @@ export default function HomeEstudanteMobile() {
         semMargem
         alturaClassName="h-[720px]"
         conteudoClassName="bg-muted"
-        abas={abas}
-        abaAtiva={aba}
-        onAba={setAba}
+        rodape={<RodapeEstudante ativo="inicio" />}
         flutuante={
           <button type="button" aria-label="Suporte" className="relative flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md">
             <Headset className="size-6" />

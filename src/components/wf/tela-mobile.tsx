@@ -31,6 +31,7 @@ export function TelaMobile({
   abaAtiva,
   onAba,
   flutuante,
+  rodape,
   alturaClassName = 'h-[640px]',
   conteudoClassName,
   children,
@@ -48,6 +49,7 @@ export function TelaMobile({
   abaAtiva?: string
   onAba?: (id: string) => void
   flutuante?: ReactNode
+  rodape?: ReactNode // barra inferior própria do projeto (no lugar de `abas`), acima do indicador de início
   alturaClassName?: string
   conteudoClassName?: string
   children: ReactNode
@@ -72,8 +74,9 @@ export function TelaMobile({
         )}
         <div className={cn(!semMargem && 'p-4')}>{children}</div>
       </div>
-      {flutuante && <div className={cn('absolute right-3 z-10', abas && abas.length > 0 ? 'bottom-[calc(4.5rem+var(--safe-bottom,0px))]' : 'bottom-[calc(1rem+var(--safe-bottom,0px))]')}>{flutuante}</div>}
-      {abas && abas.length > 0 && (
+      {flutuante && <div className={cn('absolute right-3 z-10', (rodape || (abas && abas.length > 0)) ? 'bottom-[calc(4.5rem+var(--safe-bottom,0px))]' : 'bottom-[calc(1rem+var(--safe-bottom,0px))]')}>{flutuante}</div>}
+      {rodape && <div className="shrink-0 bg-white pb-[var(--safe-bottom,0px)]">{rodape}</div>}
+      {!rodape && abas && abas.length > 0 && (
         <nav aria-label="Navegação principal" className="flex h-[calc(3.5rem+var(--safe-bottom,0px))] shrink-0 border-t border-outline-variant bg-background/70 pb-[var(--safe-bottom,0px)] backdrop-blur-[25px]">
           {abas.map(({ id, rotulo, icone: Icone }) => {
             const ativa = id === abaAtiva

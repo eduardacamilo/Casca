@@ -35,10 +35,14 @@ export const espacoDoEstudante: DadosProjeto = {
       profile: 'Estudante',
       dispositivo: 'mobile',
       steps: [
+        { title: 'Notificações', path: '/notificacoes', profile: 'Estudante', note: 'Abas Pendências, Avisos e Notícias (Figma ↳ Estudante, Notificações). Toque num aviso ou numa notícia para abrir o detalhe em folha.', action: 'Troque de aba e abra um aviso.', result: 'O aviso abre numa folha e fica marcado como lido.', availability: 'simulado' },
         { title: 'Home no celular', path: '/home-estudante-mobile', profile: 'Estudante', note: 'Tela de teste reproduzida do Figma (Espaço do Estudante - EducaUI, Home - Main): cabeçalho azul com busca e atalhos, quadro de horário, acessos, notas e blog, com barra de navegação inferior de 5 itens.' },
       ],
     },
   ],
-  // estados: { query: [], routes: [] },        estados de preview das telas do projeto (ver src/screens.ts)
+  // Estados de preview das telas do projeto (seletor de estado da casca; ver src/screens.ts)
+  estados: {
+    query: [{ entity: 'notificações', path: '/notificacoes', options: [{ value: 'com-itens', label: 'Com notificações' }, { value: 'vazio', label: 'Sem notificações (estados vazios)' }] }],
+  },
   // rastreabilidade: { stories: [], ... },      HUs, telas, elementos, fluxos e lacunas (ver src/traceability.ts)
 }

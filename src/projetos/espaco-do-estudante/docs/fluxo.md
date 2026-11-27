@@ -5,6 +5,7 @@ Registro das regras de negócio do Espaço do Estudante e do percurso decidido. 
 
 ## Fluxos (na ordem em que acontecem no sistema)
 1. **Home do Estudante** (`/home-estudante-mobile`): o estudante abre o app e vê horário do dia, acessos rápidos, notas e blog.
+2. **Notificações** (`/notificacoes`): abas Pendências (boletos e documentos a resolver), Avisos (com não lidos e "Marcar como lidas") e Notícias; aviso e notícia abrem o detalhe em folha.
 
 ## Perfis
 - **Estudante**: usa o app no celular; vê apenas os próprios dados (horário, notas, documentos e financeiro).
