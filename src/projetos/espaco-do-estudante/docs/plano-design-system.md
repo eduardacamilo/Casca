@@ -46,10 +46,10 @@ THUMBNAIL, DOCUMENTATION, PLAYGROUND (↳ Ignorar, ↳ Melhorias) e as páginas-
 | Search | Search_Bar [15] | feito |
 | | Search_View_Modal [4], Search_View full-screen [4], Search_Simple_AI [3] | falta |
 | Select | Select [12] | feito |
-| Lists | List item -4 / -2 / 0 Density [197/217/300] | falta (base M3 de listas) |
+| Lists | List item -4 / -2 / 0 Density [197/217/300] | feito: `ItemLista` |
 | Dividers | Horizontal/Vertical (7), Divider_Data [2] | feito (falta Divider_Data) |
 | Progress indicators | circular/linear determinate e indeterminate | feito |
-| | Step_Line [8], Step_Item_Container [6], Step_item_Mark [3], Line_Status_Step_Item [4], loaders animados | falta (etapas) |
+| | Step_Line [8], Step_Item_Container [6], Step_item_Mark [3], Line_Status_Step_Item [4], loaders animados | feito: `BarraEtapas`, `MarcadoresEtapas`, `LinhaDoTempo` (faltam os loaders animados) |
 | Sliders | Range Selection [12], Centered [12], Discrete [14], Continuous [12], Slider_Page_Indicator [3] | falta |
 | Carousel | Carousel [8], Full screen [1], Carousel_Image [2], Group_Image [5], Dots_Slide [2] | falta |
 | Date pickers | Docked [3], Input [3], Modal [4] | feito |
@@ -64,7 +64,7 @@ THUMBNAIL, DOCUMENTATION, PLAYGROUND (↳ Ignorar, ↳ Melhorias) e as páginas-
 | Table & Pagination | Table unit [6], Pagination [21] | feito (linha de 56 px) |
 | Skeleton | 4 conjuntos de skeleton por tipo de card | parcial |
 | Upload file | Upload_File [3], Upload_Document [27], Loader [4], PDF_Loader [6] | parcial |
-| Nav/Tabs | Primary/Secondary tabs, Tabs [10], Tab_Nav [6], Tab_Neutral_Base [2] | feito (falta Tab_Nav) |
+| Nav/Tabs | Primary/Secondary tabs, Tabs [10], Tab_Nav [6], Tab_Neutral_Base [2] | feito (Tab_Nav: `AbasPilula`) |
 | Nav/Menu | Menu [3] e list items por densidade | feito |
 | Nav/Navigation | Navigation bar [6], Navigation Rail [3], Navigation Drawer, Nav items | parcial (barra inferior do mobile existe; faltam Rail e Drawer) |
 | Nav/Top bars | Top_App_Bar [12], Header_Types [27], Top_Chat Mobile/Desktop [6/7] | feito: `CabecalhoApp`, `CabecalhoDesktop` (falta busca e chat) |
@@ -97,7 +97,7 @@ Composições próprias do app; ficam no projeto, agrupadas por domínio.
 
 ## Ordem (revista pelo uso real nas telas, ver [`telas-figma.md`](./telas-figma.md))
 1. ~~Temas por perfil de curso~~ (feito).
-2. **Fase 2 pelos mais usados**: ~~Top_App_Bar e Header_Types; Header_ModalSheet~~ (feitos); Tab_Nav; listas M3 (densidade 0); etapas (Step_Line e marcadores); Button_Link_Profile; chips assistivo e de filtro; Badge_Marker; FAB pequeno de fechar; Thumbs_Button; Textarea e Upload completos.
+2. **Fase 2 pelos mais usados**: ~~Top_App_Bar e Header_Types; Header_ModalSheet~~ (feitos); ~~Tab_Nav; listas M3; etapas~~ (feitos); Button_Link_Profile; chips assistivo e de filtro; Badge_Marker; FAB pequeno de fechar; Thumbs_Button; Textarea e Upload completos.
 3. **Ilustrações**: Ilustra_Ok, feedback positivo/negativo e os estados vazios (no `EmptyState`).
 4. Restante da Fase 2 (Segmented, FAB completo, Navigation Rail/Drawer, Search View, tooltip rico, sliders, carrossel, time picker) e da Fase 1 (Brand, Grids, Imagery, Acessibilidade).
 5. Fase 3 sob demanda, começando por List_UC_Item_Info, Card_Summary_Details, Card_Events_Types, chat e Card_Register Info_Selectable.

@@ -362,3 +362,16 @@ Ficam em `design-system/componentes/` e aparecem na vitrine (seções do projeto
 - **`CabecalhoFolha`** = Header_ModalSheet: título 16/24 Medium e linha inferior `#E1E7F8`; `tipo` fechar (X em círculo `#F2F4F6` de 30px), voltar (seta em círculo com contorno) e duplo (Voltar, título central e X). No modo Mobile a alça de arraste é desenhada pela casca.
 - Ainda não feitos: Header_Types de busca (tipo 8; usar `Search_Bar`) e de chat (tipo 14 e Top_Chat; entram com o chat).
 
+### Abas em pílula (`componentes/abas.tsx`, Tab_Nav)
+- `AbasPilula`: pílulas com rolagem horizontal e setas do teclado. Inativa branca com contorno `#E1E7F8` e rótulo na cor principal forte (posição 800); ativa `tipo="basico"` (Primary Fixed, posição 100) ou `tipo="destaque"` (Primary Container, posição 700, rótulo branco). `tamanho` md 36px (14/20 Bold) ou sm 28px (12/16 Bold). `aviso` mostra o ponto vermelho de 6px.
+- Abas M3 com linha inferior (Primary/Secondary tabs) continuam com `Tabs` da casca.
+
+### Listas (`componentes/lista.tsx`, List item)
+- `ItemLista` (e `Lista`/`ItemDaLista` para `ul`/`li`): `linhaSuperior` 12/16 Medium, `titulo` 16/24, `apoio` 14/20 (2 linhas no item de 3 linhas), `textoFinal`, `inicio` (ícone 24px, avatar 40px, Checkbox, Radio, Switch), `fim`, `seta` e `divisoria`.
+- Altura mínima: 56 / 72 / 88 px para 1 / 2 / 3 linhas; `densidade` -2 e -4 tiram 8 e 16px. Com `onClick` ou `href` o item inteiro é clicável (camada de estado de 8%); `selecionado` usa Primary Fixed.
+
+### Etapas (`componentes/etapas.tsx`)
+- `BarraEtapas` (Step_Line): barra de 6px em Secondary (`#F9E0F1` / `#F86EAB`), com `atual` e `total`.
+- `MarcadoresEtapas` (Group_Steps_Mark): números em pílula de 28px ligados por linha de 4px; atual na cor principal, concluída em `#F2F4F6` com check.
+- `LinhaDoTempo` (Step_Item_Container, Line_Status_Step_Item): status do mais recente ao mais antigo, ponto de 24px (concluída: rosa com check; atual: contorno com ponto; pendente: contorno cinza) e linha vertical `#E1E7F8`. `recolhivel` mostra só o status atual e um botão para abrir o histórico.
+
