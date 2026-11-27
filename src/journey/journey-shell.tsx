@@ -775,6 +775,11 @@ export function JourneyShell() {
               <h1 className="text-sm font-semibold tracking-tight text-foreground">{appProduct}</h1>
               <Button size="icon-sm" variant="outline" aria-label="Recolher painel" tooltip="Recolher painel" title="Recolher painel" onClick={() => setPainelMin(true)}><PanelLeftClose /></Button>
             </div>
+            {/* Projeto carregado na casca (src/projetos) */}
+            <div className="casca-grupo grid gap-1 rounded-xl border p-3">
+              <span className="px-1.5 pt-0.5 pb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">Projeto</span>
+              <ProjectSelect />
+            </div>
             <div className="casca-grupo grid rounded-xl border p-2">
               <Button size="sm" variant="ghost" className="justify-start" aria-pressed={!designSystemOpen && !analysisActive && !componentsOpen && !indicadoresOpen && !jornadaAberta} onClick={showPrototype}>
                 <Monitor /> Protótipo <ChevronRight className="ml-auto" />
@@ -903,8 +908,6 @@ export function JourneyShell() {
             <div className="relative flex h-full min-h-0 flex-col transition-[width]" style={{ width: devices.find((d) => d.id === device)!.width, maxWidth: designSystemOpen || knowledgeOpen ? 'none' : largura + 48 }}>
             {/* Perfil da etapa atual, separado do topo */}
             {(!analysisActive || sideWorkspace) && !designSystemOpen && <div className="mt-3 mb-3 flex items-start gap-2">
-              {/* Projeto carregado na casca (src/projetos) */}
-              <ProjectSelect />
               {/* Troca de perfil: abre a 1ª jornada iniciada por ele, na 1ª etapa */}
               <DropdownMenu>
                 <DropdownMenuTrigger
