@@ -48,4 +48,14 @@ export const educaUI: DesignSystemProjeto = {
   ],
   raios: [{ rotulo: 'Card', valor: '12 px' }, { rotulo: 'Campo', valor: '8 px' }, { rotulo: 'Botão e tag', valor: 'pílula' }],
   coresNomeadas: coresFigmaEducaUI,
+  // Figma "Cores - Perfis": cor principal por tipo de curso (estilos em ./educaui.css, bloco de temas)
+  temas: [
+    { nome: 'Padrão', cor: '#1932D4' },
+    { id: 'aprendizagem', nome: 'Aprendizagem Industrial', cor: '#D7641D' },
+    { id: 'profissionais', nome: 'Cursos Profissionais', cor: '#6F3FCF' },
+    { id: 'unisenai', nome: 'Uni Senai', cor: '#005CA9' },
+    { id: 'tecnico', nome: 'Técnico', cor: '#3A9A87' },
+    { id: 'cooperativa', nome: 'Educação Cooperativa', cor: '#107CD1' },
+    { id: 'responsavel', nome: 'Responsável', cor: '#1A9278' },
+  ],
 }

@@ -331,3 +331,22 @@ O formato é pílula (Figma: Tag_Types). O contorno de cada tag (`box-shadow` in
 - **Snackbar**: azul escuro, Blue 900 `#00117D` com texto branco (tema escuro: `#001EB8`).
 - **Tabela**: linha de **56 px**, equilíbrio entre os 40 px densos e os 72 px do Figma.
 - Plano completo: [`plano-design-system.md`](./plano-design-system.md).
+
+## Temas por perfil de curso (Figma "Cores - Perfis")
+A cor principal do EducaUI muda com o tipo de curso do estudante e com o perfil Responsável. As bordas (Outline Variant `#E1E7F8`), os neutros e as cores de feedback não mudam.
+
+| Tema | `data-tema` | Primary | Fonte no Figma |
+|---|---|---|---|
+| Padrão | (nenhum) | `#1932D4` | M3 Light_Mode / md1_padrão |
+| Aprendizagem Industrial | `aprendizagem` | `#D7641D` | M3 Light_Aprendizagem |
+| Cursos Profissionais | `profissionais` | `#6F3FCF` | M3 Light_Profissionais |
+| Uni Senai | `unisenai` | `#005CA9` | M3 Light_Unisenai |
+| Técnico | `tecnico` | `#3A9A87` | md6_tecnico |
+| Educação Cooperativa | `cooperativa` | `#107CD1` | md7_corporativa |
+| Responsável | `responsavel` | `#1A9278` | M3 Light_Responsável |
+
+- **No código:** a cor principal vem das variáveis `--edu-p-100` a `--edu-p-1000` em `design-system/educaui.css`. Cada posição corresponde a um papel do M3: 600 Primary, 700 Primary Container, 500 Surface Primary Tint, 200 Inverse Primary, 100 Primary Fixed, 1000 On Primary Fixed, 300 Primary Fixed Dim, 800 On Primary Fixed Variant; 400 e 900 são tons da paleta. Cada tema redefine as dez posições.
+- **Na casca:** o tema vem do perfil (`ProfileDef.tema` em `dados.ts`). O perfil Estudante tem um subperfil por curso; ao trocar o subperfil, o protótipo troca o tema (`data-tema` no `<html>`, aplicado por `src/journey/profile.ts`).
+- **Na vitrine:** botões "Temas por perfil de curso" para pré-visualizar.
+- Cor nova no CSS do EducaUI: use `var(--edu-p-600)` (e demais posições) em vez do hex do azul, para acompanhar o tema.
+- SCTEC (verde, `md8_SCTEC`) existe no Figma só para Login e Recuperar conta; não entrou como tema.

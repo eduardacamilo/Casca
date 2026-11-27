@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { profileOf } from './profiles'
 
 // Perfil ativo dentro do protótipo, enviado pela casca. Use nas telas:
 //   const perfil = useProfile(); if (perfil === 'Perfil Exemplo A') …
@@ -8,7 +9,14 @@ let inShell = false
 const subs = new Set<() => void>()
 export type ImpersonatedUser = { nome: string; email: string; perfil: string; returnProfile: string; ocultarAcoesAdmin: boolean }
 let impersonated: ImpersonatedUser | null = null
-const notify = () => subs.forEach((f) => f())
+// Tema do Design System conforme o perfil/curso (ProfileDef.tema): data-tema no <html> do protótipo.
+const aplicarTema = () => {
+  const tema = current ? profileOf(current).tema : undefined
+  if (tema) document.documentElement.dataset.tema = tema
+  else delete document.documentElement.dataset.tema
+}
+aplicarTema()
+const notify = () => { aplicarTema(); subs.forEach((f) => f()) }
 
 addEventListener('message', (e: MessageEvent) => {
   if (e.origin === location.origin && e.data?.src === 'protoshell-shell' && e.data.profile) {

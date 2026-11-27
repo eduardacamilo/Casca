@@ -14,7 +14,7 @@ THUMBNAIL, DOCUMENTATION, PLAYGROUND (↳ Ignorar, ↳ Melhorias) e as páginas-
 ## Fase 1 — Fundamentos que faltam
 | Página | Conteúdo no Figma | Situação |
 |---|---|---|
-| Colors | tokens Light/Dark, `.Shape`, Cores - Perfis | feito (falta: cores por perfil) |
+| Colors | tokens Light/Dark, `.Shape`, Cores - Perfis | feito (temas por curso aplicados pelo perfil na casca) |
 | Typography | escala M3 | feito |
 | Icones | Material + ícones próprios + Agenda Digital | feito |
 | Brand | Logo-senai [3], logo-sesi-senai [3], logo-sesi [3], Logos [2], Logo EE vertical/horizontal | falta |
@@ -96,7 +96,7 @@ Composições próprias do app; ficam no projeto, agrupadas por domínio.
 | Mensagens do Sistema | textos de sistema (desktop) | guia de mensagens em `docs/` |
 
 ## Ordem (revista pelo uso real nas telas, ver [`telas-figma.md`](./telas-figma.md))
-1. **Temas por perfil de curso** (Colors → Cores - Perfis): Padrão, Aprendizagem Industrial, Cursos Profissionais, Uni Senai, Técnico, Educação Cooperativa e Responsável.
+1. ~~Temas por perfil de curso~~ (feito).
 2. **Fase 2 pelos mais usados**: Top_App_Bar e Header_Types; Header_ModalSheet; Tab_Nav; listas M3 (densidade 0); etapas (Step_Line e marcadores); Button_Link_Profile; chips assistivo e de filtro; Badge_Marker; FAB pequeno de fechar; Thumbs_Button; Textarea e Upload completos.
 3. **Ilustrações**: Ilustra_Ok, feedback positivo/negativo e os estados vazios (no `EmptyState`).
 4. Restante da Fase 2 (Segmented, FAB completo, Navigation Rail/Drawer, Search View, tooltip rico, sliders, carrossel, time picker) e da Fase 1 (Brand, Grids, Imagery, Acessibilidade).

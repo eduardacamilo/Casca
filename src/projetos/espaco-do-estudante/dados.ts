@@ -17,8 +17,16 @@ export const espacoDoEstudante: DadosProjeto = {
   },
   designSystem: educaUI,
   perfis: [
-    // Estudante: usa o app do estudante no celular (jornada abre no modo Mobile).
-    { name: 'Estudante', grupo: 'Estudante', color: '#1932D4', user: { nome: 'Talya Fernandes', email: 'talya.fernandes@example.com', cargo: 'Matrícula 123321' } },
+    // Estudante: um subperfil por tipo de curso; cada um aplica o tema de cor do curso (Figma "Cores - Perfis").
+    // 'Estudante' (Padrão) é o nome usado nas jornadas.
+    { name: 'Estudante', grupo: 'Estudante', caixa: 'Padrão', color: '#1932D4', user: { nome: 'Talya Fernandes', email: 'talya.fernandes@example.com', cargo: 'Matrícula 123321' } },
+    { name: 'Estudante: Aprendizagem Industrial', grupo: 'Estudante', caixa: 'Aprendizagem Industrial', tema: 'aprendizagem', color: '#D7641D', user: { nome: 'Talya Fernandes', email: 'talya.fernandes@example.com', cargo: 'Matrícula 123321' } },
+    { name: 'Estudante: Cursos Profissionais', grupo: 'Estudante', caixa: 'Cursos Profissionais', tema: 'profissionais', color: '#6F3FCF', user: { nome: 'Talya Fernandes', email: 'talya.fernandes@example.com', cargo: 'Matrícula 123321' } },
+    { name: 'Estudante: Uni Senai', grupo: 'Estudante', caixa: 'Uni Senai', tema: 'unisenai', color: '#005CA9', user: { nome: 'Talya Fernandes', email: 'talya.fernandes@example.com', cargo: 'Matrícula 123321' } },
+    { name: 'Estudante: Técnico', grupo: 'Estudante', caixa: 'Técnico', tema: 'tecnico', color: '#3A9A87', user: { nome: 'Talya Fernandes', email: 'talya.fernandes@example.com', cargo: 'Matrícula 123321' } },
+    { name: 'Estudante: Educação Cooperativa', grupo: 'Estudante', caixa: 'Educação Cooperativa', tema: 'cooperativa', color: '#107CD1', user: { nome: 'Talya Fernandes', email: 'talya.fernandes@example.com', cargo: 'Matrícula 123321' } },
+    // Responsável: acompanha os dependentes (tema Responsável).
+    { name: 'Responsável', grupo: 'Responsável', tema: 'responsavel', color: '#1A9278', user: { nome: 'Marina Fernandes', email: 'marina.fernandes@example.com', cargo: 'Responsável' } },
   ],
   jornadas: [
     {

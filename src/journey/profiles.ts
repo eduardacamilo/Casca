@@ -9,7 +9,8 @@ import { projetoAtivo } from '@/projetos/registro'
 // Substitua pelos perfis reais do novo protótipo ao iniciar um projeto a partir do ProtoShell.
 export type Grupo = string
 // escolas: exemplo de lista de escopo (perfis que só veem um subconjunto de dados vinculado a eles).
-export type ProfileDef = { name: string; color: string; grupo?: Grupo; caixa?: string; avaliacao?: boolean; user?: { nome: string; email: string; cargo?: string }; dr?: { sigla: string; nome: string }; escolas?: string[] }
+// tema: variação de cor do Design System do projeto para este perfil (vai como data-tema no <html> do protótipo).
+export type ProfileDef = { name: string; color: string; grupo?: Grupo; caixa?: string; tema?: string; avaliacao?: boolean; user?: { nome: string; email: string; cargo?: string }; dr?: { sigla: string; nome: string }; escolas?: string[] }
 
 const corExemploB = '#059669'
 // Perfis de exemplo da casca + perfis do projeto ativo (src/projetos/<id>/dados.ts).
@@ -30,4 +31,5 @@ export const grupoDe = (name: string): Grupo | undefined => profileOf(name).grup
 // Variante regional de um perfil (ex.: "Perfil Exemplo A (SP)") tem as mesmas telas do perfil-base;
 // o sufixo "(UF)" é só um exemplo de convenção — adapte-a se o seu protótipo tiver variantes assim.
 export const perfilBase = (perfil: string) => perfil.replace(/ \([A-Z]{2}\)$/, '')
-export const perfilPode = (lista: readonly string[] | undefined, perfil: string) => !lista || lista.includes(perfil) || lista.includes(perfilBase(perfil))
+// A lista pode ter nomes de perfil ou de grupo (ex.: profiles: ['Estudante'] vale para todos os cursos do Estudante).
+export const perfilPode = (lista: readonly string[] | undefined, perfil: string) => !lista || lista.includes(perfil) || lista.includes(perfilBase(perfil)) || lista.includes(grupoDe(perfil) ?? '')

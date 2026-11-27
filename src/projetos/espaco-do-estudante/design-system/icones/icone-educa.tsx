@@ -47,7 +47,7 @@ export function Emoji({ nome, tamanho = 16, rotulo, className }: { nome: NomeEmo
 
 // ── Icon_Circle: ícone dentro de um círculo ──
 const estiloCirculo = {
-  brand: { fundo: '#F2F4F6', cor: '#1932D4' },
+  brand: { fundo: '#F2F4F6', cor: 'var(--edu-p-600, #1932D4)' },
   neutro: { fundo: '#F2F4F6', cor: '#444655' },
   secundario: { fundo: '#F9E0F1', cor: '#F86EAB' },
 } as const
@@ -65,9 +65,9 @@ export function IconeCirculo({ icone: Icon, estilo = 'brand', tamanho = 'sm', ro
 
 // ── Icon_Highlight: ícone em quadrado arredondado ──
 const hierarquiaDestaque = {
-  primaria: { fundo: '#E1E7F8', cor: '#1932D4' },
+  primaria: { fundo: 'var(--edu-p-100, #E1E7F8)', cor: 'var(--edu-p-600, #1932D4)' },
   secundaria: { fundo: '#F9E0F1', cor: '#F86EAB' },
-  neutra: { fundo: '#F2F4F6', cor: '#1932D4' },
+  neutra: { fundo: '#F2F4F6', cor: 'var(--edu-p-600, #1932D4)' },
   branca: { fundo: 'rgba(255, 255, 255, 0.1)', cor: '#FFFFFF' },
 } as const
 const tamanhoDestaque = { sm: { padding: 6, icone: 18, raio: 4 }, md: { padding: 8, icone: 24, raio: 8 } } as const
@@ -84,10 +84,10 @@ export function IconeDestaque({ icone: Icon, hierarquia = 'primaria', tamanho = 
 
 // ── Landing_Icon: ícone de conteúdo (padrão, imagem, vídeo, documento) ──
 const tipoLanding = {
-  padrao: { cor: '#1932D4', borda: false },
+  padrao: { cor: 'var(--edu-p-600, #1932D4)', borda: false },
   imagem: { cor: '#27862C', borda: true },
   video: { cor: '#FF7352', borda: true },
-  documento: { cor: '#0D2ACF', borda: true },
+  documento: { cor: 'var(--edu-p-700, #0D2ACF)', borda: true },
 } as const
 const tamanhoLanding = { sm: { padding: 4, icone: 16 }, bg: { padding: 8, icone: 16 }, lg: { padding: 12, icone: 24 } } as const
 export type TipoIconeLanding = keyof typeof tipoLanding

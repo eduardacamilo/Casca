@@ -55,6 +55,8 @@ export type DesignSystemProjeto = {
   escalas?: { nome: string; tons: string[] }[]
   tipografia?: [string, string][]
   raios?: { rotulo: string; valor: string }[]
+  /** Variações de cor (data-tema no <html>), escolhidas pelo perfil (ProfileDef.tema). Sem id = tema padrão. */
+  temas?: { id?: string; nome: string; cor: string }[]
   /** Cores com o nome do Figma, para a inspeção mostrar o token ao lado do hex. */
   coresNomeadas?: { name: string; value: string }[]
 }

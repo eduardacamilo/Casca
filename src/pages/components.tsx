@@ -8,6 +8,13 @@ import { projetoAtivo } from '@/projetos/registro'
 import { secoesVitrinePorProjeto } from '@/projetos/vitrines'
 // Design System do projeto ativo (ou o tema neutro): tokens lidos do CSS em uso, escalas e tipografia do projeto.
 const secoesDoProjeto = secoesVitrinePorProjeto[projetoAtivo.id] ?? []
+// Prévia de tema na vitrine: troca o data-tema do <html> (no protótipo, quem escolhe é o perfil/curso da casca).
+function SeletorTema() {
+  const [tema, setTema] = useState(() => document.documentElement.dataset.tema ?? '')
+  if (!ds.temas?.length) return null
+  const escolher = (id: string) => { if (id) document.documentElement.dataset.tema = id; else delete document.documentElement.dataset.tema; setTema(id) }
+  return <div className="mt-5"><p className="mb-2 text-xs font-semibold tracking-wide text-[#aab6bb] uppercase">Temas por perfil de curso</p><div className="flex flex-wrap gap-2">{ds.temas.map((item) => <button key={item.id ?? 'padrao'} type="button" aria-pressed={tema === (item.id ?? '')} onClick={() => escolher(item.id ?? '')} className="flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-xs text-[#eef2f3] hover:bg-white/10 aria-pressed:border-white/60 aria-pressed:bg-white/10"><span className="size-3 rounded-full" style={{ background: item.cor }} />{item.nome}</button>)}</div><p className="mt-2 text-xs text-[#aab6bb]">No protótipo, o tema vem do perfil e do curso escolhidos na casca (Perfil Estudante → Subperfil).</p></div>
+}
 const valorToken = (nome: string) => typeof document === 'undefined' ? '' : getComputedStyle(document.documentElement).getPropertyValue(nome).trim()
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -244,6 +251,7 @@ export default function Components() {
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
             {ds.referencias.map((ref) => <a key={ref.url} className="text-[#98A4FF] underline-offset-4 hover:underline" href={ref.url} target="_blank" rel="noreferrer">{ref.rotulo}</a>)}
           </div>
+          <SeletorTema />
           <div className="mt-6 grid gap-3 sm:grid-cols-3"><div className="rounded-xl bg-[#00117D] p-4"><strong className="block text-2xl text-[#98A4FF]">{libraryCount}</strong><span className="text-sm">componentes da biblioteca</span></div><div className="rounded-xl bg-[#182c3d] p-4"><strong className="block text-2xl text-[#8abaff]">{projectCount}</strong><span className="text-sm">componentes próprios</span></div><div className="rounded-xl bg-[#292e32] p-4"><strong className="block text-2xl">{ds.fonte}</strong><span className="text-sm">tipografia do protótipo</span></div></div>
         </section>
 
