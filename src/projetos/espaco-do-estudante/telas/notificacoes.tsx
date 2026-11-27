@@ -9,10 +9,10 @@ import IconCampaign from '~icons/material-symbols/campaign'
 import IconReceipt from '~icons/material-symbols/receipt-long-outline'
 import { AbasPilula } from '../design-system/componentes/abas'
 import { IconeCabecalho, CabecalhoFolha } from '../design-system/componentes/cabecalhos'
-import { FabFechar } from '../design-system/componentes/acoes'
 import { Ilustracao } from '../design-system/ilustracoes/ilustracao'
 import type { NomeIlustracao } from '../design-system/ilustracoes/catalogo'
 import { RodapeEstudante } from './navegacao-estudante'
+import { FolhaNoticia } from './folha-noticia'
 
 // Notificações do Estudante (Figma Espaço do Estudante - EducaUI, ↳ Estudante, seção Notificações):
 // abas Pendências, Avisos e Notícias; aviso abre em folha, notícia abre em folha com imagem. Dados fictícios.
@@ -91,18 +91,6 @@ export default function NotificacoesEstudante() {
       </DialogContent>
     </Dialog>
 
-    <Dialog open={!!noticia} onOpenChange={(aberto) => !aberto && setNoticia(null)}>
-      <DialogContent showCloseButton={false} className="gap-0 overflow-hidden p-0">
-        <div className="relative h-36 bg-gradient-to-br from-[var(--edu-p-900)] via-[var(--edu-p-600)] to-[#F86EAB]">
-          <FabFechar className="absolute top-1 right-1" onClick={() => setNoticia(null)} />
-        </div>
-        <div className="space-y-1 px-4 pt-4 pb-8">
-          <DialogTitle className="text-[22px] leading-7 font-normal !text-[#15161F]">{noticia?.titulo}</DialogTitle>
-          <p className="text-sm leading-5 text-[#8B8B97]">{noticia?.quando}</p>
-          <p className="pt-5 text-sm leading-5 text-[#15161F]">Prepare-se para mais uma experiência literária! O encontro acontece online, às 18h30. Participe e compartilhe suas reflexões sobre a leitura.</p>
-          <p className="pt-3 text-sm leading-5 text-[#15161F]">#rededebibliotecassesisenai #incentivoaleitura</p>
-        </div>
-      </DialogContent>
-    </Dialog>
+    <FolhaNoticia noticia={noticia} onFechar={() => setNoticia(null)} />
   </>
 }
