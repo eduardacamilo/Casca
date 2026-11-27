@@ -20,6 +20,7 @@ import { RodapeEstudante } from './navegacao-estudante'
 import { FolhaNoticia, type Noticia } from './folha-noticia'
 import { FolhaCurso, MenuMaisOpcoes } from './home-extras'
 import { Carrossel } from '../design-system/componentes/carrossel'
+import { QuadroHorarioHome } from './quadro-horario-home'
 
 // Home do Estudante (Figma Espaço do Estudante - EducaUI, ↳ Estudante, "Home - Main", nó 96862:8736), montada com os
 // componentes do EducaUI. A cor principal acompanha o tema do curso (subperfil do Estudante na casca). Dados fictícios;
@@ -41,9 +42,9 @@ const banners = ['from-[var(--edu-p-900)] to-[var(--edu-p-500)]', 'from-[#F86EAB
 const chaveAviso = storageKey('home-estudante:avisos-vistos')
 const avisosJaVistos = () => { try { return sessionStorage.getItem(chaveAviso) === '1' } catch { return true } }
 const aulas = [
-  { titulo: 'Ciências Humanas e Sociais Aplicadas', hora: '07:10', sala: 'TJ - LABINFO - 01 OK', cor: '#C243B5' },
-  { titulo: 'Matemática e suas Tecnologias I', hora: '08:10', sala: 'TJ - LABINFO - 01 OK', cor: '#43A047' },
-  { titulo: 'Mundo do Trabalho', hora: '09:10', sala: 'TJ - LABINFO - 01 OK', cor: 'var(--edu-p-600)' },
+  { titulo: 'Ciências Humanas e Sociais Aplicadas I', horario: '07:10', sala: 'TJ - LABINFO - 01 OK', cor: '#C73F9E' },
+  { titulo: 'Matemática e suas Tecnologias I', horario: '08:10', sala: 'TJ - LABINFO - 01 OK', cor: '#58A04A' },
+  { titulo: 'Mundo do Trabalho', horario: '09:10', sala: 'TJ - LABINFO - 01 OK', cor: '#1932D4' },
 ]
 const notas = [
   { disciplina: 'Mundo do Trabalho', media: '5,00', faltas: '3', cor: '#6F3FCF', fundo: '#EEE4FF' },
@@ -117,25 +118,7 @@ export default function HomeEstudanteMobile() {
         </header>
 
         <div className="space-y-6 py-4">
-          <Secao titulo="Quadro de horário" apoio="Hoje">
-            <div className="flex gap-2 overflow-x-auto px-4 [scrollbar-width:none]">
-              <article className="flex w-[304px] shrink-0 gap-4 rounded-xl bg-white p-4">
-                <div className="flex w-14 shrink-0 flex-col">
-                  <span className="text-sm text-[#15161F]">Qua</span>
-                  <span className="text-[32px] leading-10 text-[#15161F]">23</span>
-                  <span className="mt-auto text-xs whitespace-nowrap text-[#8B8B97]">4 eventos</span>
-                </div>
-                <ul className="min-w-0 flex-1 space-y-1.5">{aulas.map((a) => <li key={a.titulo} className="rounded-md px-2 py-1 text-white" style={{ background: a.cor }}>
-                  <p className="truncate text-[11px] leading-4 font-bold">{a.titulo}</p>
-                  <p className="flex justify-between gap-2 text-[10px] leading-3"><span>{a.hora}</span><span className="truncate">{a.sala}</span></p>
-                </li>)}</ul>
-              </article>
-              <button type="button" className="relative w-32 shrink-0 overflow-hidden rounded-xl bg-white p-4 text-left">
-                <span className="relative z-10 text-sm leading-5 font-bold text-[#15161F]">Identificação Estudantil</span>
-                <span aria-hidden className="absolute -right-6 -bottom-6 size-24 rounded-full bg-gradient-to-br from-[#F86EAB] to-[var(--edu-p-600)] opacity-80" />
-              </button>
-            </div>
-          </Secao>
+          <QuadroHorarioHome diaSemana="Qua" dia="23" eventos={aulas} totalEventos={4} />
 
           <Secao titulo="Acessar">
             <div className="grid grid-cols-[1.1fr_1fr] gap-2 px-4">
