@@ -28,20 +28,20 @@ THUMBNAIL, DOCUMENTATION, PLAYGROUND (↳ Ignorar, ↳ Melhorias) e as páginas-
 | Página | Conjuntos | Situação |
 |---|---|---|
 | Buttons | Buttons [540] | feito |
-| | Button_Icon [125], Thumbs_Button [8] | parcial |
+| | Button_Icon [125], Thumbs_Button [8] | parcial (`BotaoPolegar` feito) |
 | | Segmented button: Button_Segmented_IconGroup [5], Button_Item_Segmented_Icon [54], emoji [4/54] | falta |
-| | FAB_Small [36], FAB_Small_Label [16], Small FAB_Button_Close | falta |
-| | Button_Link_Profile [5], Buttom_Link_Social_Icon [2], Button_Emoji_Time [4], Button_Publi_Post | falta (produto) |
+| | FAB_Small [36], FAB_Small_Label [16], Small FAB_Button_Close | parcial (`FabFechar` feito) |
+| | Button_Link_Profile [5], Buttom_Link_Social_Icon [2], Button_Emoji_Time [4], Button_Publi_Post | parcial (`BotaoLinkPerfil` feito) |
 | Chips/Tags | Tag_Basic [84], Tag_Types [48] | feito |
-| | Input_Chip [16], Assistive_Chip [36], Filter_Chip [24], Suggestion_Chip [48] | falta |
-| Badges | Badges [6], Badge_Marker [30] | parcial (falta Badge_Marker) |
+| | Input_Chip [16], Assistive_Chip [36], Filter_Chip [24], Suggestion_Chip [48] | parcial (`ChipAssistivo`, `ChipFiltro` feitos) |
+| Badges | Badges [6], Badge_Marker [30] | feito (`MarcadorBadge`) |
 | Alerts | Alert_Action [24] | feito |
 | Avatars | Generic_Avatar [102], Avatar_Kids [3], Group_Avatar_Profile | parcial (falta grupo e kids) |
 | Checkboxes | Checkboxes [30] | feito |
 | Radio button | Radio_Buttons [10] | feito |
 | Switch | Switch [20], Mode [2] | feito (falta Mode claro/escuro) |
 | Inputs | Text_Field_Basic [120], Combo_Box [12], Text_Field_Search [15] | feito |
-| | Textarea [14] | parcial |
+| | Textarea [14] | feito (`CampoTextoLongo`) |
 | | Input_Login [2] | falta |
 | Search | Search_Bar [15] | feito |
 | | Search_View_Modal [4], Search_View full-screen [4], Search_Simple_AI [3] | falta |
@@ -63,7 +63,7 @@ THUMBNAIL, DOCUMENTATION, PLAYGROUND (↳ Ignorar, ↳ Melhorias) e as páginas-
 | Tooltips | Plain [2], Tooltip [9], Rich Tooltip | parcial (falta Rich) |
 | Table & Pagination | Table unit [6], Pagination [21] | feito (linha de 56 px) |
 | Skeleton | 4 conjuntos de skeleton por tipo de card | parcial |
-| Upload file | Upload_File [3], Upload_Document [27], Loader [4], PDF_Loader [6] | parcial |
+| Upload file | Upload_File [3], Upload_Document [27], Loader [4], PDF_Loader [6] | feito (`EnvioArquivo`, `DocumentoAnexado`) |
 | Nav/Tabs | Primary/Secondary tabs, Tabs [10], Tab_Nav [6], Tab_Neutral_Base [2] | feito (Tab_Nav: `AbasPilula`) |
 | Nav/Menu | Menu [3] e list items por densidade | feito |
 | Nav/Navigation | Navigation bar [6], Navigation Rail [3], Navigation Drawer, Nav items | parcial (barra inferior do mobile existe; faltam Rail e Drawer) |
@@ -97,7 +97,7 @@ Composições próprias do app; ficam no projeto, agrupadas por domínio.
 
 ## Ordem (revista pelo uso real nas telas, ver [`telas-figma.md`](./telas-figma.md))
 1. ~~Temas por perfil de curso~~ (feito).
-2. **Fase 2 pelos mais usados**: ~~Top_App_Bar e Header_Types; Header_ModalSheet~~ (feitos); ~~Tab_Nav; listas M3; etapas~~ (feitos); Button_Link_Profile; chips assistivo e de filtro; Badge_Marker; FAB pequeno de fechar; Thumbs_Button; Textarea e Upload completos.
+2. **Fase 2 pelos mais usados**: ~~Top_App_Bar e Header_Types; Header_ModalSheet~~ (feitos); ~~Tab_Nav; listas M3; etapas~~ (feitos); ~~Button_Link_Profile; chips assistivo e de filtro; Badge_Marker; FAB pequeno de fechar; Thumbs_Button; Textarea e Upload~~ (feitos).
 3. **Ilustrações**: Ilustra_Ok, feedback positivo/negativo e os estados vazios (no `EmptyState`).
 4. Restante da Fase 2 (Segmented, FAB completo, Navigation Rail/Drawer, Search View, tooltip rico, sliders, carrossel, time picker) e da Fase 1 (Brand, Grids, Imagery, Acessibilidade).
 5. Fase 3 sob demanda, começando por List_UC_Item_Info, Card_Summary_Details, Card_Events_Types, chat e Card_Register Info_Selectable.

@@ -375,3 +375,18 @@ Ficam em `design-system/componentes/` e aparecem na vitrine (seções do projeto
 - `MarcadoresEtapas` (Group_Steps_Mark): números em pílula de 28px ligados por linha de 4px; atual na cor principal, concluída em `#F2F4F6` com check.
 - `LinhaDoTempo` (Step_Item_Container, Line_Status_Step_Item): status do mais recente ao mais antigo, ponto de 24px (concluída: rosa com check; atual: contorno com ponto; pendente: contorno cinza) e linha vertical `#E1E7F8`. `recolhivel` mostra só o status atual e um botão para abrir o histórico.
 
+### Botões do app (`componentes/acoes.tsx`)
+- `BotaoLinkPerfil` (Button_Link_Profile): atalho em linha com ícone em círculo de 32px (`#F2F4F6`), rótulo 14/20 e seta `#ABAAB4`; `selecionado` (cor principal a 5%), `selo` (estado Notificação) e `interruptor` (estado Switch).
+- `BotaoPolegar` (Thumbs_Button): útil / não útil, 40px com contorno; ativo com o ícone preenchido na cor principal.
+- `FabFechar` (Small FAB_Button_Close): X em círculo de 30px `#F2F4F6`, área de toque de 46px.
+
+### Chips e selos (`componentes/chips.tsx`)
+- `ChipAssistivo` (Assistive_Chip): 32px, ícone 18px e rótulo 14/20 Medium na cor principal; contorno `#E1E7F8` ou `elevado`.
+- `ChipFiltro` (Filter_Chip): desligado com contorno e texto `#444655`; ligado na cor principal com check; `menu` mostra a seta.
+- `MarcadorBadge` (Badge_Marker): número (99+) ou ícone; hierarquias neutra `#EAEFF3`, marca (cor principal), alerta `#D41F1F`, sucesso `#D0FFD2`/`#27862C` e clara (branco 20%); tamanhos sm 16, md 24, lg 28px.
+
+### Texto longo e arquivos (`componentes/campos.tsx`)
+- `CampoTextoLongo` (Textarea): rótulo dentro (16/24 vazio, 12/16 preenchido), `tipo` fill (`#F2F4F6`) ou outline, raio 8px; legenda 12/16 `#8B8B97` com `limite` (contador); `erro` em `#D41F1F`.
+- `EnvioArquivo` (Upload_File): cartão com contorno e raio 12px, botão "Anexar arquivo" e formatos aceitos (11/16 Medium). O envio é simulado (progresso no navegador).
+- `DocumentoAnexado` (Upload_Document): ícone por tipo (documento, imagem, vídeo), nome 12/16, tamanho 10/12, progresso circular rosa, remover ou baixar.
+

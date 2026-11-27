@@ -133,6 +133,7 @@ import IconAccountBalanceWalletOutline from '~icons/material-symbols/account-bal
 import IconFlowchartOutline from '~icons/material-symbols/flowchart-outline'
 import IconClose from '~icons/material-symbols/close'
 import IconLayersOutline from '~icons/material-symbols/layers-outline'
+import IconAttachFile from '~icons/material-symbols/attach-file'
 export {
   IconMonitorHeartOutline as Activity,
   IconErrorOutline as AlertCircle,
@@ -277,4 +278,5 @@ export {
   IconClose as X,
   IconClose as XIcon,
   IconLayersOutline as Layers,
+  IconAttachFile as Paperclip,
 }
