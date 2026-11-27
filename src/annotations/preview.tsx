@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react'
-import { MessageSquarePlus } from 'lucide-react'
+import { MessageSquarePlus } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { AnnotationPanel } from './panel'
 import { canEdit, usePins } from './store'

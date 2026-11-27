@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, CalendarDays, Maximize, Minimize, Presentation, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CalendarDays, Maximize, Minimize, Presentation, X } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 
 type Tipo = 'lista' | 'entregas' | 'cronograma' | 'perfis' | 'prototipo'

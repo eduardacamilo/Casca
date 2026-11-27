@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { FileText, Search, X } from 'lucide-react'
+import { FileText, Search, X } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'

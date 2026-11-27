@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Collapsible as CollapsiblePrimitive } from '@base-ui/react/collapsible'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown } from '@/components/icons'
 import { cn } from '@/lib/utils'
 import { SectionHeading } from '@/components/ui/section-heading'
 import { Button, buttonVariants } from '@/components/ui/button'

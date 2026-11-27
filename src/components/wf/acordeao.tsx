@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown } from '@/components/icons'
 import { cn } from '@/lib/utils'
 
 // Acordeão simples (um item que abre e fecha), no mesmo visual da Auditoria. Reutilizável em qualquer tela.

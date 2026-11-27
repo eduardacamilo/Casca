@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { Check } from '@/components/icons'
 import { cn } from '@/lib/utils'
 
 // Indicador de etapas (pílulas numeradas) para modais de cadastro em etapas: a atual em destaque, as concluídas com visto.

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { matchPath } from 'react-router-dom'
-import { ChevronLeft, ChevronRight, Eraser, FileText, Route, Target } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Eraser, FileText, Route, Target } from '@/components/icons'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'

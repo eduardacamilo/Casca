@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Popover } from '@base-ui/react/popover'
-import { Boxes, ChevronRight, ExternalLink, Search, X } from 'lucide-react'
+import { Boxes, ChevronRight, ExternalLink, Search, X } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'

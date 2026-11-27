@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Bug, CircleCheck, Clock, DollarSign, FileText, Flag, Lightbulb, Plus, Star, Tag, TriangleAlert, Users, X, type LucideIcon } from 'lucide-react'
+import { Bug, CircleCheck, Clock, DollarSign, FileText, Flag, Lightbulb, Plus, Star, Tag, TriangleAlert, Users, X, type LucideIcon } from '@/components/icons'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'

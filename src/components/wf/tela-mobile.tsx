@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import type { LucideIcon } from 'lucide-react'
-import { ArrowLeft } from 'lucide-react'
+import type { LucideIcon } from '@/components/icons'
+import { ArrowLeft } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { modoMobile } from '@/hooks/use-mobile'

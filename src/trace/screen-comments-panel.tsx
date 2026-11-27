@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { MessageSquareText, Pencil } from 'lucide-react'
+import { MessageSquareText, Pencil } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { getAuthor, setAuthor } from '@/annotations/store'

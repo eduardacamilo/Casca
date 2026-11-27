@@ -52,7 +52,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
   'stat-card': {
     summary: 'Indicador numérico com rótulo, dica e ícone em tom semântico.',
     api: 'label · value · hint? · icon? · tom? · compacto? · quebra?',
-    example: 'import { Users } from "lucide-react"\nimport { StatCard } from "@/components/wf/stat-card"\n\n<StatCard label="Itens" value="1.234" icon={Users} tom="blue" />',
+    example: 'import { Users } from "@/components/icons"\nimport { StatCard } from "@/components/wf/stat-card"\n\n<StatCard label="Itens" value="1.234" icon={Users} tom="blue" />',
   },
   dash: { summary: 'Blocos de indicadores e visão resumida usados nos painéis do projeto.' },
   'copia-texto': { summary: 'Texto com ação para copiar um valor importante, como número ou e-mail.' },

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Upload } from 'lucide-react'
+import { Upload } from '@/components/icons'
 import { DocumentoItem } from './documento-item'
 
 // Padrão de anexo no wireframe (um único arquivo; a área some depois de anexar): clicar na área já simula um arquivo anexado (sem seletor de arquivos).

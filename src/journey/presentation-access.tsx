@@ -1,5 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { LockKeyhole } from 'lucide-react'
+import { LockKeyhole } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { apresentacao, appProduct } from '@/projeto'

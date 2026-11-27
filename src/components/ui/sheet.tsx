@@ -5,7 +5,7 @@ import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
 import { cn } from "@/lib/utils"
 
 import { Button } from "@/components/ui/button"
-import { XIcon } from "lucide-react"
+import { XIcon } from '@/components/icons'
 
 // Sheets laterais abertas (sem escurecer o fundo): a tabela usa isso para manter em foco a linha que abriu o detalhe.
 let laterais = 0

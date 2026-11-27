@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
-import type { LucideIcon } from 'lucide-react'
-import { Home, Package, Palette, Smartphone } from 'lucide-react'
+import type { LucideIcon } from '@/components/icons'
+import { Home, Package, Palette, Smartphone } from '@/components/icons'
 import BemVindo from '@/pages/bem-vindo'
 import Produtos from '@/pages/produtos'
 import ExemploMobile from '@/pages/exemplo-mobile'

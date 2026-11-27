@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { matchPath, useLocation } from 'react-router-dom'
-import { Network, RefreshCw } from 'lucide-react'
+import { Network, RefreshCw } from '@/components/icons'
 import { analisar } from '@/trace/analyze'
 import { carregarFontes, type Fontes } from '@/trace/sources'
 import { norm, outro, vizinhos, type Edge, type Model, type Node } from '@/trace/model'

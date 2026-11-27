@@ -1,4 +1,4 @@
-import type { LucideIcon } from 'lucide-react'
+import type { LucideIcon } from '@/components/icons'
 import { cn } from '@/lib/utils'
 
 // Tons do Design System EducaUI para o ícone (caixa arredondada colorida ao lado do número).

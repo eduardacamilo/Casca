@@ -1,5 +1,5 @@
 import type * as React from 'react'
-import type { LucideIcon } from 'lucide-react'
+import type { LucideIcon } from '@/components/icons'
 import { cn } from '@/lib/utils'
 
 // Peças dos painéis (dashboards) de cada perfil, no padrão do Design System EducaUI.

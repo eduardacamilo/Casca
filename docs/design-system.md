@@ -10,7 +10,7 @@ Há três fontes diferentes de informação:
 | Tokens semânticos efetivamente aplicados | `html.ds-educaui` em `src/index.css` |
 | API e comportamento dos componentes | `src/components/ui` e `src/components/wf` |
 
-Material 3 é a base do arquivo Figma (papéis como Primary, On Primary, Surface, Outline, Container). O projeto usa React, shadcn/ui, Base UI, Tailwind CSS e Lucide; o Material 3 é referência de tokens, não uma dependência.
+Material 3 é a base do arquivo Figma (papéis como Primary, On Primary, Surface, Outline, Container). O projeto usa React, shadcn/ui, Base UI, Tailwind CSS e ícones Material Symbols; o Material 3 é referência de tokens, não uma dependência.
 
 ## Escopo
 - Vale **só para o layout do protótipo** (AppShell, menu, telas em `src/pages`, `src/components/wf` e `ui`).
@@ -274,6 +274,18 @@ No protótipo (`AttachField`): padding de 16px, contorno **tracejado de 2px em O
 
 ### Nav/Headers e Lists (páginas lidas, sem especificação-base)
 `Nav/Headers` traz cabeçalhos de página do produto (com botões segmentados de seção, como Financeiro, Pedagógico e Secretaria) e `Lists` traz listas de itens do produto com ícone, nome e conteúdo. Nenhuma das duas define um bloco genérico reaproveitável pela casca (medidas e cores ficam dentro de composições do produto). O `PageHeader` do protótipo e as listas não mudaram.
+
+### Ícones (lidos do Figma: página Ícones)
+- **Interface: Material Symbols** (Figma "Material design icons"), versão **No fill** por padrão e **Filled** para estado ativo/selecionado. 24px como padrão.
+  - Código: `import { Search } from '@/components/icons'`. `src/components/icons.ts` mapeia os nomes antigos (da Lucide) para o glifo Material equivalente; ícone novo entra lá ou é importado direto de `~icons/material-symbols/<nome>` (sem preenchimento: `<nome>-outline`). Busca de nomes: fonts.google.com/icons ou icones.js.org/collection/material-symbols.
+  - A Lucide foi removida. Componente novo do shadcn chega importando `lucide-react`: troque o import por `@/components/icons` (acrescentando o glifo no mapa, se faltar).
+- **Ícones próprios do EducaUI** (`<IconeEduca nome="…" />`, SVGs em `src/assets/icones`, lista em `src/components/wf/icones-educa-catalogo.ts`): tipos de arquivo e pasta, redes sociais, Task_Add / Task_Complete / View_Check, Highlight Page (duotom `#001EB8` + `#98A4FF`), Menu Icons (16px, pares contorno/preenchido), suporte e glifos da Agenda Digital. Redes, menu e Agenda são monocromáticos e usam a cor do texto.
+- **Emojis** (`<Emoji nome="…" />`, 16px, `src/assets/emojis`).
+- **Icon_Circle** (`IconeCirculo`): círculo de 20, 24 ou 32px; brand (`#F2F4F6` + `#1932D4`), neutro (`#F2F4F6` + `#444655`), secundário (`#F9E0F1` + `#F86EAB`).
+- **Icon_Highlight** (`IconeDestaque`): quadrado com padding 6 (sm, raio 4, ícone 18) ou 8 (md, raio 8, ícone 24); primária `#E1E7F8`, secundária `#F9E0F1`, neutra `#F2F4F6` e branca (`rgba(255,255,255,.1)`, para fundo escuro).
+- **Landing_Icon** (`IconeLanding`): fundo `#F2F4F6`, raio 8, padding 4 / 8 / 12; padrão `#1932D4`; imagem `#27862C`, vídeo `#FF7352` e documento `#0D2ACF` com borda `#E1E7F8`.
+- **Agenda Digital** (`IconeAgenda`): 9 categorias com cor e tom claro (`src/components/wf/agenda-categorias.ts`); sem fundo (glifo 12/16/20/24), fundo claro ou escuro (círculo 20/32/40/52).
+- Vitrine: menu Design System → Fundamentos → **Ícones** (busca e cópia do código ao clicar).
 
 ### Telas mobile (padrão do protótipo; medidas do Figma EducaUI)
 A casca tem os modos Desktop e **Mobile** (botão de celular na barra de ferramentas): no modo Mobile o protótipo roda na tela de um aparelho (Android Small 360 × 640, **Android Large 360 × 800 — padrão**, iPhone SE 375 × 667, iPhone 13 & 14 390 × 844, iPhone 14 & 15 Pro Max 430 × 932), sem largura mínima, com o menu lateral em gaveta. Telas exclusivas de celular usam `TelaMobile`, que no modo Desktop aparece dentro da moldura (`PreviewDeviceFrame`) e no modo Mobile ocupa a tela. Medidas usadas, vindas do Figma: tela de **360px**, margem do corpo de **16px** (`Paddings/Body/L+F` e `Top + botton [mobile]`), barra superior de **56px** (título Title Large 22/28), barra de navegação inferior de **56px** (mais a área do indicador de início de 24px) com 5 itens, ícone de 24px e rótulo Label Small 11/16 Medium; item ativo na cor primária e inativo em cinza, fundo branco a 70% com desfoque de 25px e linha superior `#E1E7F8`. Fonte: tela `Home - Main` do Espaço do Estudante (Figma). **Valor estimado:** a altura de 56px da barra superior (a Home do Estudante não usa barra superior padrão; tem cabeçalho próprio azul). O cabeçalho azul da Home usa Primary, canto inferior de 16px, busca em pílula com fundo preto a 20% e atalhos em pílula. Os templates mobile do Figma (`ModalSheet`, tops de chat e outros) não foram reproduzidos.

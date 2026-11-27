@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, ListTree, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, ListTree, X } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { cenariosDaEtapa, DetalheEtapa, etapasComTela, MapaProcesso } from '@/pages/processo'

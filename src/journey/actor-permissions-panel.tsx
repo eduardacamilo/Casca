@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, Info, Monitor, X } from 'lucide-react'
+import { Check, Info, Monitor, X } from '@/components/icons'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'

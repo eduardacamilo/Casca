@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Bell, BookMarked, ChartColumn, ChevronDown, ClipboardCheck, EllipsisVertical, GraduationCap, Headset, House, Image as ImageIcon, Mail, MessageSquareText, PenLine, Search, User, Wallet } from 'lucide-react'
+import { Bell, BookMarked, ChartColumn, ChevronDown, ClipboardCheck, EllipsisVertical, GraduationCap, Headset, House, Image as ImageIcon, Mail, MessageSquareText, PenLine, Search, User, Wallet } from '@/components/icons'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { PageHeader, TelaMobile, type AbaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'

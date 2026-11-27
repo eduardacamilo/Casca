@@ -1,6 +1,6 @@
 import { useConfirmar } from '@/components/wf'
 import { useEffect, useId, useState } from 'react'
-import { MessageSquarePlus, Pencil, Trash2, X } from 'lucide-react'
+import { MessageSquarePlus, Pencil, Trash2, X } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { ScrollArea } from '@/components/ui/scroll-area'

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { Check, Copy } from 'lucide-react'
+import { Check, Copy } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { designTokens } from '@/lib/design-tokens'
 import { cssSnippet, spacing, tokenFor, type ElementStyles } from '@/annotations/element-styles'

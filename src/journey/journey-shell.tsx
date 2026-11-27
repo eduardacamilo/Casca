@@ -1,7 +1,7 @@
 import { perfilPode } from '@/journey/profiles'
 import type React from 'react'
 import { useEffect, useRef, useState } from 'react'
-import { Boxes, BookOpenCheck, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Mail, MessageSquarePlus, MessageSquareText, Sparkles, RotateCcw, Lock, X, ChevronUp, Monitor, Smartphone, FileSearch, FileText, Palette, ListChecks, Play, Square, PanelLeftClose, ShieldCheck, Network, Presentation, Workflow, Check, CircleDashed, Tablet, ClipboardCheck, LogOut } from 'lucide-react'
+import { Boxes, BookOpenCheck, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Mail, MessageSquarePlus, MessageSquareText, Sparkles, RotateCcw, Lock, X, ChevronUp, Monitor, Smartphone, FileSearch, FileText, Palette, ListChecks, Play, Square, PanelLeftClose, ShieldCheck, Network, Presentation, Workflow, Check, CircleDashed, Tablet, ClipboardCheck, LogOut } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'

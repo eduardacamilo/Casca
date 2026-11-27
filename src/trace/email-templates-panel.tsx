@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Archive, ArrowLeft, Bell, ChevronDown, CircleHelp, Clock3, Ellipsis, ExternalLink, FileText, Flag, Grid2X2, Inbox, Mail, Menu, Monitor, PenLine, Printer, Reply, Search, Send, Settings, SlidersHorizontal, Smile, Smartphone, Star, Trash2, type LucideIcon } from 'lucide-react'
+import { Archive, ArrowLeft, Bell, ChevronDown, CircleHelp, Clock3, Ellipsis, ExternalLink, FileText, Flag, Grid2X2, Inbox, Mail, Menu, Monitor, PenLine, Printer, Reply, Search, Send, Settings, SlidersHorizontal, Smile, Smartphone, Star, Trash2, type LucideIcon } from '@/components/icons'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'

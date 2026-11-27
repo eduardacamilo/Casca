@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown, History } from 'lucide-react'
+import { ChevronDown, History } from '@/components/icons'
 import { auditoriaDe, type Auditoria } from '@/lib/db'
 import { cn } from '@/lib/utils'
 

@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { cn } from "@/lib/utils"
-import { ChevronDownIcon, CheckIcon, ChevronUpIcon, SearchIcon } from "lucide-react"
+import { ChevronDownIcon, CheckIcon, ChevronUpIcon, SearchIcon } from '@/components/icons'
 
 // Busca embutida em todo Select: SelectContent guarda o termo e cada SelectItem se esconde se não casar.
 const SearchCtx = React.createContext("")

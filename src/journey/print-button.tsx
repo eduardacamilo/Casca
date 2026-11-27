@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Camera, Check } from 'lucide-react'
+import { Camera, Check } from '@/components/icons'
 import { domToCanvas } from 'modern-screenshot'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'

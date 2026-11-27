@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Bell, CircleAlert, ExternalLink, Mail, Maximize, Maximize2, Minimize, Minus, Monitor, Plus, Search, X } from 'lucide-react'
+import { Bell, CircleAlert, ExternalLink, Mail, Maximize, Maximize2, Minimize, Minus, Monitor, Plus, Search, X } from '@/components/icons'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'

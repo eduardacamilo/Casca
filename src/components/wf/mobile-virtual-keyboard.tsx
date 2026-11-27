@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowBigUp, ArrowBigUpDash, CornerDownLeft, Delete, Search } from 'lucide-react'
+import { ArrowBigUp, ArrowBigUpDash, CornerDownLeft, Delete, Search } from '@/components/icons'
 import { cn } from '@/lib/utils'
 
 // Teclado virtual do modo Mobile (casca → Mobile). Simula o teclado do celular dentro da tela do aparelho:

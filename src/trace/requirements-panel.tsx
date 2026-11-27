@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { FileText, MessageSquareText, Pencil, Search } from 'lucide-react'
+import { FileText, MessageSquareText, Pencil, Search } from '@/components/icons'
 import { getAuthor, setAuthor } from '@/annotations/store'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'

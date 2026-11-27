@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import fs from 'node:fs'
 import { defineConfig, type Plugin } from 'vite'
+import Icons from 'unplugin-icons/vite'
 
 // Arquivos JSON editáveis pela casca (raiz do projeto, versionados no git).
 // Dev: GET/POST em /<nome>.json. Build: copiados para dist/ (site publicado = só leitura).
@@ -39,7 +40,13 @@ const jsonFilesApi = (): Plugin => ({
 
 export default defineConfig({
   base: './', // caminhos relativos: funciona no GitHub Pages em qualquer subpasta
-  plugins: [react(), tailwindcss(), jsonFilesApi()],
+  plugins: [react(), tailwindcss(), jsonFilesApi(), Icons({
+    compiler: 'jsx',
+    jsx: 'react',
+    // Ícones do Design System EducaUI: Material Symbols (~icons/material-symbols/*), 24px como no Figma.
+    // Os ícones próprios do EducaUI ficam em src/assets/icones (ver src/components/wf/icone-educa.tsx).
+    iconCustomizer(_collection, _icon, props) { props.width = '24'; props.height = '24' },
+  })],
   resolve: {
     alias: { '@': path.resolve(__dirname, './src') },
   },

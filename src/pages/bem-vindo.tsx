@@ -1,4 +1,4 @@
-import { Blocks, GitBranch, MonitorSmartphone, Shell } from 'lucide-react'
+import { Blocks, GitBranch, MonitorSmartphone, Shell } from '@/components/icons'
 import { PageHeader } from '@/components/wf'
 
 // Página de boas-vindas do ProtoShell, renderizada na rota raiz ('/', registrada em src/screens.ts).

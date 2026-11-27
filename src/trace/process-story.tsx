@@ -1,5 +1,5 @@
 import { useRef, useState, type CSSProperties } from 'react'
-import { ArrowLeft, ArrowRight, CheckCircle2, FileCheck2, FileText, ListChecks, Play, ReceiptText, RotateCcw, UsersRound, type LucideIcon } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CheckCircle2, FileCheck2, FileText, ListChecks, Play, ReceiptText, RotateCcw, UsersRound, type LucideIcon } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 

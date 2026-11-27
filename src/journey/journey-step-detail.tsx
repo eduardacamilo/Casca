@@ -1,4 +1,4 @@
-import { ArrowRight, CircleCheck, CircleDashed, FlaskConical, MousePointerClick } from 'lucide-react'
+import { ArrowRight, CircleCheck, CircleDashed, FlaskConical, MousePointerClick } from '@/components/icons'
 import { availabilityLabel, type Step, type StepAvailability } from '@/journeys'
 import { cn } from '@/lib/utils'
 

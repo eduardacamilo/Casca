@@ -1,7 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { AlertCircle, Ban, Boxes, ChevronDown, LayoutGrid, Palette, Search, Trash2, Users } from 'lucide-react'
+import { AlertCircle, Ban, Boxes, ChevronDown, LayoutGrid, Palette, Search, Trash2, Users } from '@/components/icons'
 import { designSections, libraryCount, projectCount } from '@/lib/design-catalog'
 import { componentDocs } from '@/lib/design-component-docs'
+import { SecaoIcones } from './components-icones'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
@@ -21,7 +22,7 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, Di
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Annotation, AttachField, DocumentoItem, Campo, CampoGrupo, CopiaTexto, DataTable, DownloadMenu, EmptyState, IconeAditivo, LogoWordmark, MenuRecolher, Placeholder, PreviewDeviceFrame, TelaMobile, MensagemBalao, MensagemStatus, SectionCard, StatCard, TextLines } from '@/components/wf'
+import { Annotation, AttachField, DocumentoItem, Campo, CampoGrupo, CopiaTexto, DataTable, DownloadMenu, EmptyState, LogoWordmark, MenuRecolher, Placeholder, PreviewDeviceFrame, TelaMobile, MensagemBalao, MensagemStatus, SectionCard, StatCard, TextLines } from '@/components/wf'
 import { ScreenStateSelect } from '@/components/wf/screen-state-select'
 
 const tokens = [
@@ -62,7 +63,7 @@ const foundationLinks = [
   { id: 'tokens-semanticos', title: 'Tokens semânticos' },
   { id: 'tipografia', title: 'Tipografia' },
   { id: 'border-radius', title: 'Border Radius' },
-  { id: 'icones-lucide', title: 'Ícones Lucide' },
+  { id: 'icones', title: 'Ícones' },
   { id: 'configuracao-tema', title: 'Configuração do tema' },
 ]
 
@@ -263,12 +264,12 @@ export default function Components() {
         <section id="fundamentos" className="scroll-mt-28 rounded-[1.5rem] border border-white/10 bg-[#111111] p-7">
           <p className="text-xs font-bold tracking-wider text-[#98A4FF] uppercase">01 · Fundamentos</p>
           <h2 className="mt-2 text-3xl font-bold">A linguagem visual do ProtoShell</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#aab6bb]">Tokens de design, componentes da biblioteca visual e blocos próprios usados neste protótipo. A implementação usa componentes no padrão shadcn/ui, com primitivas Base UI, Tailwind CSS e ícones Lucide. Consulte <code>docs/design-system.md</code> para as escalas completas.</p>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#aab6bb]">Tokens de design, componentes da biblioteca visual e blocos próprios usados neste protótipo. A implementação usa componentes no padrão shadcn/ui, com primitivas Base UI, Tailwind CSS e ícones Material Symbols. Consulte <code>docs/design-system.md</code> para as escalas completas.</p>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
             <a className="text-[#98A4FF] underline-offset-4 hover:underline" href="https://ui.shadcn.com/" target="_blank" rel="noreferrer">shadcn/ui · catálogo de componentes</a>
             <a className="text-[#98A4FF] underline-offset-4 hover:underline" href="https://base-ui.com/" target="_blank" rel="noreferrer">Base UI · primitivas</a>
             <a className="text-[#98A4FF] underline-offset-4 hover:underline" href="https://tailwindcss.com/" target="_blank" rel="noreferrer">Tailwind CSS · estilos</a>
-            <a className="text-[#98A4FF] underline-offset-4 hover:underline" href="https://lucide.dev/" target="_blank" rel="noreferrer">Lucide · ícones</a>
+            <a className="text-[#98A4FF] underline-offset-4 hover:underline" href="https://fonts.google.com/icons" target="_blank" rel="noreferrer">Material Symbols · ícones</a>
           </div>
           <div className="mt-6 grid gap-3 sm:grid-cols-3"><div className="rounded-xl bg-[#00117D] p-4"><strong className="block text-2xl text-[#98A4FF]">{libraryCount}</strong><span className="text-sm">componentes da biblioteca</span></div><div className="rounded-xl bg-[#182c3d] p-4"><strong className="block text-2xl text-[#8abaff]">{projectCount}</strong><span className="text-sm">componentes próprios</span></div><div className="rounded-xl bg-[#292e32] p-4"><strong className="block text-2xl">Roboto</strong><span className="text-sm">tipografia do protótipo</span></div></div>
         </section>
@@ -277,8 +278,8 @@ export default function Components() {
         <section id="tokens-semanticos" className="scroll-mt-28"><Panel title="Tokens semânticos" note="Variáveis CSS reais definidas para o tema ds-educaui em src/index.css"><div className="grid gap-3 sm:grid-cols-2">{tokens.map((token) => <div key={token.name} className="flex items-center gap-3 rounded-lg border border-[#343b3f] p-3"><span className="size-10 shrink-0 rounded-lg border border-white/10" style={{ background: token.value }} /><span className="min-w-0"><code className="block text-xs font-semibold">{token.name}</code><span className="block text-xs text-[#aab6bb]">{token.value} · {token.use}</span></span></div>)}</div><p className="mt-4 text-xs text-[#aab6bb]">Estados de status usam os tons de <code>Badge</code> (<code>data-tone</code>); eles são definidos separadamente desses tokens globais.</p></Panel></section>
         <section id="tipografia" className="scroll-mt-28"><Panel title="Tipografia" note="Roboto Variable · escala Material 3 do EducaUI (tamanho / altura de linha, em px)"><div className="grid gap-5 lg:grid-cols-2"><div className="space-y-3"><p className="text-3xl font-bold">Título de página</p><p className="text-xl font-semibold">Título de seção</p><p className="text-base">Texto de leitura e formulários</p><p className="text-sm text-[#aab6bb]">Interface e tabelas</p><p className="text-xs text-[#aab6bb]">Legendas e badges</p></div><div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">{escalaTipo.map(([nome, medidas]) => <div key={nome} className="flex justify-between gap-3 border-b border-[#343b3f] py-1"><span className="font-mono text-xs">{nome}</span><span className="text-[#aab6bb]">{medidas}</span></div>)}</div></div></Panel></section>
         <section id="border-radius" className="scroll-mt-28"><Panel title="Border Radius e espaçamento"><div className="flex flex-wrap items-end gap-4"><span className="rounded-[1.25rem] border border-white/10 bg-[#111111] p-5 text-sm">Card · 20 px</span><span className="rounded-lg border border-white/10 p-3 text-xs">Campo · 8 px</span><span className="rounded-full border border-white/10 p-3 text-xs">Badge · circular</span></div><p className="mt-4 text-sm text-[#aab6bb]">Canvas #0a0a0a pontilhado, painéis #111111 e borda branca suave; espaçamentos de 4, 8, 12, 16, 24 e 32 px.</p></Panel></section>
-        <section id="icones-lucide" className="scroll-mt-28"><Panel title="Ícones Lucide" note="Ícones de interface usados no protótipo"><div className="flex flex-wrap gap-5 text-sm"><span className="flex items-center gap-2"><Search className="size-5" /> Busca</span><span className="flex items-center gap-2"><Users className="size-5" /> Usuários</span><span className="flex items-center gap-2"><LayoutGrid className="size-5" /> Módulos</span><span className="flex items-center gap-2"><Boxes className="size-5" /> Catálogo</span><span className="flex items-center gap-2"><IconeAditivo className="size-5" /> Anexo</span></div></Panel></section>
-        <section id="configuracao-tema" className="scroll-mt-28"><Panel title="Configuração do tema"><div className="space-y-2 text-sm"><p><strong>Base:</strong> shadcn/ui, Base UI, Tailwind CSS e Lucide.</p><p><strong>Tema:</strong> tokens de design em <code>src/index.css</code>.</p><p><strong>Domínio:</strong> componentes em <code>src/components/wf</code>.</p><p className="text-[#aab6bb]">O tema da interface do protótipo usa a classe <code>ds-educaui</code>.</p></div></Panel></section>
+        <section id="icones" className="scroll-mt-28"><Panel title="Ícones" note="Material Symbols e ícones próprios do EducaUI (Figma, página Ícones)"><SecaoIcones /></Panel></section>
+        <section id="configuracao-tema" className="scroll-mt-28"><Panel title="Configuração do tema"><div className="space-y-2 text-sm"><p><strong>Base:</strong> shadcn/ui, Base UI, Tailwind CSS e Material Symbols.</p><p><strong>Tema:</strong> tokens de design em <code>src/index.css</code>.</p><p><strong>Domínio:</strong> componentes em <code>src/components/wf</code>.</p><p className="text-[#aab6bb]">O tema da interface do protótipo usa a classe <code>ds-educaui</code>.</p></div></Panel></section>
 
         <div id="biblioteca" className="scroll-mt-28 border-t border-white/10 pt-8"><p className="text-xs font-bold tracking-wider text-[#98A4FF] uppercase">02 · Componentes</p><h2 className="mt-1 text-2xl font-bold">Catálogo implementado</h2><p className="mt-1 text-sm text-[#aab6bb]">Biblioteca visual e componentes próprios usados no protótipo.</p></div>
         {visibleSections.map((section) => {
