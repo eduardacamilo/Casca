@@ -95,11 +95,13 @@ Composições próprias do app; ficam no projeto, agrupadas por domínio.
 | Templates de E-mail | Bem-vindo, Informativo - Estudante | painel Templates de e-mail da casca |
 | Mensagens do Sistema | textos de sistema (desktop) | guia de mensagens em `docs/` |
 
-## Ordem sugerida
-1. Fase 2, pelos itens que as telas mais usam: Lists, Chips, Segmented button, FAB, Navigation Rail/Drawer, Search View, Tooltip rico, Textarea, Steps, Sliders, Carousel, Time picker.
-2. Fase 1: Ilustrações (estados vazios entram no `EmptyState`), Brand, Grids, Imagery, Acessibilidade.
-3. Fase 3, um domínio por vez, conforme as telas do Espaço do Estudante forem sendo prototipadas (começando por Home e widgets, Headers e Navegação do app).
-4. Fase 4.
+## Ordem (revista pelo uso real nas telas, ver [`telas-figma.md`](./telas-figma.md))
+1. **Temas por perfil de curso** (Colors → Cores - Perfis): Padrão, Aprendizagem Industrial, Cursos Profissionais, Uni Senai, Técnico, Educação Cooperativa e Responsável.
+2. **Fase 2 pelos mais usados**: Top_App_Bar e Header_Types; Header_ModalSheet; Tab_Nav; listas M3 (densidade 0); etapas (Step_Line e marcadores); Button_Link_Profile; chips assistivo e de filtro; Badge_Marker; FAB pequeno de fechar; Thumbs_Button; Textarea e Upload completos.
+3. **Ilustrações**: Ilustra_Ok, feedback positivo/negativo e os estados vazios (no `EmptyState`).
+4. Restante da Fase 2 (Segmented, FAB completo, Navigation Rail/Drawer, Search View, tooltip rico, sliders, carrossel, time picker) e da Fase 1 (Brand, Grids, Imagery, Acessibilidade).
+5. Fase 3 sob demanda, começando por List_UC_Item_Info, Card_Summary_Details, Card_Events_Types, chat e Card_Register Info_Selectable.
+6. Fase 4.
 
 ## Decisões tomadas
 - Dialogs: estilo M3 (`#EAEFF3`, raio 28px, padding 24px). Os Modais do produto continuam como templates próprios.
