@@ -148,8 +148,8 @@ export default function HomeEstudanteMobile() {
 
           {!semNotas && <Secao titulo="Notas">
             <div className="mx-4 rounded-2xl bg-white py-4">
-              <div className="flex gap-2 overflow-x-auto px-4 [scrollbar-width:none]">
-                {notas.map((n) => <article key={n.disciplina} className="w-[196px] shrink-0 rounded-xl border border-[#E1E7F8] p-2">
+              <div className="flex snap-x snap-mandatory scroll-px-4 gap-2 overflow-x-auto overscroll-x-contain px-4 [scrollbar-width:none]">
+                {notas.map((n) => <article key={n.disciplina} className="w-[196px] shrink-0 snap-start rounded-xl border border-[#E1E7F8] p-2">
                   <p className="flex items-center gap-2 rounded-lg px-2 py-1 text-sm leading-5 font-bold text-[#15161F]" style={{ background: n.fundo }}><IconChart className="size-[18px] shrink-0" style={{ color: n.cor }} aria-hidden /><span className="truncate">{n.disciplina}</span></p>
                   <dl className="mt-2 grid grid-cols-2 divide-x divide-[#E1E7F8] text-center">
                     <div><dd className="text-base leading-6 font-bold text-[#15161F]">{n.media}</dd><dt className="text-xs leading-4 text-[#8B8B97]">Média parcial</dt></div>

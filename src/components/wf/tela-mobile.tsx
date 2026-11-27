@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { modoMobile } from '@/hooks/use-mobile'
 import { PreviewDeviceFrame } from './preview-device-frame'
+import { useArrastarHorizontal } from '@/hooks/use-arrastar-horizontal'
 
 export type AbaMobile = { id: string; rotulo: string; icone: LucideIcon }
 
@@ -55,12 +56,13 @@ export function TelaMobile({
   children: ReactNode
   className?: string
 }) {
+  const arrastar = useArrastarHorizontal()
   const esquerda = onVoltar
     ? <Button type="button" variant="ghost" className="size-11 shrink-0 rounded-full p-0 text-current hover:bg-current/10" aria-label="Voltar" onClick={onVoltar}><ArrowLeft className="size-6" /></Button>
     : inicio ? <div className="flex min-w-0 shrink items-center gap-3 pl-3">{inicio}</div> : null
 
   const tela = (
-    <div className={cn('relative flex flex-col bg-background pt-[var(--safe-top,0px)] text-foreground', modoMobile ? 'h-dvh' : alturaClassName)} data-component="tela-mobile">
+    <div className={cn('relative flex flex-col bg-background pt-[var(--safe-top,0px)] text-foreground', modoMobile ? 'h-dvh' : alturaClassName)} data-component="tela-mobile" onPointerDown={arrastar}>
       {/* Área rolável, abaixo da barra de status (a única parte fixa); o cabeçalho do app rola junto com o conteúdo */}
       <div className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain', conteudoClassName)}>
         {barraSuperior && (

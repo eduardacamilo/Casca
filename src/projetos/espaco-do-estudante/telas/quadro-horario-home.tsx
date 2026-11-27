@@ -21,9 +21,10 @@ export function QuadroHorarioHome({ diaSemana, dia, eventos, totalEventos, onAbr
       <span className="font-bold !text-[#15161F]">Quadro de horário</span>
       <span className="font-medium text-[#8B8B97]">Hoje</span>
     </h2>
-    <div className="flex h-[148px] gap-2 overflow-x-auto px-4 [scrollbar-width:none]">
+    {/* Rolagem horizontal do Figma (overflow HORIZONTAL): desliza para o lado e encaixa em cada cartão */}
+    <div className="flex h-[148px] snap-x snap-mandatory scroll-px-4 gap-2 overflow-x-auto overscroll-x-contain px-4 [scrollbar-width:none]">
       <button type="button" onClick={onAbrirQuadro} aria-label={`Quadro de horário de hoje, ${diaSemana} ${dia}, ${total} eventos`}
-        className="flex h-[148px] w-[304px] shrink-0 gap-3 rounded-xl bg-white px-4 py-3 text-left active:scale-[0.99]">
+        className="flex h-[148px] w-[304px] shrink-0 snap-start gap-3 rounded-xl bg-white px-4 py-3 text-left active:scale-[0.99]">
         <span className="flex w-[68px] shrink-0 flex-col justify-between">
           <span className="block">
             <span className="block text-sm leading-5 font-bold tracking-[0.3px] text-[#15161F]">{diaSemana}</span>
@@ -40,7 +41,7 @@ export function QuadroHorarioHome({ diaSemana, dia, eventos, totalEventos, onAbr
           </span>)}
         </span>
       </button>
-      <button type="button" onClick={onAbrirIdentificacao} className="relative flex h-[148px] w-[108px] shrink-0 flex-col items-center gap-2 overflow-hidden rounded-xl bg-white p-4 active:scale-[0.99]">
+      <button type="button" onClick={onAbrirIdentificacao} className="relative flex h-[148px] w-[108px] shrink-0 snap-start flex-col items-center gap-2 overflow-hidden rounded-xl bg-white p-4 active:scale-[0.99]">
         <img src={grafismoEscola} alt="" aria-hidden width={145} height={145} className="pointer-events-none absolute top-8 -left-[43px] size-[145px] max-w-none rotate-180" />
         <span className="relative w-[88px] text-center text-sm leading-5 font-bold tracking-[0.1px] text-[#15161F]">Identificação Estudantil</span>
         <img src={fotoEstudante} alt="" aria-hidden width={70} height={70} className="relative size-[70px] rounded-full object-cover" />
