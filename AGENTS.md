@@ -2,6 +2,9 @@
 
 Vale para qualquer assistente (Claude, Codex, Cursor, Copilot, Gemini…). As regras completas do projeto estão em [PROJECT.md](PROJECT.md) — leia antes de mudar qualquer coisa.
 
+## Casca × projeto
+- Conteúdo de projeto (telas, perfis, jornadas, HUs, identidade) fica em `src/projetos/<id>/` — ver [src/projetos/README.md](src/projetos/README.md). Não coloque telas de projeto em `src/pages` nem em `src/screens.ts`: ali ficam só as telas de exemplo da casca.
+
 ## Padrões de design (crescem com o tempo)
 - Telas novas e alteradas seguem [docs/padroes-frontend.md](docs/padroes-frontend.md) (padrões de tela e formulário) e [docs/design-system.md](docs/design-system.md) (fundamentos EducaUI). Tokens e regras globais do protótipo: `html.ds-educaui` no fim de `src/index.css`.
 - Antes de criar UI, reutilize o que existe em `src/components/wf` e `src/components/ui` e na vitrine do menu **Design System** (`src/pages/components.tsx`).

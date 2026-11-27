@@ -1,3 +1,4 @@
+import { projetoAtivo } from '@/projetos/registro'
 // Jornadas: sequências de telas para apresentar fluxos.
 // `path` é qualquer rota do protótipo (ver src/screens.ts), inclusive com parâmetros.
 // Perfil de acesso: quem está vendo a tela. Nome de um perfil de src/journey/profiles.ts
@@ -23,7 +24,8 @@ export type Journey = { id: string; title: string; description?: string; profile
 // A ordem do array é a numeração dos fluxos na casca (1, 2, 3…): a ordem em que acontecem no sistema.
 // Conjunto mínimo do ProtoShell: um único fluxo de exemplo pela tela de exemplo (src/pages/produtos.tsx).
 // Substitua por suas próprias jornadas ao iniciar um novo protótipo.
-export const journeys: Journey[] = [
+// Jornadas de exemplo da casca. As do projeto ficam em src/projetos/<id>/dados.ts e vêm primeiro na numeração.
+const jornadasCasca: Journey[] = [
   {
     id: 'exemplo-generico',
     title: 'Exemplo de página genérica',
@@ -32,15 +34,6 @@ export const journeys: Journey[] = [
     steps: [
       { title: 'Lista de itens', path: '/produtos', focus: 'text=Novo item', profile: 'Perfil Exemplo A', note: 'Página de exemplo (src/pages/produtos.tsx), registrada em src/screens.ts: cards selecionáveis à esquerda.', action: 'Clique em Novo item ou selecione um card.', result: 'A coluna da direita mostra os detalhes do item.', availability: 'implementado' },
       { title: 'Detalhes do item', path: '/produtos', profile: 'Perfil Exemplo A', note: 'Ao selecionar um card, a coluna de detalhes mostra o formulário de edição (CampoGrupo/Campo, Button size="lg").', action: 'Edite os campos e salve.', result: 'O item é atualizado com dados fictícios, guardados no navegador.', availability: 'simulado' },
-    ],
-  },
-  {
-    id: 'home-estudante-mobile',
-    title: 'Home do Estudante',
-    profile: 'Estudante',
-    dispositivo: 'mobile',
-    steps: [
-      { title: 'Home no celular', path: '/home-estudante-mobile', profile: 'Estudante', note: 'Tela de teste reproduzida do Figma (Espaço do Estudante - EducaUI, Home - Main): cabeçalho azul com busca e atalhos, quadro de horário, acessos, notas e blog, com barra de navegação inferior de 5 itens.' },
     ],
   },
   {
@@ -54,3 +47,4 @@ export const journeys: Journey[] = [
     ],
   },
 ]
+export const journeys: Journey[] = [...(projetoAtivo.jornadas ?? []), ...jornadasCasca]

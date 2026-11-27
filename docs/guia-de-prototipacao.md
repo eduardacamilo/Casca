@@ -45,7 +45,11 @@ A lateral **Requisitos** (Análise → Requisitos da tela) lê o registro `src/t
 - Cada elemento recebe `data-ref="<id>"` no JSX da tela. Ao escolher uma HU, a casca contorna e numera esses elementos no protótipo; elemento que só aparece num estado (`state`) ganha o botão "Abrir estado".
 - Marque a natureza de cada afirmação (`documentado`, `interpretacao`, `implementado`, `simulado`, `visual`, `nao-implementado`, `lacuna`) para não confundir o produto esperado com o protótipo.
 - O conteúdo atual é exemplo da Página Genérica (`/produtos`). Troque pelas HUs reais; tela sem registro mostra só as etapas de jornada.
-## 6. Substituição
+## 6. Casca e projetos
+A casca e os projetos ficam separados: tudo o que é do projeto (telas, perfis, jornadas, estados, rastreabilidade e identidade) vive em `src/projetos/<id>/`; o resto de `src/` é a casca, com as telas de exemplo como modelo. O projeto ativo é escolhido no nome do projeto, no topo da casca, ou por `?projeto=<id>`. Detalhes, criação de projeto novo e o modelo de um repositório por projeto: `src/projetos/README.md`.
+- Tela nova de projeto vai para `src/projetos/<id>/telas/` e é registrada em `src/projetos/<id>/telas.ts`, não em `src/screens.ts`.
+- Jornadas, perfis e HUs do projeto ficam em `src/projetos/<id>/dados.ts`.
+## 7. Substituição
 
 **Sempre substitua as telas de exemplo, nunca as esconda em submenus.**
 

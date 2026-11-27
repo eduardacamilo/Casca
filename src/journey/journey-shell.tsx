@@ -28,7 +28,7 @@ import { SystemCorePanel } from './system-core-panel'
 import { ProjectMarkdownPanel } from './project-markdown-panel'
 import { ActorPermissionsPanel } from './actor-permissions-panel'
 import { MvpPresentation } from './mvp-presentation'
-import { addressPath, appHost, appProduct, apresentacao } from '@/projeto'
+import { addressPath, appHost, appProduct, apresentacao, opcoesProjeto, projetoAtivo, trocarProjeto } from '@/projeto'
 import { encerrarAcesso, linkApresentacao, modoApresentacao } from './presentation-mode'
 import { StepDetail } from './journey-step-detail'
 import IndicadoresTelas from '@/pages/indicadores-telas'
@@ -647,7 +647,17 @@ export function JourneyShell() {
     return (
       <div className="dark flex h-svh flex-col bg-[#0b0c0e] text-foreground" data-presentation>
         <header className="flex shrink-0 flex-wrap items-center gap-2 px-3 py-2">
-          <span className="mr-1 flex items-center gap-2 text-sm font-semibold text-white"><Presentation className="size-4 opacity-70" aria-hidden />{appProduct}</span>
+          {modoApresentacao ? <span className="mr-1 flex items-center gap-2 text-sm font-semibold text-white"><Presentation className="size-4 opacity-70" aria-hidden />{appProduct}</span> : <DropdownMenu>
+            <DropdownMenuTrigger render={<button type="button" className="mr-1 flex items-center gap-2 rounded-md px-1.5 py-1 text-sm font-semibold text-white hover:bg-white/10" aria-label={`Projeto: ${projetoAtivo.nome}. Trocar projeto`} title="Trocar projeto" />}>
+              <Presentation className="size-4 opacity-70" aria-hidden />{appProduct}<ChevronDown className="size-3.5 opacity-60" aria-hidden />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="dark w-64">
+              {opcoesProjeto.map((p) => <DropdownMenuItem key={p.id} onClick={() => trocarProjeto(p.id)} className="items-start">
+                <Check className={cn('mt-0.5 size-4 shrink-0', p.id !== projetoAtivo.id && 'invisible')} aria-hidden />
+                <span className="min-w-0"><span className="block font-medium">{p.nome}</span>{p.descricao && <span className="block text-xs text-muted-foreground">{p.descricao}</span>}</span>
+              </DropdownMenuItem>)}
+            </DropdownMenuContent>
+          </DropdownMenu>}
           <DropdownMenu>
             <DropdownMenuTrigger render={<button type="button" className={pilula} aria-label={`Perfil: ${grupoDe(profile)}`} />}>
               <span className="size-2 rounded-full" style={{ background: profileDef.color }} aria-hidden />{grupoDe(profile)}<ChevronDown className="size-3.5 opacity-70" />
@@ -976,7 +986,7 @@ export function JourneyShell() {
               <Button size="icon-sm" variant="outline" className="border-white/20 bg-white/5 text-foreground hover:bg-white/10" aria-label="Abrir link de apresentação para o cliente" tooltip="Abrir link de apresentação para o cliente" title="Abrir link de apresentação para o cliente" render={<a href={linkApresentacao(`#p=${encodeURIComponent(pid)}&j=${encodeURIComponent(jid)}&s=${step}`)} target="_blank" rel="noreferrer" />} nativeButton={false}>
                 <Presentation />
               </Button>
-              <Button size="icon-sm" variant="outline" className="border-white/20 bg-white/5 text-foreground hover:bg-white/10" aria-label="Abrir protótipo em nova aba, na resolução escolhida" tooltip="Abrir protótipo em nova aba, na resolução escolhida" title="Abrir protótipo em nova aba, na resolução escolhida" render={<a href={aparelho ? `./?largura=${aparelho.largura}&altura=${aparelho.altura}&mobile=1&perfil=${encodeURIComponent(profile)}#${shownPath}` : `./?largura=${largura}&perfil=${encodeURIComponent(profile)}#${shownPath}`} target="_blank" rel="noreferrer" />} nativeButton={false}>
+              <Button size="icon-sm" variant="outline" className="border-white/20 bg-white/5 text-foreground hover:bg-white/10" aria-label="Abrir protótipo em nova aba, na resolução escolhida" tooltip="Abrir protótipo em nova aba, na resolução escolhida" title="Abrir protótipo em nova aba, na resolução escolhida" render={<a href={aparelho ? `./?projeto=${encodeURIComponent(projetoAtivo.id)}&largura=${aparelho.largura}&altura=${aparelho.altura}&mobile=1&perfil=${encodeURIComponent(profile)}#${shownPath}` : `./?projeto=${encodeURIComponent(projetoAtivo.id)}&largura=${largura}&perfil=${encodeURIComponent(profile)}#${shownPath}`} target="_blank" rel="noreferrer" />} nativeButton={false}>
                 <ExternalLink />
               </Button>
               {/* Desktop | Mobile: controle segmentado, a opção ativa fica destacada */}

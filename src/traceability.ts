@@ -4,10 +4,11 @@
 // Projetos maiores podem separar os dados em arquivos (historias, telas, elementos, fluxos, relacoes, lacunas)
 // e apenas montar o objeto aqui. Os elementos aparecem no DOM do protótipo como data-ref="<id>".
 //
-// Conteúdo abaixo: EXEMPLO para a Página Genérica (/produtos). Substitua pelas HUs reais do projeto.
+// Conteúdo abaixo: EXEMPLO da casca para a Página Genérica (/produtos). As HUs reais ficam no projeto.
 import type { ProjectTraceability } from '@/adapters/traceability'
+import { projetoAtivo } from '@/projetos/registro'
 
-export const projectTraceability: ProjectTraceability = {
+const rastreabilidadeCasca: ProjectTraceability = {
   stories: [
     {
       id: 'HU 1.1',
@@ -114,4 +115,16 @@ export const projectTraceability: ProjectTraceability = {
     },
   ],
   gapsSource: 'src/traceability.ts (exemplo)',
+}
+// Rastreabilidade do projeto ativo (src/projetos/<id>/dados.ts, campo `rastreabilidade`) somada ao exemplo da casca.
+const doProjeto = projetoAtivo.rastreabilidade ?? {}
+export const projectTraceability: ProjectTraceability = {
+  stories: [...(doProjeto.stories ?? []), ...rastreabilidadeCasca.stories],
+  summaries: { ...rastreabilidadeCasca.summaries, ...doProjeto.summaries },
+  screens: [...(doProjeto.screens ?? []), ...rastreabilidadeCasca.screens],
+  elements: [...(doProjeto.elements ?? []), ...rastreabilidadeCasca.elements],
+  flows: [...(doProjeto.flows ?? []), ...rastreabilidadeCasca.flows],
+  relations: [...(doProjeto.relations ?? []), ...rastreabilidadeCasca.relations],
+  gaps: [...(doProjeto.gaps ?? []), ...(rastreabilidadeCasca.gaps ?? [])],
+  gapsSource: doProjeto.gapsSource ?? rastreabilidadeCasca.gapsSource,
 }

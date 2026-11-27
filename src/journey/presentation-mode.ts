@@ -1,4 +1,5 @@
 import { storageKey } from '@/lib/storage-key'
+import { projetoAtivo } from '@/projetos/registro'
 
 // Modo de apresentação (link para o cliente), trazido da Casca do Optimiz.ai: ?modo=apresentacao abre uma interface
 // própria, montada pelo mesmo JourneyShell (mesmo estado no endereço, mesma moldura e mesmo tour), com o protótipo,
@@ -8,7 +9,7 @@ export const modoApresentacao = query.get('modo') === 'apresentacao'
 
 // Link de apresentação para o estado atual da casca (perfil, jornada e etapa ficam no hash).
 export function linkApresentacao(hash: string) {
-  return `${location.pathname}?modo=apresentacao${hash.startsWith('#') ? hash : `#${hash}`}`
+  return `${location.pathname}?modo=apresentacao&projeto=${encodeURIComponent(projetoAtivo.id)}${hash.startsWith('#') ? hash : `#${hash}`}`
 }
 
 // ---- Barreira de acesso de demonstração ----
