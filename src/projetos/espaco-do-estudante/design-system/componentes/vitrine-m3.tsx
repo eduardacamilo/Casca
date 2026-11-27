@@ -1,0 +1,73 @@
+import { useState } from 'react'
+import { CalendarDays, Info, LayoutGrid, LayoutList, Pencil, Plus, Table2 } from '@/components/icons'
+import { Button } from '@/components/ui/button'
+import { EmptyState } from '@/components/wf'
+import { Bloco } from '@/pages/vitrine-ui'
+import { BotaoSegmentado, Deslizante, DeslizanteIntervalo } from './selecao'
+import { DicaRica, Fab } from './flutuantes'
+import { BuscaAberta } from './busca'
+import { ItemDaLista, Lista } from './lista'
+import { Ilustracao } from '../ilustracoes/ilustracao'
+
+// Seções da vitrine: botão segmentado, deslizantes, FAB, dica rica e busca aberta. Registradas em src/projetos/vitrines.ts.
+const caixa = 'w-[360px] space-y-4 rounded-xl bg-white p-4'
+
+export function VitrineSelecao() {
+  const [visao, setVisao] = useState<string | string[]>('lista')
+  const [dias, setDias] = useState<string | string[]>(['seg', 'qua'])
+  const [vol, setVol] = useState(40)
+  const [nota, setNota] = useState(6)
+  const [faixa, setFaixa] = useState<[number, number]>([20, 70])
+  return <div className="space-y-6">
+    <Bloco titulo="BotaoSegmentado (Button_Segmented)" nota="escolha única ou múltipla; 48px ou pequeno (40px)">
+      <div className={caixa}>
+        <BotaoSegmentado rotulo="Visualização" valor={visao} onChange={setVisao} segmentos={[{ id: 'lista', rotulo: 'Lista', icone: <LayoutList /> }, { id: 'grade', rotulo: 'Grade', icone: <LayoutGrid /> }, { id: 'tabela', rotulo: 'Tabela', icone: <Table2 /> }]} />
+        <BotaoSegmentado rotulo="Dias" multiplo pequeno valor={dias} onChange={setDias} segmentos={['seg', 'ter', 'qua', 'qui', 'sex'].map((d) => ({ id: d, rotulo: d[0].toUpperCase() + d.slice(1) }))} />
+      </div>
+    </Bloco>
+    <Bloco titulo="Deslizante e DeslizanteIntervalo (Sliders)" nota="contínuo, discreto (pontos) e intervalo; teclado pelas setas">
+      <div className={caixa}>
+        <Deslizante rotulo="Volume" valor={vol} onChange={setVol} mostrarValor />
+        <Deslizante rotulo="Nota" valor={nota} onChange={setNota} min={0} max={10} passo={1} pontos mostrarValor />
+        <DeslizanteIntervalo rotulo="Faixa de preço" valor={faixa} onChange={setFaixa} />
+        <p className="text-xs text-[#444655]">Intervalo: {faixa[0]} a {faixa[1]}</p>
+      </div>
+    </Bloco>
+  </div>
+}
+
+export function VitrineFlutuantes() {
+  return <div className="space-y-6">
+    <Bloco titulo="Fab (FAB_Small e Extended FAB)" nota="primária, secundária, terciária e superfície; pequeno 40, médio 56, grande 96">
+      <div className="flex flex-wrap items-end gap-4 rounded-xl bg-white p-4">
+        <Fab icone={<Plus />} rotulo="Nova publicação" tamanho="pequeno" />
+        <Fab icone={<Pencil />} rotulo="Editar" hierarquia="secundaria" />
+        <Fab icone={<CalendarDays />} rotulo="Agendar" hierarquia="terciaria" />
+        <Fab icone={<Plus />} rotulo="Adicionar" hierarquia="superficie" tamanho="grande" />
+        <Fab icone={<Plus />} rotulo="Nova mensagem" estendido />
+      </div>
+    </Bloco>
+    <Bloco titulo="DicaRica (Tooltip e Rich Tooltip)" nota="abre ao clicar/tocar; estilo destaque (azul EducaUI) ou superficie (M3)">
+      <div className="flex flex-wrap items-center gap-4 rounded-xl bg-white p-4">
+        <DicaRica titulo="Frequência mínima" descricao="Você precisa de 75% de presença em cada unidade curricular para ser aprovado."><Button size="icon-sm" variant="outline" aria-label="Sobre frequência"><Info /></Button></DicaRica>
+        <DicaRica estilo="superficie" titulo="Boleto vencido" descricao="Depois do vencimento, o valor é atualizado com juros." acao={<Button size="sm" variant="ghost">Ver detalhes</Button>}><Button size="sm" variant="outline">Dica do M3</Button></DicaRica>
+      </div>
+    </Bloco>
+  </div>
+}
+
+const opcoes = ['Declaração de matrícula', 'Histórico escolar', 'Boletim', 'Certificado de conclusão', 'Carteira de transporte']
+
+export function VitrineBusca() {
+  const [termo, setTermo] = useState('')
+  const [aberta, setAberta] = useState(true)
+  const achados = opcoes.filter((o) => o.toLowerCase().includes(termo.toLowerCase()))
+  return <Bloco titulo="BuscaAberta (Search_View)" nota='modo "tela-cheia" (padrão) ou "modal"; resultados com ItemLista; vazio com a ilustração vazio-busca'>
+    <div className="w-[360px] overflow-hidden rounded-xl bg-white" style={{ height: 420 }}>
+      {aberta ? <BuscaAberta valor={termo} onChange={setTermo} onFechar={() => setAberta(false)} placeholder="Buscar documento"
+        vazio={termo && !achados.length ? <EmptyState semBorda ilustracao={<Ilustracao nome="vazio-busca" tamanho={96} />} title="Nada encontrado" description={`Nenhum documento com "${termo}".`} /> : undefined}>
+        {achados.length ? <Lista>{achados.map((o) => <ItemDaLista key={o} titulo={o} onClick={() => {}} />)}</Lista> : null}
+      </BuscaAberta> : <div className="grid h-full place-items-center"><Button variant="outline" onClick={() => setAberta(true)}>Abrir busca</Button></div>}
+    </div>
+  </Bloco>
+}

@@ -29,8 +29,8 @@ THUMBNAIL, DOCUMENTATION, PLAYGROUND (↳ Ignorar, ↳ Melhorias) e as páginas-
 |---|---|---|
 | Buttons | Buttons [540] | feito |
 | | Button_Icon [125], Thumbs_Button [8] | parcial (`BotaoPolegar` feito) |
-| | Segmented button: Button_Segmented_IconGroup [5], Button_Item_Segmented_Icon [54], emoji [4/54] | falta |
-| | FAB_Small [36], FAB_Small_Label [16], Small FAB_Button_Close | parcial (`FabFechar` feito) |
+| | Segmented button: Button_Segmented_IconGroup [5], Button_Item_Segmented_Icon [54], emoji [4/54] | feito: `BotaoSegmentado` (falta o de emoji) |
+| | FAB_Small [36], FAB_Small_Label [16], Small FAB_Button_Close | feito: `Fab`, `FabFechar` |
 | | Button_Link_Profile [5], Buttom_Link_Social_Icon [2], Button_Emoji_Time [4], Button_Publi_Post | parcial (`BotaoLinkPerfil` feito) |
 | Chips/Tags | Tag_Basic [84], Tag_Types [48] | feito |
 | | Input_Chip [16], Assistive_Chip [36], Filter_Chip [24], Suggestion_Chip [48] | parcial (`ChipAssistivo`, `ChipFiltro` feitos) |
@@ -44,13 +44,13 @@ THUMBNAIL, DOCUMENTATION, PLAYGROUND (↳ Ignorar, ↳ Melhorias) e as páginas-
 | | Textarea [14] | feito (`CampoTextoLongo`) |
 | | Input_Login [2] | falta |
 | Search | Search_Bar [15] | feito |
-| | Search_View_Modal [4], Search_View full-screen [4], Search_Simple_AI [3] | falta |
+| | Search_View_Modal [4], Search_View full-screen [4], Search_Simple_AI [3] | feito: `BuscaAberta` (falta a busca com IA) |
 | Select | Select [12] | feito |
 | Lists | List item -4 / -2 / 0 Density [197/217/300] | feito: `ItemLista` |
 | Dividers | Horizontal/Vertical (7), Divider_Data [2] | feito (falta Divider_Data) |
 | Progress indicators | circular/linear determinate e indeterminate | feito |
 | | Step_Line [8], Step_Item_Container [6], Step_item_Mark [3], Line_Status_Step_Item [4], loaders animados | feito: `BarraEtapas`, `MarcadoresEtapas`, `LinhaDoTempo` (faltam os loaders animados) |
-| Sliders | Range Selection [12], Centered [12], Discrete [14], Continuous [12], Slider_Page_Indicator [3] | falta |
+| Sliders | Range Selection [12], Centered [12], Discrete [14], Continuous [12], Slider_Page_Indicator [3] | feito: `Deslizante`, `DeslizanteIntervalo` (faltam Centered e Page Indicator) |
 | Carousel | Carousel [8], Full screen [1], Carousel_Image [2], Group_Image [5], Dots_Slide [2] | falta |
 | Date pickers | Docked [3], Input [3], Modal [4] | feito |
 | Time pickers | Dial picker [4], Keyboard picker [2] | falta |
@@ -60,7 +60,7 @@ THUMBNAIL, DOCUMENTATION, PLAYGROUND (↳ Ignorar, ↳ Melhorias) e as páginas-
 | Sheets | Side Sheet [4], Bottom sheet [2] | feito |
 | | ModalSheet_Comment_Variable [6], Comment_Types [7], Upload/Privacy/Credit card (templates) | falta (produto) |
 | Snackbar | Snackbar [10] | feito (azul escuro `#00117D`) |
-| Tooltips | Plain [2], Tooltip [9], Rich Tooltip | parcial (falta Rich) |
+| Tooltips | Plain [2], Tooltip [9], Rich Tooltip | feito (`DicaRica`) |
 | Table & Pagination | Table unit [6], Pagination [21] | feito (linha de 56 px) |
 | Skeleton | 4 conjuntos de skeleton por tipo de card | parcial |
 | Upload file | Upload_File [3], Upload_Document [27], Loader [4], PDF_Loader [6] | feito (`EnvioArquivo`, `DocumentoAnexado`) |

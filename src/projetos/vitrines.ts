@@ -6,6 +6,7 @@ import { VitrineCabecalhos } from './espaco-do-estudante/design-system/component
 import { VitrineAbas, VitrineEtapas, VitrineListas } from './espaco-do-estudante/design-system/componentes/vitrine-navegacao'
 import { VitrineBotoes, VitrineCampos, VitrineChips } from './espaco-do-estudante/design-system/componentes/vitrine-acoes'
 import { VitrineIlustracoes } from './espaco-do-estudante/design-system/ilustracoes/vitrine-ilustracoes'
+import { VitrineBusca, VitrineFlutuantes, VitrineSelecao } from './espaco-do-estudante/design-system/componentes/vitrine-m3'
 
 export type SecaoVitrine = { id: string; titulo: string; nota?: string; Componente: ComponentType }
 
@@ -18,6 +19,9 @@ export const secoesVitrinePorProjeto: Record<string, SecaoVitrine[]> = {
     { id: 'botoes-educaui', titulo: 'Botões do app', nota: 'Figma: Buttons → Button_Link_Profile, Thumbs_Button, Small FAB_Button_Close', Componente: VitrineBotoes },
     { id: 'chips-educaui', titulo: 'Chips e selos', nota: 'Figma: Chips/Tags → Assistive_Chip, Filter_Chip; Badges → Badge_Marker', Componente: VitrineChips },
     { id: 'campos-educaui', titulo: 'Texto longo e arquivos', nota: 'Figma: Inputs → Textarea; Upload file → Upload_File, Upload_Document', Componente: VitrineCampos },
+    { id: 'selecao-educaui', titulo: 'Segmentado e deslizantes', nota: 'Figma: Buttons → Button_Segmented; Sliders → Continuous, Discrete, Range Selection', Componente: VitrineSelecao },
+    { id: 'flutuantes-educaui', titulo: 'FAB e dica rica', nota: 'Figma: Buttons → FAB_Small, FAB_Small_Label; Tooltips → Tooltip, Rich Tooltip', Componente: VitrineFlutuantes },
+    { id: 'busca-educaui', titulo: 'Busca aberta', nota: 'Figma: Search → Search_View full-screen, Search_View_Modal', Componente: VitrineBusca },
     { id: 'ilustracoes-educaui', titulo: 'Ilustrações', nota: 'Figma: Ilustrações → estados vazios, confirmação, feedback e apoio', Componente: VitrineIlustracoes },
     { id: 'icones-educaui', titulo: 'Ícones próprios do EducaUI', nota: 'Figma EducaUI, página Ícones: arquivos, redes, emojis, Highlight Page, Menu, Agenda Digital e ícones com fundo', Componente: VitrineIconesEducaUI },
   ],

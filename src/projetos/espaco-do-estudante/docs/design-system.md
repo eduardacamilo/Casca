@@ -397,3 +397,14 @@ Ficam em `design-system/componentes/` e aparecem na vitrine (seções do projeto
 - Apoio: recuperação de conta, enviado, arquivo, grupo e alerta de tempo.
 - Ainda não incluídos: Avatar_Emoji (57) e Grafismo_Escola (5).
 
+### Segmentado e deslizantes (`componentes/selecao.tsx`)
+- `BotaoSegmentado` (Button_Segmented): 2 a 5 segmentos em pílula com contorno `#E1E7F8`; selecionado na cor principal a 16% com check; escolha única (radiogroup) ou `multiplo`; 48px ou `pequeno` (40px).
+- `Deslizante` (Continuous; Discrete com `pontos`) e `DeslizanteIntervalo` (Range Selection): trilho de 16px (ativo `#F86EAB`, inativo `#F9E0F1`), alça de 24px, pontos de passo na cor principal; `<input type="range">` por baixo (teclado e leitor de tela).
+
+### FAB e dica rica (`componentes/flutuantes.tsx`)
+- `Fab` (FAB_Small, FAB_Small_Label): `hierarquia` primária (cor principal), secundária `#E6136E`, terciária `#C85134` ou superfície; `tamanho` pequeno 40 (raio 12), médio 56 (raio 16), grande 96 (raio 28); `estendido` = ícone + rótulo, 56px.
+- `DicaRica` (Tooltip e Rich Tooltip): abre ao clicar/tocar. `estilo="destaque"` = azul EducaUI (Primary Container, raio 8, texto branco); `"superficie"` = M3 (`#EDEFF1`, raio 12, subtítulo Medium e `acao`). Para dica curta no hover continua o `tooltip` do Button da casca.
+
+### Busca aberta (`componentes/busca.tsx`)
+- `BuscaAberta` (Search_View): fundo `#EAEFF3`, voltar, campo 16/24 com foco automático, limpar e divisória `#757687`; resultados como filhos (`ItemLista`) e `vazio` (ex.: `EmptyState` com a ilustração `vazio-busca`). `modo` tela-cheia (cabeçalho de 72px) ou modal (raio 28px). Esc fecha.
+
