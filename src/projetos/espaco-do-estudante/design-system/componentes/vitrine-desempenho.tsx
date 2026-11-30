@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Bloco } from '@/pages/vitrine-ui'
 import { BarraTopoApp, CabecalhoDesempenho, CartaoCurso, DialogoPeriodo, FolhaPeriodo, SeletorPeriodo, usePeriodo } from './desempenho'
+import { CartaoAac, CartaoArquivoAac, CartaoResultado } from './desempenho-aac'
 import { AlertaAcao, CartaoDisciplina, CartaoFrequencia, CartaoNota, Etiqueta, ItemInfo, ListaInfo, Paginacao, PercentualFaltas, ResumoFrequencia } from './desempenho-conteudo'
 // Seção da vitrine: componentes de Desempenho (registrada em src/projetos/vitrines.ts).
 const abas = [{ id: 'boletim', rotulo: 'Boletim' }, { id: 'notas', rotulo: 'Notas' }, { id: 'frequencia', rotulo: 'Frequência' }, { id: 'plano', rotulo: 'Plano de Ensino' }]
@@ -44,6 +45,13 @@ export function VitrineDesempenho() {
         <PercentualFaltas presenca={80} limite={75} />
         <AlertaAcao texto="Para enviar sua justificativa de falta, acesse o menu de Requerimentos." acao="Ir para Requerimentos" />
         <Paginacao total={3} atual={1} onChange={() => undefined} />
+      </div>
+    </Bloco>
+    <Bloco titulo="AAC/TCC/Estágio: CartaoAac, CartaoResultado e CartaoArquivoAac" nota="Card_Info_Details_Typesetting (Info AAC, Grades) e Card_Info_File_Typesetting (AAC File)">
+      <div className="w-[360px] space-y-3 rounded-xl bg-[#F2F4F6] p-4">
+        <CartaoAac titulo="AAC - Atividades Acadêmicas Complementares" situacao="Em andamento" faltante="12:00" linhas={[{ rotulo: 'CH Necessária', valor: '60:00' }, { rotulo: 'CH Realizada', valor: '48:00' }]} />
+        <CartaoResultado titulo="TCC" criterios={[{ rotulo: 'Nota Final', valor: '9,00', esquema: 'marca' }, { rotulo: 'Parecer Final', valor: 'Aprovado', esquema: 'positivo' }]} />
+        <CartaoArquivoAac atividade={{ titulo: 'Aula Inaugural', codigo: '1402013', modalidade: 'Ensino', deferido: true, data: '19/09/2024', responsavel: 'Luciana Schmitz', chEquivalente: '04:00', chRealizada: '04:00' }} />
       </div>
     </Bloco>
   </div>

@@ -23,10 +23,10 @@ function LinhaPeriodo({ periodo, onPeriodo, acao }: { periodo?: string; onPeriod
 }
 
 // ── Boletim ──
-export function AbaBoletim({ periodo, periodos, onPeriodo, rotuloBaixar = 'Baixar boletim do período' }: PropsAba & { rotuloBaixar?: string }) {
+export function AbaBoletim({ periodo, periodos, onPeriodo, rotuloBaixar = 'Baixar boletim do período', ucs = disciplinas, criteriosUc = criterios }: PropsAba & { rotuloBaixar?: string; ucs?: Disciplina[]; criteriosUc?: { rotulo: string; valor: string }[] }) {
   const comIndices = useScreenStatus() === 'boletim-indices'
   const [aberta, setAberta] = useState<Disciplina | null>(null)
-  const [ultima, setUltima] = useState<Disciplina>(disciplinas[0])
+  const [ultima, setUltima] = useState<Disciplina>(ucs[0])
   const [escolher, setEscolher] = useState(false)
   const [boletim, setBoletim] = useState<string | null>(null)
   return <div className="flex flex-col gap-4">
@@ -34,11 +34,11 @@ export function AbaBoletim({ periodo, periodos, onPeriodo, rotuloBaixar = 'Baixa
     {comIndices && <div className="flex flex-col overflow-hidden rounded-xl border border-[#E1E7F8] bg-white [&>*:not(:last-child)]:border-b [&>*:not(:last-child)]:border-[#E1E7F8]">
       {indices.map((i) => <div key={i.rotulo} className="flex items-center gap-4 px-4 py-3"><span className="min-w-0 flex-1 text-sm leading-5 font-medium tracking-[0.1px] text-[#15161F]">{i.rotulo}</span><Etiqueta tamanho="md">{i.valor}</Etiqueta></div>)}
     </div>}
-    <div className="flex flex-col gap-2">{disciplinas.map((d) => <CartaoDisciplina key={d.id} situacao={d.situacao} esquema={d.esquema} titulo={d.nome} onClick={() => { setUltima(d); setAberta(d) }} />)}</div>
+    <div className="flex flex-col gap-2">{ucs.map((d) => <CartaoDisciplina key={d.id} situacao={d.situacao} esquema={d.esquema} titulo={d.nome} onClick={() => { setUltima(d); setAberta(d) }} />)}</div>
     {/* Modal sheet - Detalhamento disciplina (10198): só a alça no topo; título e situação; critérios com valores */}
     <FolhaModal aberto={!!aberta} onFechar={() => setAberta(null)} semFechar rotulo={ultima.nome} className="rounded-t-2xl">
       <div className="flex items-center gap-4 border-y border-[#E1E7F8] px-4 py-3"><p className="min-w-0 flex-1 text-[22px] leading-7 text-[#15161F]">{ultima.nome}</p><Etiqueta esquema={ultima.esquema}>{ultima.situacao}</Etiqueta></div>
-      <div className="p-4"><ListaInfo className="border border-[#E1E7F8]">{criterios.map((c) => <ItemInfo key={c.rotulo} titulo={c.rotulo} fim={<Etiqueta tamanho="md" esquema={c.valor === '-' ? 'neutro' : 'marca'}>{c.valor}</Etiqueta>} />)}</ListaInfo></div>
+      <div className="p-4"><ListaInfo className="border border-[#E1E7F8]">{criteriosUc.map((c) => <ItemInfo key={c.rotulo} titulo={c.rotulo} fim={<Etiqueta tamanho="md" esquema={c.valor === '-' ? 'neutro' : 'marca'}>{c.valor}</Etiqueta>} />)}</ListaInfo></div>
     </FolhaModal>
     <DialogoPeriodo aberto={escolher} onFechar={() => setEscolher(false)} periodos={periodos} onEscolher={(p) => { setEscolher(false); setBoletim(p) }} />
     <VisualizadorBoletim aberto={!!boletim} onFechar={() => setBoletim(null)} titulo={boletim ?? ''} imagem={imagemBoletim} />
@@ -46,13 +46,13 @@ export function AbaBoletim({ periodo, periodos, onPeriodo, rotuloBaixar = 'Baixa
 }
 
 // ── Notas ──
-export function AbaNotas({ periodo, onPeriodo }: PropsAba) {
+export function AbaNotas({ periodo, onPeriodo, ucs = disciplinas, avaliacoesUc = avaliacoes, ucsSemNotas = semNotas }: PropsAba & { ucs?: Disciplina[]; avaliacoesUc?: typeof avaliacoes; ucsSemNotas?: Set<string> }) {
   const vazio = useScreenStatus() === 'notas-vazio'
   const [aberta, setAberta] = useState(false)
-  const [uc, setUc] = useState<Disciplina>(disciplinas[0])
+  const [uc, setUc] = useState<Disciplina>(ucs[0])
   return <div className="flex flex-col gap-4">
     <LinhaPeriodo periodo={periodo} onPeriodo={onPeriodo} />
-    <ListaInfo>{disciplinas.map((d) => semNotas.has(d.id)
+    <ListaInfo>{ucs.map((d) => ucsSemNotas.has(d.id)
       ? <ItemInfo key={d.id} titulo={d.nome} apoio="Nenhum registro encontrado" desativado />
       : <ItemInfo key={d.id} titulo={d.nome} onClick={() => { setUc(d); setAberta(true) }} />)}</ListaInfo>
     {/* Modal sheet - notas (10214): raio 28, só a alça; título e situação; avaliações que rolam */}
@@ -61,14 +61,14 @@ export function AbaNotas({ periodo, onPeriodo }: PropsAba) {
       <div className="flex max-h-[498px] flex-col gap-2 overflow-y-auto p-4">
         {vazio
           ? <EmptyState semBorda ilustracao={<Ilustracao nome="vazio-arquivo" tamanho={140} />} title="Nenhuma nota foi cadastrada" />
-          : avaliacoes.map((a) => <CartaoNota key={a.titulo + a.data} {...a} />)}
+          : avaliacoesUc.map((a) => <CartaoNota key={a.titulo + a.data} {...a} />)}
       </div>
     </FolhaModal>
   </div>
 }
 
 // ── Frequência ──
-export function AbaFrequencia({ periodo, onPeriodo, filtro }: PropsAba & { filtro: FiltroFrequencia }) {
+export function AbaFrequencia({ periodo, onPeriodo, filtro, filtroNoTopo }: PropsAba & { filtro: FiltroFrequencia; filtroNoTopo?: boolean }) {
   const navegar = useNavegarComTransicao()
   const status = useScreenStatus()
   const resumo = <ResumoFrequencia titulo={`Resumo ${periodo ?? 'do período'}`} presencas={33} faltas={33} justificadas={33} />
@@ -79,8 +79,10 @@ export function AbaFrequencia({ periodo, onPeriodo, filtro }: PropsAba & { filtr
   const inicial = status === 'frequencia-inicial' && !filtro.aplicado
   const lista: Registro[] = filtro.uc === 'Mundo do Trabalho' ? registrosMundo : registros.filter((r) => (filtro.uc === 'Todos' || filtro.uc === 'Todas Unidades Curriculares' || r.uc === filtro.uc) && (filtro.mes === 'Todos' || r.mes === filtro.mes))
   const visiveis = lista.filter((r) => filtro.exibir === 'Todos' || r.tipo === filtro.exibir)
+  // Graduação (10308): "Filtrar" é um link ao lado do período, em vez da barra fixa embaixo
+  const linkFiltrar = filtroNoTopo ? <button type="button" onClick={filtro.abrir} className="flex h-5 items-center gap-1 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)]"><IconFiltro className="size-[18px]" aria-hidden />Filtrar</button> : undefined
   return <div className="flex flex-col gap-6">
-    <LinhaPeriodo periodo={periodo} onPeriodo={onPeriodo} />
+    <div className="flex h-5 items-center justify-between gap-6"><SeletorPeriodo rotulo={periodo ?? 'Período'} onClick={onPeriodo} />{linkFiltrar}</div>
     {resumo}
     {inicial
       ? <div className="flex flex-col items-center gap-4 rounded-xl bg-white px-4 py-3">

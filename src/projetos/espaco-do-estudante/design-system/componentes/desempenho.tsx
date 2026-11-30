@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import { cn } from '@/lib/utils'
 import IconVoltar from '~icons/material-symbols/arrow-back-ios-rounded'
@@ -62,6 +62,11 @@ export type AbaPrimaria = { id: string; rotulo: string }
 /** Abas M3 primárias na cor inversa (sobre a cor principal), em fila que desliza. */
 export function AbasPrimarias({ abas, valor, onChange, rotulo, className }: { abas: AbaPrimaria[]; valor: string; onChange: (id: string) => void; rotulo?: string; className?: string }) {
   const fila = useRef<HTMLDivElement>(null)
+  // Mantém a aba ativa à vista na fila (como no Figma, com a última aba selecionada a fila aparece rolada)
+  useEffect(() => {
+    const el = fila.current?.querySelector<HTMLElement>('[aria-selected="true"]')
+    if (el && fila.current) fila.current.scrollTo({ left: Math.max(0, el.offsetLeft + el.offsetWidth - fila.current.clientWidth + 16) })
+  }, [valor])
   return <div ref={fila} role="tablist" aria-label={rotulo} className={cn('flex h-12 overflow-x-auto [scrollbar-width:none]', className)}>
     {abas.map((aba) => {
       const ativa = aba.id === valor

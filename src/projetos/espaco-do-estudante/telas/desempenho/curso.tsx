@@ -8,6 +8,7 @@ import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { AbaBoletim, AbaFrequencia, AbaNotas, AbaPlano, useFiltroFrequencia } from './abas-tecnico'
+import { AbaAac, avaliacoesGraduacao, criteriosGraduacao, ucsGraduacao } from './abas-graduacao'
 import { abasDoCenario, cenarios, programasEnsinoMedio, type IdCenario, type ProgramaEnsinoMedio } from './dados'
 // Desempenho do curso (Figma ↳ Estudante › Desempenho: [local] Header Desempenho + abas de cada cenário). A barra do
 // topo fica fixa na cor principal; Voltar sai pela direita para a lista. As abas trocam na hora (como no Figma).
@@ -16,7 +17,13 @@ import { abasDoCenario, cenarios, programasEnsinoMedio, type IdCenario, type Pro
 // Endereço: /desempenho/curso?curso=tecnico|ensino-medio|jovem-aprendiz|graduacao&aba=…
 // Estado de preview: programa do ensino médio (ra, pei, regime, acompanhamento) ou os cenários sem cartão (indice, competencia).
 const rotuloBaixar: Partial<Record<IdCenario, string>> = { tecnico: 'Baixar boletim do período', 'jovem-aprendiz': 'Baixar boletim', graduacao: 'Baixar boletim', competencia: 'Baixar Boletim do Período' }
+// Recria a tela quando o endereço ou o estado de preview mudam (abre na aba pedida, com o curso certo)
 export default function DesempenhoCurso() {
+  const [params] = useSearchParams()
+  const status = useScreenStatus()
+  return <DesempenhoCursoTela key={`${params.get('curso')}|${params.get('aba')}|${status}`} />
+}
+function DesempenhoCursoTela() {
   const navegar = useNavegarComTransicao()
   const [params] = useSearchParams()
   const status = useScreenStatus()
@@ -36,12 +43,17 @@ export default function DesempenhoCurso() {
   const tecnico = id === 'tecnico' || id === 'ensino-medio'
   const propsAba = { periodo: periodo.periodo, periodos: cenario.periodos.itens, onPeriodo: periodo.abrir }
   const frequencia = useFiltroFrequencia()
-  const conteudo = tecnico && aba === 'boletim' ? <AbaBoletim {...propsAba} rotuloBaixar={textoBaixar ?? 'Baixar boletim do período'} />
+  const graduacao = id === 'graduacao'
+  const conteudo = graduacao && aba === 'boletim' ? <AbaBoletim {...propsAba} rotuloBaixar={textoBaixar} ucs={ucsGraduacao} criteriosUc={criteriosGraduacao} />
+    : graduacao && aba === 'notas' ? <AbaNotas {...propsAba} ucs={ucsGraduacao} avaliacoesUc={avaliacoesGraduacao} ucsSemNotas={new Set()} />
+    : graduacao && aba === 'frequencia' ? <AbaFrequencia {...propsAba} filtro={frequencia.filtro} filtroNoTopo />
+    : graduacao && aba === 'aac' ? <AbaAac />
+    : tecnico && aba === 'boletim' ? <AbaBoletim {...propsAba} rotuloBaixar={textoBaixar ?? 'Baixar boletim do período'} />
     : tecnico && aba === 'notas' ? <AbaNotas {...propsAba} />
     : tecnico && aba === 'frequencia' ? <AbaFrequencia {...propsAba} filtro={frequencia.filtro} />
     : id === 'tecnico' && aba === 'plano' ? <AbaPlano {...propsAba} />
     : null
-  const barraFiltrar = conteudo && aba === 'frequencia' && mostraBarraFiltrar(status) ? frequencia.barra : undefined
+  const barraFiltrar = conteudo && !graduacao && aba === 'frequencia' && mostraBarraFiltrar(status) ? frequencia.barra : undefined
   return <>
     {!modoMobile && <PageHeader title={`Desempenho · ${cenario.cabecalho.curso}`} />}
     <TelaMobile key={`${id}-${programa}`} barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]" rodape={barraFiltrar}>
