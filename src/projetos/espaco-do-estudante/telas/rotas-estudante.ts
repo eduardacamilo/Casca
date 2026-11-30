@@ -6,6 +6,7 @@ export const rotasEstudante = {
   configNotificacoes: '/notificacoes/configuracoes',
   desempenho: '/desempenho',
   desempenhoCurso: '/desempenho/curso',
+  desempenhoDetalhe: '/desempenho/detalhe',
   financeiro: '/financeiro',
   perfil: '/perfil',
   requerimentos: '/requerimentos',

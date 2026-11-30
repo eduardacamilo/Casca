@@ -28,6 +28,11 @@ Registro das regras de negócio do Espaço do Estudante e do percurso decidido. 
 | Barra inferior | Início, Desempenho, Financeiro, Notificações, Perfil | telas das abas |
 | Desempenho | Voltar / cartão do curso | Home (sai pela direita) / desempenho do curso (entra pela direita) |
 | Desempenho do curso | Voltar / abas / Período / Baixar boletim | lista (sai pela direita) / troca instantânea / folha Período / diálogo "Selecione o período" |
+| Boletim | disciplina / período do diálogo | folha Detalhamento (critérios e valores) / visualização do boletim (baixar, enviar por e-mail) |
+| Notas | disciplina com registros | folha de notas (avaliações, conceito e observação); sem registros a linha fica desativada |
+| Frequência | Filtrar / dia com falta / Solicitar segunda chamada | folha Filtrar (exibir, UC, mês) / aula do dia (entra pela direita) / Requerimentos |
+| Frequência por UC | unidade curricular / mês / falta | faltas da UC com paginação / seletor de mês / aula do dia |
+| Plano de Ensino | UC / Competências, Funções, Objetivos / Voltar | detalhe da UC na própria aba / telas de texto (entram pela direita) / lista de UCs |
 | Menu de serviços | cada item | tela do serviço |
 | Notificações | engrenagem | configurações de notificações |
 Destinos ainda não prototipados abrem uma tela "em construção" com o nome do quadro do Figma.

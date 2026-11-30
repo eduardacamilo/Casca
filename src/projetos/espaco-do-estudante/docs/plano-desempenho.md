@@ -96,8 +96,8 @@ A construir no Design System do projeto (com variantes, seção na vitrine e doc
 
 ## 4. Fases (uma por vez, com sua revisão entre elas)
 
-1. **Base**: Header Desempenho, abas, pílula de período, folha Período, Modal - Período, lista de cursos e rotas.
-2. **Técnico (A1–A5)**: Boletim, Notas, Frequência (filtro, menus, mês, dia da falta), Plano de Ensino e subtelas.
+1. **Base** (feita): Header Desempenho, abas, pílula de período, folha Período, Modal - Período, lista de cursos e rotas.
+2. **Técnico (A1–A5)** (feita): Boletim, Notas, Frequência (filtro, menus, mês, dia da falta), Plano de Ensino e subtelas. Boletim, Notas e Frequência servem também ao ensino médio.
 3. **Graduação (C1–C2)**: abas próprias, AAC/TCC/Estágio.
 4. **Jovem Aprendiz (B1)**: aba Jovem Aprendiz, Fichas Avaliativas, Ocorrências.
 5. **Ensino médio I (D1–D2)**: RA (atividade, histórico de mensagens, envio) e PEI.

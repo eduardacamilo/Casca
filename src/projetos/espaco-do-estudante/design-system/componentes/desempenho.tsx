@@ -14,7 +14,7 @@ import { FabFechar } from './acoes'
 import { FolhaModal } from './folha-modal'
 // Componentes de Desempenho do app (Figma ↳ Estudante › seção Desempenho, nó 96862:10089):
 //   BarraTopoApp       = Top_App_Bar Tertiary + Header_Types (Tipo=11): Voltar (arrow_back_ios + rótulo 14/20 Medium) e
-//                        título 16 Bold centralizado; fixa no topo. Cor "clara" (#F2F4F6, Voltar na cor principal forte) ou
+//                        título 16 Bold centralizado; fixa no topo. Cor "clara" (#F2F4F6) ou "branca" (telas internas), com Voltar na cor principal forte, ou
 //                        "inversa" (cor principal, texto branco).
 //   CartaoCurso        = Card_Course_Type_Status (Device=Mobile, Type=Course): situação, curso, modalidade e matrícula.
 //   CabecalhoDesempenho= [local] Header Desempenho / Header_Course_Performance: situação, curso 22/28 Bold, turma, tipo e
@@ -28,9 +28,9 @@ import { FolhaModal } from './folha-modal'
 export type SituacaoCurso = 'Matriculado' | 'Concluinte' | 'Evadido' | 'Trancado' | 'Não Concluinte'
 
 /** Barra fixa do topo das telas do app com Voltar e título (Top_App_Bar + Header_Types). */
-export function BarraTopoApp({ titulo, onVoltar, cor = 'clara', className }: { titulo: string; onVoltar?: () => void; cor?: 'clara' | 'inversa'; className?: string }) {
+export function BarraTopoApp({ titulo, onVoltar, cor = 'clara', className }: { titulo: string; onVoltar?: () => void; cor?: 'clara' | 'branca' | 'inversa'; className?: string }) {
   const inversa = cor === 'inversa'
-  return <div data-barra-topo className={cn('sticky top-0 z-20 h-[31px] shrink-0 pt-1', inversa ? 'bg-[var(--edu-p-600)] text-white shadow-[0_1px_0_var(--edu-p-600)]' : 'bg-[#F2F4F6] text-[#15161F] shadow-[0_1px_0_#F2F4F6]', className)}>
+  return <div data-barra-topo className={cn('sticky top-0 z-20 h-[31px] shrink-0 pt-1', inversa ? 'bg-[var(--edu-p-600)] text-white shadow-[0_1px_0_var(--edu-p-600)]' : cor === 'branca' ? 'bg-white text-[#15161F] shadow-[0_1px_0_#FFFFFF]' : 'bg-[#F2F4F6] text-[#15161F] shadow-[0_1px_0_#F2F4F6]', className)}>
     <div className="relative flex h-[27px] items-center justify-center px-4">
       {onVoltar && <button type="button" onClick={onVoltar} className={cn('absolute top-[-2px] left-0 flex h-8 items-center rounded-full text-sm leading-5 font-medium tracking-[0.1px]', inversa ? 'gap-1 px-4 py-1.5 text-white active:bg-white/10' : 'px-2 py-1.5 text-[var(--edu-p-800)] active:bg-[var(--edu-p-100)]')}>
         <IconVoltar className="size-[18px]" aria-hidden />Voltar

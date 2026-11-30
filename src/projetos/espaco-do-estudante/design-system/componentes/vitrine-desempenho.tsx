@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Bloco } from '@/pages/vitrine-ui'
 import { BarraTopoApp, CabecalhoDesempenho, CartaoCurso, DialogoPeriodo, FolhaPeriodo, SeletorPeriodo, usePeriodo } from './desempenho'
+import { AlertaAcao, CartaoDisciplina, CartaoFrequencia, CartaoNota, Etiqueta, ItemInfo, ListaInfo, Paginacao, PercentualFaltas, ResumoFrequencia } from './desempenho-conteudo'
 // Seção da vitrine: componentes de Desempenho (registrada em src/projetos/vitrines.ts).
 const abas = [{ id: 'boletim', rotulo: 'Boletim' }, { id: 'notas', rotulo: 'Notas' }, { id: 'frequencia', rotulo: 'Frequência' }, { id: 'plano', rotulo: 'Plano de Ensino' }]
 export function VitrineDesempenho() {
@@ -25,6 +26,25 @@ export function VitrineDesempenho() {
       </div>
       <FolhaPeriodo aberto={periodo.aberta} onFechar={periodo.fechar} periodos={['1º Trimestre', '2º Trimestre']} valor={periodo.periodo} onEscolher={periodo.escolher} />
       <DialogoPeriodo aberto={dialogo} onFechar={() => setDialogo(false)} periodos={['1º Trimestre', '2º Trimestre']} onEscolher={() => setDialogo(false)} />
+    </Bloco>
+    <Bloco titulo="Etiqueta (Tag_Basic Secondary)" nota="sm em pílula e md com raio 8; info, positivo, perigo, aviso, neutro e marca">
+      <div className="flex flex-wrap gap-2 rounded-xl bg-white p-4">{(['info', 'positivo', 'perigo', 'aviso', 'neutro', 'marca'] as const).map((e) => <Etiqueta key={e} esquema={e}>{e}</Etiqueta>)}{(['info', 'positivo', 'perigo', 'aviso', 'neutro', 'marca'] as const).map((e) => <Etiqueta key={`md-${e}`} esquema={e} tamanho="md">5,00</Etiqueta>)}</div>
+    </Bloco>
+    <Bloco titulo="CartaoDisciplina, ListaInfo/ItemInfo e CartaoNota" nota="boletim, listas com seta ou valor (linha desativada sem registros) e avaliação com observação">
+      <div className="w-[360px] space-y-3 rounded-xl bg-[#F2F4F6] p-4">
+        <CartaoDisciplina situacao="Cursando" titulo="Mundo do Trabalho" onClick={() => undefined} />
+        <ListaInfo><ItemInfo titulo="Mundo do Trabalho" onClick={() => undefined} /><ItemInfo titulo="Fundamentos de Sistemas" apoio="Nenhum registro encontrado" desativado /><ItemInfo titulo="Média final" fim={<Etiqueta tamanho="md" esquema="marca">6,44</Etiqueta>} /></ListaInfo>
+        <CartaoNota titulo="RP - Avaliação dissertativa" professor="Tatiani Mara Martello" data="03/09/2024" nota="A" esquema="positivo" observacao="Bom desempenho na argumentação." />
+      </div>
+    </Bloco>
+    <Bloco titulo="Frequência: ResumoFrequencia, CartaoFrequencia, PercentualFaltas, AlertaAcao e Paginacao" nota="Card_Attendance_DateTime_Status (Falta, Presença, Ocorrência de prova)">
+      <div className="w-[360px] space-y-3 rounded-xl bg-[#F2F4F6] p-4">
+        <ResumoFrequencia titulo="Resumo 1º Trimestre" presencas={33} faltas={10} justificadas={5} />
+        <div className="overflow-hidden rounded-xl bg-white"><CartaoFrequencia dia="1" semana="Qua" titulo="Mundo do Trabalho" apoio="09h30 - 10h30" tipo="Falta" prova /></div>
+        <PercentualFaltas presenca={80} limite={75} />
+        <AlertaAcao texto="Para enviar sua justificativa de falta, acesse o menu de Requerimentos." acao="Ir para Requerimentos" />
+        <Paginacao total={3} atual={1} onChange={() => undefined} />
+      </div>
     </Bloco>
   </div>
 }

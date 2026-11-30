@@ -7,6 +7,7 @@ import Notificacoes from './telas/notificacoes'
 import DescubraSeuFuturo from './telas/descubra-seu-futuro'
 import DesempenhoLista from './telas/desempenho/lista'
 import DesempenhoCurso from './telas/desempenho/curso'
+import DesempenhoDetalhe from './telas/desempenho/detalhe'
 import { criarTelaEmConstrucao } from './telas/em-construcao'
 import { rotasEstudante, telasEmConstrucao } from './telas/rotas-estudante'
 
@@ -17,6 +18,7 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: '/notificacoes', title: 'Notificações', group: 'Telas', icon: Bell, component: Notificacoes, profiles: ['Estudante'], telaCheiaMobile: true },
   { path: rotasEstudante.desempenho, title: 'Desempenho', group: 'Telas', icon: ChartColumn, component: DesempenhoLista, profiles: ['Estudante'], telaCheiaMobile: true },
   { path: rotasEstudante.desempenhoCurso, title: 'Desempenho do curso', group: 'Telas', icon: ChartColumn, component: DesempenhoCurso, profiles: ['Estudante'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.desempenhoDetalhe, title: 'Desempenho: detalhe', group: 'Telas', icon: ChartColumn, component: DesempenhoDetalhe, profiles: ['Estudante'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.descubra, title: 'Descubra seu futuro', group: 'Telas', icon: Smartphone, component: DescubraSeuFuturo, profiles: ['Estudante'], telaCheiaMobile: true, hidden: true },
   // Destinos das interações do Figma ainda não prototipados (fora do menu; abertos pela navegação do app)
   ...telasEmConstrucao.map((t) => ({ path: rotasEstudante[t.id], title: t.titulo, group: 'Telas' as const, icon: Smartphone, component: criarTelaEmConstrucao(t), profiles: ['Estudante'], telaCheiaMobile: true, hidden: true })),

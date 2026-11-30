@@ -7,6 +7,7 @@ import { BarraTopoApp, CabecalhoDesempenho, DialogoPeriodo, FolhaPeriodo, Seleto
 import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
+import { AbaBoletim, AbaFrequencia, AbaNotas, AbaPlano, useFiltroFrequencia } from './abas-tecnico'
 import { abasDoCenario, cenarios, programasEnsinoMedio, type IdCenario, type ProgramaEnsinoMedio } from './dados'
 // Desempenho do curso (Figma ↳ Estudante › Desempenho: [local] Header Desempenho + abas de cada cenário). A barra do
 // topo fica fixa na cor principal; Voltar sai pela direita para a lista. As abas trocam na hora (como no Figma).
@@ -31,21 +32,36 @@ export default function DesempenhoCurso() {
   const [baixar, setBaixar] = useState(false)
   const voltar = () => navegar(rotasEstudante.desempenho, 'sair')
   const textoBaixar = aba === 'boletim' ? rotuloBaixar[id] : undefined
+  // Abas já prototipadas (fase 2: Técnico). Boletim, Notas e Frequência do Técnico servem também ao ensino médio.
+  const tecnico = id === 'tecnico' || id === 'ensino-medio'
+  const propsAba = { periodo: periodo.periodo, periodos: cenario.periodos.itens, onPeriodo: periodo.abrir }
+  const frequencia = useFiltroFrequencia()
+  const conteudo = tecnico && aba === 'boletim' ? <AbaBoletim {...propsAba} rotuloBaixar={textoBaixar ?? 'Baixar boletim do período'} />
+    : tecnico && aba === 'notas' ? <AbaNotas {...propsAba} />
+    : tecnico && aba === 'frequencia' ? <AbaFrequencia {...propsAba} filtro={frequencia.filtro} />
+    : id === 'tecnico' && aba === 'plano' ? <AbaPlano {...propsAba} />
+    : null
+  const barraFiltrar = conteudo && aba === 'frequencia' && mostraBarraFiltrar(status) ? frequencia.barra : undefined
   return <>
     {!modoMobile && <PageHeader title={`Desempenho · ${cenario.cabecalho.curso}`} />}
-    <TelaMobile key={`${id}-${programa}`} barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]">
+    <TelaMobile key={`${id}-${programa}`} barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]" rodape={barraFiltrar}>
       <BarraTopoApp titulo="Desempenho" cor="inversa" onVoltar={voltar} />
       <CabecalhoDesempenho curso={cenario.cabecalho} abas={abas} aba={aba} onAba={setAba} />
       <div className="flex flex-col gap-4 p-4">
-        <div className="flex h-8 items-center justify-between gap-4">
-          <SeletorPeriodo rotulo={periodo.periodo ?? 'Período'} onClick={periodo.abrir} />
-          {textoBaixar && <button type="button" onClick={() => setBaixar(true)} className="h-8 shrink-0 rounded-full border border-[#E1E7F8] bg-white px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-800)] active:bg-[#F2F4F6]">{textoBaixar}</button>}
-        </div>
-        <EmptyState semBorda ilustracao={<Ilustracao nome="vazio-registro" tamanho={88} />} title={`${atual.rotulo}: em construção`}
-          description={<>Conteúdo desta aba na fase {atual.fase} do plano, a partir do Figma: <strong>{atual.figma}</strong>.</>} />
+        {conteudo ?? <>
+          <div className="flex h-8 items-center justify-between gap-4">
+            <SeletorPeriodo rotulo={periodo.periodo ?? 'Período'} onClick={periodo.abrir} />
+            {textoBaixar && <button type="button" onClick={() => setBaixar(true)} className="h-8 shrink-0 rounded-full border border-[#E1E7F8] bg-white px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-800)] active:bg-[#F2F4F6]">{textoBaixar}</button>}
+          </div>
+          <EmptyState semBorda ilustracao={<Ilustracao nome="vazio-registro" tamanho={88} />} title={`${atual.rotulo}: em construção`}
+            description={<>Conteúdo desta aba na fase {atual.fase} do plano, a partir do Figma: <strong>{atual.figma}</strong>.</>} />
+        </>}
       </div>
     </TelaMobile>
+    {frequencia.folha}
     <FolhaPeriodo aberto={periodo.aberta} onFechar={periodo.fechar} titulo={cenario.periodos.titulo} periodos={cenario.periodos.itens} valor={periodo.periodo} onEscolher={periodo.escolher} />
     <DialogoPeriodo aberto={baixar} onFechar={() => setBaixar(false)} periodos={cenario.periodos.itens} onEscolher={() => setBaixar(false)} />
   </>
 }
+// A barra fixa "Filtrar" aparece na frequência por dia (no estado inicial o botão fica no cartão; por UC não há filtro)
+function mostraBarraFiltrar(status: string) { return status !== 'frequencia-inicial' && status !== 'frequencia-por-uc' }
