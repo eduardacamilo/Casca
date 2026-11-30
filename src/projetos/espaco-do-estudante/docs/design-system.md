@@ -404,6 +404,7 @@ Ficam em `design-system/componentes/` e aparecem na vitrine (seções do projeto
 ### FAB e dica rica (`componentes/flutuantes.tsx`)
 - `Fab` (FAB_Small, FAB_Small_Label): `hierarquia` primária (cor principal), secundária `#E6136E`, terciária `#C85134` ou superfície; `tamanho` pequeno 40 (raio 12), médio 56 (raio 16), grande 96 (raio 28); `estendido` = ícone + rótulo, 56px.
 - `BotaoSuporte` (Button_Icon da Home, Icon-Suport): círculo de 44px na cor principal com o ícone de atendimento branco (pontos na cor principal) e `contador` vermelho de 16px no canto; fica fixo na Home (14px da direita, 9px acima da barra inferior) e leva à Central de ajuda - Atendimento.
+- `FolhaModal` (`componentes/folha-modal.tsx`, "Modal sheet - …" + Header_ModalSheet): folha branca que sobe da base em 300ms (Ease in) sobre scrim preto 50%, cantos de cima com raio 28, alça (42x5, #444655 a 20%) e fechar Tonal de 30px; `titulo` = barra de 52px com título 16/24 Bold (Type=Double), sem título a alça e o fechar ficam por cima do conteúdo (foto); `rodape` = barra fixa embaixo. Use em todas as folhas do app (aviso, notícia, curso) no lugar do Dialog da casca, que vira folha cinza no modo mobile.
 - `DicaRica` (Tooltip e Rich Tooltip): abre ao clicar/tocar. `estilo="destaque"` = azul EducaUI (Primary Container, raio 8, texto branco); `"superficie"` = M3 (`#EDEFF1`, raio 12, subtítulo Medium e `acao`). Para dica curta no hover continua o `tooltip` do Button da casca.
 
 ### Busca aberta (`componentes/busca.tsx`)
@@ -418,6 +419,7 @@ Ficam em `design-system/componentes/` e aparecem na vitrine (seções do projeto
 
 ### Carrossel (`componentes/carrossel.tsx`)
 - `Carrossel`: rolagem horizontal com encaixe, itens com raio 28px e espaço de 8px; `layout` multiplo (itens de 184px) ou destaque (85% e a ponta do próximo); `pontos` mostra o `PontosSlide`. `variante="banner"` (banners da Home): raio 12px, borda Outline Variant, pontos 8px abaixo na cor principal (inativos `#8B8B97`).
+- `CartaoCursoRecomendado` (`componentes/curso.tsx`, Card_Body_CourseRecommendation): 266x141, raio 12, foto de fundo; embaixo o título 12/16 num bloco na cor da área (padding 4/16/8/16) e, acima, "tipo • modalidade" 12/16 Bold sobre uma faixa do transparente à cor da área. Usado nos Resultados do teste e na Home depois do teste.
 - `PontosSlide` (Dots_Slide): pontos de 6px, ativo `#F86EAB` e inativos `#F9E0F1` (escuro: branco e `#8B8B97`).
 
 ### Seletor de horário (`componentes/horario.tsx`)

@@ -5,6 +5,8 @@ import { IconeEduca } from '../icones/icone-educa'
 import { BarraNavegacao, GavetaNavegacao, TrilhoNavegacao, type ItemNavegacao } from './navegacao-app'
 import { Carrossel } from './carrossel'
 import { MenuServicos } from './menu-servicos'
+import { CartaoCursoRecomendado } from './curso'
+import { areasRecomendadas } from '../../telas/cursos-recomendados'
 import { SeletorHorario } from './horario'
 import { IconeCabecalho } from './cabecalhos'
 
@@ -60,6 +62,9 @@ export function VitrineCarrossel() {
     </Bloco>
     <Bloco titulo='Carrossel layout="destaque"' nota="item grande (85%) e a ponta do próximo">
       <div className="w-[360px] rounded-xl bg-white py-2"><Carrossel layout="destaque" pontos altura={180}>{cores.slice(0, 3).map((c, i) => <div key={c} className="grid h-full place-items-center text-2xl font-bold text-white" style={{ background: c }}>Destaque {i + 1}</div>)}</Carrossel></div>
+    </Bloco>
+    <Bloco titulo="CartaoCursoRecomendado (Card_Body_CourseRecommendation)" nota="266x141, foto de fundo, faixa e título na cor da área; em fila que desliza">
+      <div className="flex w-[360px] gap-2 overflow-x-auto rounded-xl bg-[#F2F4F6] p-4 [scrollbar-width:none]">{areasRecomendadas.map((g) => <CartaoCursoRecomendado key={g.area} curso={g.cursos[0]} />)}</div>
     </Bloco>
   </div>
 }

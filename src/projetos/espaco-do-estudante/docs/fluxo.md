@@ -7,7 +7,7 @@ Registro das regras de negócio do Espaço do Estudante e do percurso decidido. 
 1. **Home do Estudante** (`/home-estudante-mobile`): o estudante abre o app e vê horário do dia, acessos rápidos, notas e blog.
 2. **Notificações** (`/notificacoes`): abas Pendências (boletos e documentos a resolver), Avisos (com não lidos e "Marcar como lidas") e Notícias; aviso e notícia abrem o detalhe em folha.
 
-3. **Descubra seu futuro** (`/descubra-seu-futuro`): estudante novo toca no banner de desconto da Home, responde 3 perguntas (área, objetivo, horas por semana) e recebe cursos recomendados por área.
+3. **Descubra seu futuro** (`/descubra-seu-futuro`, Figma seção "Sugestão de curso"): estudante novo toca no banner de desconto da Home, responde 3 perguntas (área, objetivo, horas por semana; o botão só ativa com uma resposta), vê "Analisando suas preferências" por 1 s e recebe cursos recomendados por área. Ao voltar, a Home mostra "Oportunidades de Aprendizado" com os cursos do perfil.
 
 ### Navegação (protótipo do Figma, seção Home)
 | Origem | Ação | Destino |
@@ -19,7 +19,11 @@ Registro das regras de negócio do Espaço do Estudante e do percurso decidido. 
 | Home | busca "Não achou algo?" e "Mais opções" | menu de serviços (a busca abre com o campo ativo) |
 | Home | Requerimentos, Certificados, Assinaturas | telas dos serviços |
 | Home | cartão do dia / Identificação Estudantil | Quadro de horários / Identificação estudantil |
-| Home (estudante novo) | banner de desconto | Descubra seu futuro |
+| Home (estudante novo) | banner de desconto | Descubra seu futuro (entra pela direita, 300ms) |
+| Descubra seu futuro | Sair (início e perguntas) | Home (sai pela direita, 300ms) |
+| Descubra seu futuro | Continuar / Concluir / Enviar | próxima pergunta / análise (instantâneo); após 1 s, resultados |
+| Resultados | Voltar | Home depois do teste (sai pela direita) |
+| Resultados | Refazer teste | 1ª pergunta (entra pela direita) |
 | Barra inferior | Início, Desempenho, Financeiro, Notificações, Perfil | telas das abas |
 | Menu de serviços | cada item | tela do serviço |
 | Notificações | engrenagem | configurações de notificações |

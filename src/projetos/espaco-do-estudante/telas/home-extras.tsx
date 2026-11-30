@@ -1,6 +1,4 @@
 import { useNavigate } from 'react-router-dom'
-import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import IconSignature from '~icons/material-symbols/signature-rounded'
 import IconBadge from '~icons/material-symbols/badge-rounded'
 import IconId from '~icons/material-symbols/assignment-ind'
@@ -14,7 +12,9 @@ import IconEventNote from '~icons/material-symbols/event-note-rounded'
 import IconContract from '~icons/material-symbols/contract-rounded'
 import IconFactCheck from '~icons/material-symbols/fact-check-rounded'
 import IconChatBubble from '~icons/material-symbols/chat-bubble-rounded'
-import { FabFechar } from '../design-system/componentes/acoes'
+import { FolhaModal } from '../design-system/componentes/folha-modal'
+import type { CursoRecomendado } from '../design-system/componentes/curso'
+import fotoCursoPadrao from '../design-system/ilustracoes/img/descubra/curso-energia-folha.jpg'
 import { MenuServicos, type ServicoMenu } from '../design-system/componentes/menu-servicos'
 import { rotasEstudante, type DestinoEstudante } from './rotas-estudante'
 // Partes da Home do Estudante que abrem por cima da tela (Figma ↳ Estudante, seção Home):
@@ -48,18 +48,24 @@ export function MenuMaisOpcoes({ aberto, onFechar, focarBusca }: { aberto: boole
   return <MenuServicos aberto={aberto} onFechar={onFechar} buscaAtiva={focarBusca} servicos={servicos} emAlta={emAlta}
     onSelecionar={(id) => ir(id as DestinoEstudante)} onSelecionarEmAlta={(id) => { const b = emAlta.find((e) => e.id === id); if (b) ir(b.destino) }} />
 }
-export function FolhaCurso({ aberto, onFechar }: { aberto: boolean; onFechar: () => void }) {
-  return <Dialog open={aberto} onOpenChange={(v) => !v && onFechar()}>
-    <DialogContent showCloseButton={false} className="gap-0 overflow-hidden p-0">
-      <div className="relative flex h-52 flex-col justify-end bg-gradient-to-b from-[#3A9A87] via-[var(--edu-p-700)] to-[var(--edu-p-900)] p-4 text-white">
-        <FabFechar className="absolute top-1 right-1" onClick={onFechar} />
-        <p className="text-sm leading-5 font-bold text-[#86C9FF]">Curso técnico • Presencial</p>
-        <DialogTitle className="text-[22px] leading-7 font-normal !text-white">Técnico em Sistemas de Energia Renovável</DialogTitle>
-      </div>
-      <div className="space-y-6 p-4">
-        <p className="text-sm leading-5 text-[#15161F]">Atuar no desenvolvimento e na implementação de projetos de sistemas de energia renovável, assegurar sua funcionalidade e realizar a gestão do consumo de energia e da eficiência energética, considerando a legislação, normas, padrões e requisitos técnicos, de qualidade, saúde e segurança e de meio ambiente.</p>
-        <Button type="button" size="lg" className="w-full" onClick={onFechar}>Saiba mais</Button>
-      </div>
-    </DialogContent>
-  </Dialog>
+// Modal sheet - detalhes do curso (Figma nó 96862:8762), na FolhaModal do EducaUI: foto de 143px com faixa
+// (transparente → cor da área) e "tipo • modalidade" 14/20 Bold; bloco do título 22/28 na cor da área (padding 0/16/8/16);
+// "tipo • modalidade" em branco com mesclagem Overlay (fica azul-claro sobre a faixa);
+// descrição 14/20 com 16px de margem; embaixo, a barra com o botão "Saiba mais" (Filled, 40px, cor principal).
+// Sem `curso`, mostra o do Figma (Técnico em Sistemas de Energia Renovável).
+const cursoPadrao: CursoRecomendado = { tipo: 'Curso técnico', modalidade: 'Presencial', titulo: 'Técnico em Sistemas de Energia Renovável', imagem: fotoCursoPadrao, cor: '#185093' }
+export function FolhaCurso({ aberto, onFechar, curso }: { aberto: boolean; onFechar: () => void; curso?: CursoRecomendado | null }) {
+  const c = curso ?? cursoPadrao
+  return <FolhaModal aberto={aberto} onFechar={onFechar} rotulo={c.titulo}
+    rodape={<div className="px-2.5 py-2"><button type="button" onClick={onFechar} className="h-10 w-full rounded-full bg-[var(--edu-p-600)] px-4 text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90">Saiba mais</button></div>}>
+    <div className="relative flex h-[143px] items-end gap-1 overflow-hidden rounded-t-xl px-4 text-sm leading-5 font-bold tracking-[0.3px] text-white">
+      <img src={c.imagem} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
+      <span aria-hidden className="absolute inset-x-0 bottom-0 h-[47px]" style={{ background: `linear-gradient(to bottom, transparent, ${c.cor})` }} />
+      <span className="relative flex gap-1 mix-blend-overlay"><span>{c.tipo}</span><span aria-hidden>•</span><span>{c.modalidade}</span></span>
+    </div>
+    <p className="flex min-h-16 items-center px-4 pb-2 text-[22px] leading-7 text-white" style={{ background: c.cor }}>{c.titulo}</p>
+    <div className="flex flex-col gap-6 p-4">
+      <p className="text-sm leading-5 tracking-[0.3px] text-[#15161F]">Atuar no desenvolvimento e na implementação de projetos de sistemas de energia renovável, assegurar sua funcionalidade e realizar a gestão do consumo de energia e da eficiência energética, considerando a legislação, normas, padrões e requisitos técnicos, de qualidade, saúde e segurança e de meio ambiente</p>
+    </div>
+  </FolhaModal>
 }

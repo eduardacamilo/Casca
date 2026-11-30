@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Settings } from '@/components/icons'
-import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
+import { FolhaModal } from '../design-system/componentes/folha-modal'
+import fotoNoticia from '../design-system/ilustracoes/img/blog-clube-leitura.png'
 import { EmptyState, PageHeader, TelaMobile } from '@/components/wf'
 import { useScreenStatus } from '@/hooks/use-screen-status'
 import { modoMobile } from '@/hooks/use-mobile'
@@ -9,7 +10,7 @@ import { cn } from '@/lib/utils'
 import IconCampaign from '~icons/material-symbols/campaign'
 import IconReceipt from '~icons/material-symbols/receipt-long-outline'
 import { AbasPilula } from '../design-system/componentes/abas'
-import { IconeCabecalho, CabecalhoFolha } from '../design-system/componentes/cabecalhos'
+import { IconeCabecalho } from '../design-system/componentes/cabecalhos'
 import { Ilustracao } from '../design-system/ilustracoes/ilustracao'
 import type { NomeIlustracao } from '../design-system/ilustracoes/catalogo'
 import { RodapeEstudante } from './navegacao-estudante'
@@ -83,17 +84,18 @@ export default function NotificacoesEstudante() {
       </button></li>)}</ul>}
     </TelaMobile>
 
-    <Dialog open={!!aviso} onOpenChange={(aberto) => !aberto && setAviso(null)}>
-      <DialogContent showCloseButton={false} className="gap-0 p-0">
-        <CabecalhoFolha titulo="Aviso" tipo="fechar" onFechar={() => setAviso(null)} className="border-0" />
-        <div className="space-y-1 px-4 pt-2 pb-8">
-          <DialogTitle className="text-[22px] leading-7 font-normal !text-[#15161F]">{aviso?.titulo}</DialogTitle>
-          <p className="text-sm leading-5 text-[#8B8B97]">{aviso?.quando}</p>
-          <p className="pt-5 text-sm leading-5 text-[#15161F]">{aviso?.texto}</p>
+    {/* Modal sheet - detalhes aviso (Figma nó 96862:6787): FolhaModal com o título "Aviso" no topo */}
+    <FolhaModal aberto={!!aviso} onFechar={() => setAviso(null)} titulo="Aviso">
+      <div className="flex flex-col gap-6 p-4">
+        <div className="flex flex-col gap-1">
+          <p className="text-[22px] leading-7 text-[#15161F]">{aviso?.titulo}</p>
+          <p className="text-sm leading-5 tracking-[0.3px] text-[#8B8B97]">{aviso?.quando}</p>
         </div>
-      </DialogContent>
-    </Dialog>
+        <p className="text-sm leading-5 tracking-[0.3px] text-[#15161F]">{aviso?.texto}</p>
+      </div>
+    </FolhaModal>
 
-    <FolhaNoticia noticia={noticia} onFechar={() => setNoticia(null)} />
+    {/* Modal sheet - detalhes noticia (Figma nó 96862:6778): foto do Clube de Leitura, como no Figma */}
+    <FolhaNoticia noticia={noticia ? { ...noticia, imagem: fotoNoticia } : null} onFechar={() => setNoticia(null)} />
   </>
 }

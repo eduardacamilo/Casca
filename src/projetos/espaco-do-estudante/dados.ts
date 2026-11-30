@@ -37,7 +37,7 @@ export const espacoDoEstudante: DadosProjeto = {
       dispositivo: 'mobile',
       steps: [
         { title: 'Banner na Home', path: '/home-estudante-mobile', profile: 'Estudante', note: 'No seletor de estado da casca, escolha "Estudante novo": o banner de desconto aparece no lugar das Notas.', action: 'Toque no banner "Descubra as possibilidades do seu futuro".', result: 'Abre o teste de interesses.', availability: 'simulado' },
-        { title: 'Teste e cursos recomendados', path: '/descubra-seu-futuro', profile: 'Estudante', note: 'Início, 3 perguntas, análise automática e cursos recomendados por área.', action: 'Responda as perguntas e toque num curso.', result: 'O curso abre numa folha com "Saiba mais"; "Refazer teste" volta à 1ª pergunta.', availability: 'simulado' },
+        { title: 'Teste e cursos recomendados', path: '/descubra-seu-futuro', profile: 'Estudante', note: 'Início, 3 perguntas, análise automática (1 s) e cursos recomendados por área, com as animações de tela do protótipo do Figma.', action: 'Responda as perguntas e toque em Voltar nos resultados.', result: 'A Home passa a mostrar "Oportunidades de Aprendizado"; "Refazer teste" volta à 1ª pergunta.', availability: 'simulado' },
       ],
     },
     {
@@ -54,7 +54,7 @@ export const espacoDoEstudante: DadosProjeto = {
   // Estados de preview das telas do projeto (seletor de estado da casca; ver src/screens.ts)
   estados: {
     query: [
-      { entity: 'home do estudante', path: '/home-estudante-mobile', options: [{ value: 'com-notas', label: 'Com notas e destaques' }, { value: 'sem-notas', label: 'Estudante novo (sem notas, banner de curso)' }] },
+      { entity: 'home do estudante', path: '/home-estudante-mobile', options: [{ value: 'com-notas', label: 'Com notas e destaques' }, { value: 'sem-notas', label: 'Estudante novo (sem notas, banner de curso)' }, { value: 'pos-teste', label: 'Depois do teste (oportunidades de aprendizado)' }] },
       { entity: 'notificações', path: '/notificacoes', options: [{ value: 'com-itens', label: 'Com notificações' }, { value: 'vazio', label: 'Sem notificações (estados vazios)' }] },
     ],
   },

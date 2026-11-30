@@ -21,7 +21,7 @@ import IconRadioChecked from '~icons/material-symbols/radio-button-checked'
 import { IconeDestaque } from '../design-system/icones/icone-educa'
 import { RodapeEstudante } from './navegacao-estudante'
 import { FolhaNoticia, type Noticia } from './folha-noticia'
-import { MenuMaisOpcoes } from './home-extras'
+import { FolhaCurso, MenuMaisOpcoes } from './home-extras'
 import { Carrossel } from '../design-system/componentes/carrossel'
 import { BotaoSuporte } from '../design-system/componentes/flutuantes'
 import { GrupoQuadroHorario } from '../design-system/componentes/quadro-horario'
@@ -35,6 +35,13 @@ import fotoBlog1 from '../design-system/ilustracoes/img/blog-clube-leitura.png'
 import fotoBlog2 from '../design-system/ilustracoes/img/blog-saude.png'
 import fotoBlog3 from '../design-system/ilustracoes/img/blog-apple.png'
 import grafismoAva from '../design-system/ilustracoes/img/grafismo-ava.svg'
+import fotoJorge from '../design-system/ilustracoes/img/foto-estudante.png'
+import fotoThiago from '../design-system/ilustracoes/img/descubra/avatar-thiago.png'
+import ofertasQuadrados from '../design-system/ilustracoes/img/descubra/ofertas-quadrados.svg'
+import ofertasCupons from '../design-system/ilustracoes/img/descubra/ofertas-cupons.svg'
+import { CartaoCursoRecomendado, type CursoRecomendado } from '../design-system/componentes/curso'
+import { areasRecomendadas } from './cursos-recomendados'
+import { useNavegarComTransicao } from './transicao'
 // Home do Estudante (Figma Espaço do Estudante - EducaUI, ↳ Estudante, seção Home, quadro "Home" nó 96862:8748), montada
 // com os componentes do EducaUI e as medidas do Figma. A cor principal acompanha o tema do curso (subperfil do Estudante
 // na casca). Dados fictícios; fotos exportadas do Figma. O botão de suporte fixo vem do quadro "Home - Main" (nó 96898:55965):
@@ -87,8 +94,16 @@ export default function HomeEstudanteMobile() {
   const [matricula, setMatricula] = useState(matriculas[0].id)
   const [post, setPost] = useState<(typeof posts)[number] | null>(null)
   const indice = post ? posts.indexOf(post) : -1
-  // Estado de preview "sem-notas" (estudante novo, Figma Home de 1380px): sem Notas, com o banner de desconto em curso.
-  const semNotas = useScreenStatus() === 'sem-notas'
+  // Estados de preview (seção "Sugestão de curso" do Figma): "sem-notas" = estudante novo (quadro Home 96862:8806), sem Notas
+  // e com o banner OfertasCursos; "pos-teste" = Home depois do teste (96862:8872), com "Oportunidades de Aprendizado".
+  const status = useScreenStatus()
+  const posTeste = status === 'pos-teste'
+  const semNotas = status === 'sem-notas' || posTeste
+  // Pessoa de cada quadro do Figma: Talya (Home), Jorge F. (estudante novo, nome 24/32) e Thiago Day (depois do teste)
+  const pessoa = posTeste ? { nome: 'Thiago Day', foto: fotoThiago, classe: 'text-[22px] leading-7' } : semNotas ? { nome: 'Jorge F.', foto: fotoJorge, classe: 'text-2xl leading-8' } : { nome: 'Talya Fernandes', foto: fotoAvatar, classe: 'text-[22px] leading-7' }
+  const navegar = useNavegarComTransicao()
+  const [cursoAberto, setCursoAberto] = useState(false)
+  const [curso, setCurso] = useState<CursoRecomendado | null>(null)
   const navigate = useNavigate()
   // Cartão de identificação da instituição do curso escolhido na casca (Padrão = SESI)
   const instituicao = instituicaoDoTema(profileOf(useProfile()).tema)
@@ -104,16 +119,16 @@ export default function HomeEstudanteMobile() {
         <p className="mb-6 rounded-xl border border-dashed p-4 text-sm text-muted-foreground"><strong className="text-foreground">Home do app</strong> do Figma (Espaço do Estudante - EducaUI, seção Home, quadro <code>Home</code>), com os componentes do EducaUI. Troque o curso no subperfil do Estudante para ver o tema. Dados fictícios.</p>
       </>}
       <TelaMobile barraSuperior={false} classeTopo="bg-[var(--edu-p-600)]" semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]" rodape={<RodapeEstudante ativo="inicio" />}
-        flutuante={<BotaoSuporte contador={5} onClick={() => ir('atendimento')} className="top-[7px] -left-0.5" />}>
+        flutuante={!semNotas && <BotaoSuporte contador={5} onClick={() => ir('atendimento')} className="top-[7px] -left-0.5" />}>
         {/* Cabeçalho (Figma "User=Estudante"): Schemes/Primary, raio 16 embaixo, 16px de margem e 16px entre blocos */}
         <header className="space-y-4 rounded-b-2xl bg-[var(--edu-p-600)] px-4 pt-1 pb-4 text-white">
           <div className="flex items-center gap-4">
             <div className="flex min-w-0 flex-1 items-center gap-3">
-              <img src={fotoAvatar} alt="" className="size-10 shrink-0 rounded-full border-2 border-[#E1E7F8] object-cover" />
+              <img src={pessoa.foto} alt="" className="size-10 shrink-0 rounded-full border-2 border-[#E1E7F8] object-cover" />
               <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <p className="truncate text-[22px] leading-7 font-bold">Talya Fernandes</p>
+                <p className={cn('truncate font-bold', pessoa.classe)}>{pessoa.nome}</p>
                 <DropdownMenu>
-                  <DropdownMenuTrigger render={<button type="button" className="inline-flex h-8 w-fit items-center gap-1 rounded-full bg-black/10 py-2 pr-2 pl-3 text-xs leading-4 font-normal tracking-[0.4px] text-white" />}>
+                  <DropdownMenuTrigger render={<button type="button" className={cn('inline-flex w-fit items-center text-xs leading-4 font-normal tracking-[0.4px] text-white', semNotas ? 'h-4 gap-1' : 'h-8 gap-1 rounded-full bg-black/10 py-2 pr-2 pl-3')} />}>
                     Matrícula: {matricula}<IconArrowDropDown className="size-4" aria-hidden />
                   </DropdownMenuTrigger>
                   {/* Dropdown matricula (Figma): 280px, raio 8, sombra M3 nível 1, itens de lista com radio */}
@@ -166,10 +181,26 @@ export default function HomeEstudanteMobile() {
               </div>
             </div>
           </Secao>
-          {semNotas && <button type="button" onClick={() => ir('descubra')} className="relative mx-4 flex h-[90px] w-[calc(100%-32px)] items-center overflow-hidden rounded-xl bg-gradient-to-r from-[#107CD1] to-[#86C9FF] p-4 text-left active:scale-[0.99]">
-            <span className="relative z-10 max-w-[180px] text-xs leading-4 font-bold text-white">Descubra as possibilidades do seu futuro, e ganhe até 30% de desconto</span>
-            <span aria-hidden className="absolute top-2 -right-2 grid h-20 w-28 rotate-12 place-items-center rounded-xl border-2 border-dashed border-[var(--edu-p-600)] bg-white/90 text-3xl font-bold text-[var(--edu-p-600)]">30<span className="text-base">%</span></span>
+          {/* OfertasCursos (estudante novo): 328x90, raio 12, degradê #107CD1 → #D6EDFF; os cupons passam da borda de cima.
+              Abre o teste "Descubra seu futuro" entrando pela direita (300ms, Ease out). */}
+          {semNotas && !posTeste && <button type="button" onClick={() => navegar(rotasEstudante.descubra, 'entrar')} className="relative mx-4 block h-[90px] w-[calc(100%-32px)] rounded-xl text-left active:scale-[0.99]" style={{ background: 'linear-gradient(to left, #D6EDFF, #107CD1)' }}>
+            <img src={ofertasQuadrados} alt="" aria-hidden draggable={false} className="pointer-events-none absolute top-0 left-[177px] mix-blend-overlay h-[89px] w-[150px] max-w-none" />
+            <span className="absolute top-5 left-[15px] w-[158px] text-xs leading-4 font-bold tracking-[0.4px] text-white">Descubra as possibilidades do seu futuro, e ganhe até 30% de desconto</span>
+            <img src={ofertasCupons} alt="" aria-hidden draggable={false} className="pointer-events-none absolute top-[-18px] left-[191px] h-[108px] w-[131px] max-w-none" />
           </button>}
+          {/* Depois do teste: "Oportunidades de Aprendizado" com os cursos recomendados (Card_Body_CourseRecommendation) */}
+          {posTeste && <section className="flex flex-col gap-3">
+            <div className="flex items-center gap-4 px-4">
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <h2 className="text-base leading-6 font-bold tracking-[0.2px] !text-[#15161F]">Oportunidades de Aprendizado</h2>
+                <p className="text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">Cursos com base no seu perfil</p>
+              </div>
+              <button type="button" className="shrink-0 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)]">Ver mais</button>
+            </div>
+            <div className="flex snap-x snap-mandatory scroll-px-4 gap-2 overflow-x-auto px-4 [scrollbar-width:none]">
+              {areasRecomendadas[0].cursos.map((c, i) => <CartaoCursoRecomendado key={i} curso={c} onClick={() => { setCurso(c); setCursoAberto(true) }} />)}
+            </div>
+          </section>}
           {/* Group_Home_Widget_Grades_Chart_Mobile: cartão branco (12/16) com cartões de 192px que deslizam (6px entre eles) */}
           {!semNotas && <Secao titulo="Notas">
             <div className="mx-4 rounded-xl bg-white px-4 py-3">
@@ -205,6 +236,7 @@ export default function HomeEstudanteMobile() {
           </Secao>
         </div>
       </TelaMobile>
+      <FolhaCurso aberto={cursoAberto} curso={curso} onFechar={() => setCursoAberto(false)} />
       <MenuMaisOpcoes key={menu || 'fechado'} aberto={!!menu} focarBusca={menu === 'busca'} onFechar={() => setMenu(false)} />
       <FolhaNoticia noticia={aviso !== null ? avisos[aviso] : null} onFechar={fecharAviso} paginacao={aviso !== null ? { atual: aviso + 1, total: avisos.length, onAnterior: () => setAviso(Math.max(0, aviso - 1)), onProxima: () => setAviso(Math.min(avisos.length - 1, aviso + 1)) } : undefined} />
       <FolhaNoticia noticia={post} onFechar={() => setPost(null)} paginacao={post ? { atual: indice + 1, total: posts.length, onAnterior: () => setPost(posts[indice - 1] ?? post), onProxima: () => setPost(posts[indice + 1] ?? post) } : undefined} />

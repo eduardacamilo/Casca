@@ -5,6 +5,7 @@ import { EmptyState } from '@/components/wf'
 import { Bloco } from '@/pages/vitrine-ui'
 import { BotaoSegmentado, Deslizante, DeslizanteIntervalo } from './selecao'
 import { BotaoSuporte, DicaRica, Fab } from './flutuantes'
+import { FolhaModal } from './folha-modal'
 import { BuscaAberta } from './busca'
 import { ItemDaLista, Lista } from './lista'
 import { Ilustracao } from '../ilustracoes/ilustracao'
@@ -36,8 +37,22 @@ export function VitrineSelecao() {
   </div>
 }
 
+function ExemploFolhaModal() {
+  const [aberta, setAberta] = useState<false | 'titulo' | 'livre'>(false)
+  return <Bloco titulo="FolhaModal (Modal sheet + Header_ModalSheet)" nota="sobe da base sobre scrim 50%, raio 28, alça e fechar; com título (Type=Double) ou com o topo livre (foto)">
+    <div className="flex gap-3">
+      <Button type="button" variant="outline" onClick={() => setAberta('titulo')}>Com título</Button>
+      <Button type="button" variant="outline" onClick={() => setAberta('livre')}>Com foto no topo</Button>
+    </div>
+    <FolhaModal aberto={!!aberta} onFechar={() => setAberta(false)} titulo={aberta === 'titulo' ? 'Aviso' : undefined} rotulo="Exemplo">
+      {aberta === 'livre' && <div className="h-[142px] bg-gradient-to-br from-[var(--edu-p-900)] to-[var(--edu-p-500)]" />}
+      <div className="flex flex-col gap-1 p-4 pb-8"><p className="text-[22px] leading-7">Título do conteúdo</p><p className="text-sm leading-5 tracking-[0.3px] text-[#8B8B97]">Há 3 horas</p></div>
+    </FolhaModal>
+  </Bloco>
+}
 export function VitrineFlutuantes() {
   return <div className="space-y-6">
+    <ExemploFolhaModal />
     <Bloco titulo="BotaoSuporte (Button_Icon da Home, Icon-Suport)" nota="fixo sobre a Home, leva ao atendimento; 44px na cor principal com contador">
       <div className="flex items-center gap-4 rounded-xl bg-white p-4"><BotaoSuporte contador={5} /><BotaoSuporte /></div>
     </Bloco>

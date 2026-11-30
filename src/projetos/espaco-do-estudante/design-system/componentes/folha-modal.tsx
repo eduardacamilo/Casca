@@ -1,0 +1,39 @@
+import { useRef, type ReactNode } from 'react'
+import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
+import { cn } from '@/lib/utils'
+import { FabFechar } from './acoes'
+// Folha modal do app (Figma "Modal sheet - …" do Espaço do Estudante, com Header_ModalSheet Device=Mobile):
+// folha branca que sobe da base (Move in, 300ms, Ease in) sobre scrim preto 50%, cantos de cima com raio 28; fecha no
+// botão, ao tocar fora ou com Esc. No topo, a alça (42x5, #444655 a 20%) e o fechar (Button_Icon Tonal 30px, a 10px da
+// direita e 11px do topo).
+//   titulo   → Header_ModalSheet Type=Double: barra de 52px com o título 16/24 Bold centralizado (ex.: "Aviso").
+//   sem titulo → alça e fechar ficam por cima do conteúdo (ex.: foto no topo da folha).
+//   rotulo   → nome acessível quando não há título visível.
+//   rodape   → barra fixa embaixo (ex.: botão "Saiba mais").
+// Usa o Dialog do Base UI direto (data-slot próprio): o estilo de folha da casca (#EAEFF3, padding) não se aplica.
+export function FolhaModal({ aberto, onFechar, titulo, rotulo, rodape, children, className }: {
+  aberto: boolean
+  onFechar: () => void
+  titulo?: string
+  rotulo?: string
+  rodape?: ReactNode
+  children: ReactNode
+  className?: string
+}) {
+  const folha = useRef<HTMLDivElement>(null)
+  return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
+    <DialogPrimitive.Portal>
+      <DialogPrimitive.Backdrop data-slot="folha-modal-overlay" className="fixed inset-0 z-50 bg-black/50 duration-300 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
+      <DialogPrimitive.Popup ref={folha} tabIndex={-1} initialFocus={folha} data-slot="folha-modal"
+        className={cn('fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[calc(100dvh-var(--safe-top,0px)-8px)] w-full max-w-[480px] flex-col overflow-hidden rounded-t-[28px] bg-white pb-[var(--safe-bottom,0px)] text-[#15161F] outline-none duration-300 ease-in data-open:animate-in data-open:slide-in-from-bottom data-closed:animate-out data-closed:slide-out-to-bottom', className)}>
+        {titulo
+          ? <DialogPrimitive.Title className="flex h-[52px] shrink-0 items-center justify-center px-12 pt-2 text-center text-base leading-6 !font-bold tracking-[0.2px] !text-[#15161F]">{titulo}</DialogPrimitive.Title>
+          : <DialogPrimitive.Title className="sr-only">{rotulo}</DialogPrimitive.Title>}
+        <span aria-hidden className="pointer-events-none absolute top-1 left-1/2 z-10 h-[5.2px] w-[42px] -translate-x-1/2 rounded-full bg-[#444655]/20" />
+        <FabFechar className="absolute top-[3px] right-[2px] z-10" onClick={onFechar} />
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">{children}</div>
+        {rodape && <div className="shrink-0">{rodape}</div>}
+      </DialogPrimitive.Popup>
+    </DialogPrimitive.Portal>
+  </DialogPrimitive.Root>
+}
