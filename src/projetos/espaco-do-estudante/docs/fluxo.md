@@ -37,6 +37,8 @@ Registro das regras de negócio do Espaço do Estudante e do percurso decidido. 
 | Jovem Aprendiz | Fichas Avaliativas / Ocorrências / Ver arquivo | fichas de acompanhamento na empresa (respondidas ou não) / ocorrências com descrição e arquivo (entram pela direita) / visualização do arquivo |
 | RA (ensino médio) | habilidade / Especificações do RA / Enviar atividade › Salvar resposta / Histórico de Mensagens | habilidade com enunciado, anexos e envios (entra pela direita) / visualização / folha "Responder Tarefa" e "Agora é só esperar!" (Sair volta ao RA) / chat com o docente (não é em tempo real) |
 | PEI (ensino médio) | Período | folha Período; escolhido o período, mostra o PEI disponível da turma com o arquivo |
+| Regime Domiciliar (ensino médio) | Período / disciplina / Visualizar / Responder › Salvar resposta / Histórico de Respostas › Visualizar | folha Período; lista das disciplinas / folha Detalhamento com as atividades / atividade completa (entra pela direita) / folha "Responder Tarefa" e diálogo "Resposta enviada"; a atividade passa a mostrar "Histórico de Respostas (01)" / folha Histórico de Respostas |
+| Acompanhamento (ensino médio) | registro / Confirmar visualização sem a ciência / com a ciência marcada | registro pedagógico (entra pela direita) / diálogo "Para continuar, é necessário confirmar…" / diálogo "Registro pedagógico visualizado!" e situação Visualizado, sem o botão (também na lista) |
 | Menu de serviços | cada item | tela do serviço |
 | Notificações | engrenagem | configurações de notificações |
 Destinos ainda não prototipados abrem uma tela "em construção" com o nome do quadro do Figma.

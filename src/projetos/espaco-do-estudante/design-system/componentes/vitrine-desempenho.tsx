@@ -4,6 +4,7 @@ import { Bloco } from '@/pages/vitrine-ui'
 import { BarraTopoApp, CabecalhoDesempenho, CartaoCurso, DialogoPeriodo, FolhaPeriodo, SeletorPeriodo, usePeriodo } from './desempenho'
 import { CartaoAac, CartaoArquivoAac, CartaoResultado } from './desempenho-aac'
 import { CartaoEmpresa, CartaoFicha } from './desempenho-aprendiz'
+import { CaixaCiencia, CartaoAcompanhamento, CartaoAtividade, DialogoConfirmacao, ItemDisciplina, TopoRegistro } from './desempenho-regime'
 import { AlertaAcao, CartaoDisciplina, CartaoFrequencia, CartaoNota, Etiqueta, ItemInfo, ListaInfo, Paginacao, PercentualFaltas, ResumoFrequencia } from './desempenho-conteudo'
 // Seção da vitrine: componentes de Desempenho (registrada em src/projetos/vitrines.ts).
 const abas = [{ id: 'boletim', rotulo: 'Boletim' }, { id: 'notas', rotulo: 'Notas' }, { id: 'frequencia', rotulo: 'Frequência' }, { id: 'plano', rotulo: 'Plano de Ensino' }]
@@ -11,6 +12,8 @@ export function VitrineDesempenho() {
   const [aba, setAba] = useState('boletim')
   const periodo = usePeriodo()
   const [dialogo, setDialogo] = useState(false)
+  const [ciente, setCiente] = useState(false)
+  const [confirmacao, setConfirmacao] = useState<'positivo' | 'negativo' | undefined>()
   return <div className="space-y-6">
     <Bloco titulo="BarraTopoApp (Top_App_Bar + Header_Types Tipo=11)" nota="clara (#F2F4F6) e inversa (cor principal); fica fixa no topo">
       <div className="w-[360px] space-y-2 overflow-hidden rounded-xl"><BarraTopoApp titulo="Desempenho" onVoltar={() => undefined} /><BarraTopoApp titulo="Desempenho" cor="inversa" onVoltar={() => undefined} /></div>
@@ -61,6 +64,17 @@ export function VitrineDesempenho() {
         <ListaInfo><ItemInfo titulo="Fichas Avaliativas" aviso contador={2} onClick={() => undefined} /><ItemInfo titulo="Ocorrências" contador={2} onClick={() => undefined} /></ListaInfo>
         <CartaoFicha titulo="Ficha de Acompanhamento na Empresa - A14.0" situacao="Não Respondido" esquema="perigo" linhas={[{ rotulo: 'Código', valor: '220962' }]} onVerArquivo={() => undefined} />
       </div>
+    </Bloco>
+    <Bloco titulo="Regime Domiciliar e Acompanhamento: ItemDisciplina, CartaoAtividade, CartaoAcompanhamento, TopoRegistro, CaixaCiencia e DialogoConfirmacao" nota="List_Info_Details com contorno, Card_Info_Details_Typesetting (Atividade - Regime domiciliar), Card_Course_Type_Status, Checkboxes e Modal - confirmação (Feedback_Positive/Negative)">
+      <div className="w-[360px] space-y-3 rounded-xl bg-[#F2F4F6] p-4">
+        <ItemDisciplina titulo="Matemática e suas Tecnologias I" onClick={() => undefined} />
+        <CartaoAtividade atividade={{ id: 'a', titulo: 'Prova Extra - Álgebra simples', responsavel: 'Sandro Costa da Rosa', situacao: 'Em andamento', esquema: 'info', entrega: '13/08/2025', solicitacao: '01/08/2025', arquivo: { nome: 'Prova Extra', tamanho: '100 MB' } }} onVisualizar={() => undefined} />
+        <CartaoAcompanhamento disciplina="Ciências da Natureza" data="15/10/2024" situacao="Pendente" esquema="aviso" criadoPor="Mariana Alves Pereira" onClick={() => undefined} />
+        <TopoRegistro disciplina="Ciências da Natureza" situacao="Visualizado" esquema="positivo" responsavel="Mariana Alves Pereira" criacao="15/10/2024" />
+        <CaixaCiencia marcado={ciente} onChange={setCiente}>Declaro estar ciente e ter conhecimento do registro pedagógico e de sua descrição.</CaixaCiencia>
+        <div className="flex gap-2"><Button variant="outline" onClick={() => setConfirmacao('positivo')}>Confirmação positiva</Button><Button variant="outline" onClick={() => setConfirmacao('negativo')}>Confirmação negativa</Button></div>
+      </div>
+      <DialogoConfirmacao aberto={!!confirmacao} onFechar={() => setConfirmacao(undefined)} tipo={confirmacao ?? 'positivo'} titulo={confirmacao === 'negativo' ? 'Para continuar, é necessário confirmar a visualização do registro pedagógico!' : 'Resposta enviada'} />
     </Bloco>
   </div>
 }

@@ -56,7 +56,7 @@ export default function DesempenhoHabilidade() {
         <CampoTextoLongo rotulo="Descrição da resolução" valor={descricao} onChange={setDescricao} placeholder="Digite aqui" limite={1000} />
         <div className="flex flex-col gap-3">
           <p className="text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">Anexo (obrigatório)</p>
-          <EnvioArquivo formatos="doc, docx, rtf, txt, pdf, wps, jpg, jpeg, png, odt, ods,xls,xlsx" rotuloBotao="Escolher arquivo" />
+          <EnvioArquivo formatos="doc, docx, rtf, txt, pdf, wps, jpg, jpeg, png, odt, ods,xls,xlsx. Tamanho máximo permitido é de 10 MB Máximo de 3 arquivos selecionados" rotuloBotao="Escolher arquivo" />
         </div>
       </div>
     </FolhaModal>

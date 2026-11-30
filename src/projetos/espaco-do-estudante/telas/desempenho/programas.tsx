@@ -1,0 +1,109 @@
+import { useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { PageHeader, TelaMobile } from '@/components/wf'
+import { modoMobile } from '@/hooks/use-mobile'
+import { BarraTopoApp } from '../../design-system/componentes/desempenho'
+import { BarraAcoes, BlocoTexto, BotaoCheio } from '../../design-system/componentes/desempenho-conteudo'
+import { CaixaCiencia, CaixaDatas, CartaoAtividade, DialogoConfirmacao, TopoRegistro } from '../../design-system/componentes/desempenho-regime'
+import { CampoTextoLongo, DocumentoAnexado, EnvioArquivo } from '../../design-system/componentes/campos'
+import { FolhaModal } from '../../design-system/componentes/folha-modal'
+import { rotasEstudante } from '../rotas-estudante'
+import { comTransicao, useNavegarComTransicao } from '../transicao'
+import { disciplinasRegime, registroAcompanhamento, respostasRegime } from './abas-ensino-medio'
+import { loremLongo } from './dados-tecnico'
+// Telas internas dos programas do ensino médio, abertas entrando pela direita (barra do topo branca; Voltar sai pela
+// direita):
+//   Atividade do Regime Domiciliar (10869; respondida 10994): atividade completa e "Responder" (folha "Responder Tarefa",
+//   11004). Salvar mostra "Resposta enviada" (11164) e acrescenta "Histórico de Respostas (01)", cujo "Visualizar" abre
+//   a folha Histórico de Respostas (11182). Endereço: /desempenho/regime?disciplina=<id>&atividade=<id>
+//   Registro do Acompanhamento pedagógico (10876 / 10942 / 10968): confirmar sem marcar a ciência mostra o aviso 11176;
+//   marcada, confirma (11170) e o registro passa a "Visualizado", sem o botão. Endereço: /desempenho/acompanhamento
+const voltarPara = (navigate: ReturnType<typeof useNavigate>, navegar: ReturnType<typeof useNavegarComTransicao>, aba: string) =>
+  history.length > 1 ? comTransicao('sair', () => navigate(-1)) : navegar(`${rotasEstudante.desempenhoCurso}?curso=ensino-medio&aba=${aba}&status=${aba}`, 'sair')
+
+export function DesempenhoRegimeAtividade() {
+  const navigate = useNavigate()
+  const navegar = useNavegarComTransicao()
+  const [params] = useSearchParams()
+  const disciplina = disciplinasRegime.find((d) => d.id === params.get('disciplina')) ?? disciplinasRegime[0]
+  const atividade = disciplina.atividades.find((a) => a.id === params.get('atividade')) ?? disciplina.atividades[0]
+  const chave = `${disciplina.id}/${atividade.id}`
+  const [resposta, setResposta] = useState(respostasRegime.get(chave))
+  const [responder, setResponder] = useState(false)
+  const [descricao, setDescricao] = useState('')
+  const [enviada, setEnviada] = useState(false)
+  const [historico, setHistorico] = useState(false)
+  const salvar = () => { respostasRegime.set(chave, descricao); setResposta(descricao); setResponder(false); setDescricao(''); setEnviada(true) }
+  return <>
+    {!modoMobile && <PageHeader title={`${atividade.titulo} · ${disciplina.nome}`} />}
+    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]"
+      rodape={<BarraAcoes><BotaoCheio onClick={() => setResponder(true)}>Responder</BotaoCheio></BarraAcoes>}>
+      <BarraTopoApp titulo={disciplina.nome} cor="branca" onVoltar={() => voltarPara(navigate, navegar, 'regime')} />
+      <div className="flex flex-col gap-4 p-4">
+        <CartaoAtividade atividade={atividade} completo descricao={loremLongo} />
+        {resposta !== undefined && <div className="flex h-9 items-center justify-between gap-4 rounded-xl bg-white px-4 py-2">
+          <p className="text-sm leading-5 font-bold tracking-[0.3px] text-[#444655]">Histórico de Respostas (01)</p>
+          <button type="button" onClick={() => setHistorico(true)} className="text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)]">Visualizar</button>
+        </div>}
+      </div>
+    </TelaMobile>
+    {/* Modal sheet - resposta (11004 / 11084) */}
+    <FolhaModal aberto={responder} onFechar={() => setResponder(false)} titulo="Responder Tarefa" divisoria className="rounded-t-2xl"
+      rodape={<BarraAcoes><BotaoCheio onClick={salvar}>Salvar resposta</BotaoCheio></BarraAcoes>}>
+      <div className="flex flex-col gap-3 p-4">
+        <CampoTextoLongo rotulo="Descrição da resolução" valor={descricao} onChange={setDescricao} placeholder="Digite aqui" limite={1000} />
+        <div className="flex flex-col gap-3">
+          <p className="text-base leading-6 font-bold tracking-[0.5px] text-[#15161F]">Anexo (obrigatório)</p>
+          <EnvioArquivo formatos="doc, docx, rtf, txt, pdf, wps, jpg, jpeg, png, odt, ods,xls,xlsx. Tamanho máximo permitido é de 10 MB Máximo de 3 arquivos selecionados" rotuloBotao="Escolher arquivo" />
+        </div>
+      </div>
+    </FolhaModal>
+    {/* Modal sheet - Histórico de Respostas (11182) */}
+    <FolhaModal aberto={historico} onFechar={() => setHistorico(false)} titulo="Histórico de Respostas" divisoria className="rounded-t-2xl">
+      <div className="p-4">
+        <article className="flex flex-col gap-3 rounded-xl border border-[#E1E7F8] bg-white p-4">
+          <div className="rounded-xl border border-[#E1E7F8]"><CaixaDatas linhas={[{ rotulo: 'Data de Entrega', valor: atividade.entrega }]} /></div>
+          <BlocoTexto titulo="Descrição da Resolução">{resposta || loremLongo}</BlocoTexto>
+          <DocumentoAnexado nome="Minha Resposta" tamanho="100 MB" />
+        </article>
+      </div>
+    </FolhaModal>
+    <DialogoConfirmacao aberto={enviada} onFechar={() => setEnviada(false)} titulo="Resposta enviada" />
+  </>
+}
+
+export function DesempenhoAcompanhamento() {
+  const navigate = useNavigate()
+  const navegar = useNavegarComTransicao()
+  const r = registroAcompanhamento
+  const [visualizado, setVisualizado] = useState(r.visualizado)
+  const [ciente, setCiente] = useState(r.visualizado)
+  const [aviso, setAviso] = useState<'confirmado' | 'falta-ciencia' | undefined>()
+  const confirmar = () => {
+    if (!ciente) return setAviso('falta-ciencia')
+    r.visualizado = true
+    setVisualizado(true)
+    setAviso('confirmado')
+  }
+  const rodape = visualizado ? undefined : <BarraAcoes>{ciente
+    ? <BotaoCheio onClick={confirmar}>Confirmar visualização</BotaoCheio>
+    : <button type="button" onClick={confirmar} className="inline-flex h-10 items-center justify-center rounded-full bg-[#1A1B23]/[0.12] px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[#15161F]">Confirmar visualização</button>}</BarraAcoes>
+  return <>
+    {!modoMobile && <PageHeader title={`Acompanhamento · ${r.disciplina}`} />}
+    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]" rodape={rodape}>
+      <BarraTopoApp titulo="Acompanhamento" cor="branca" onVoltar={() => voltarPara(navigate, navegar, 'acompanhamento')} />
+      <TopoRegistro disciplina={r.disciplina} situacao={visualizado ? 'Visualizado' : 'Pendente'} esquema={visualizado ? 'positivo' : 'aviso'} responsavel={r.responsavel} criacao={r.data} />
+      <div className="flex flex-col gap-4 p-4">
+        <article className="flex flex-col gap-2 rounded-xl border border-[#E1E7F8] bg-white px-4 py-3">
+          <h3 className="text-base leading-6 !font-normal tracking-[0.5px] !text-[#15161F]">{r.motivo}</h3>
+          <div className="flex flex-col gap-0.5 rounded-lg bg-[#F2F4F6] p-2 text-xs leading-4"><p className="tracking-[0.4px] text-[#444655]">Ocorrências</p><p className="font-medium tracking-[0.5px] text-[#15161F]">{loremLongo}</p></div>
+          <BlocoTexto titulo="Ação">{loremLongo}</BlocoTexto>
+          <DocumentoAnexado nome="Anexo" tamanho="100 MB" />
+        </article>
+        <CaixaCiencia marcado={ciente} onChange={setCiente} desativado={visualizado}>Declaro estar ciente e ter conhecimento do registro pedagógico e de sua descrição.</CaixaCiencia>
+      </div>
+    </TelaMobile>
+    <DialogoConfirmacao aberto={aviso === 'confirmado'} onFechar={() => setAviso(undefined)} titulo="Registro pedagógico visualizado!" />
+    <DialogoConfirmacao aberto={aviso === 'falta-ciencia'} onFechar={() => setAviso(undefined)} tipo="negativo" titulo="Para continuar, é necessário confirmar a visualização do registro pedagógico!" />
+  </>
+}

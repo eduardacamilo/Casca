@@ -1,4 +1,7 @@
+import { useState } from 'react'
 import { EmptyState } from '@/components/wf'
+import { FolhaModal } from '../../design-system/componentes/folha-modal'
+import { CartaoAcompanhamento, CartaoAtividade, ItemDisciplina, type AtividadeRegime } from '../../design-system/componentes/desempenho-regime'
 import { useScreenStatus } from '@/hooks/use-screen-status'
 import { SeletorPeriodo } from '../../design-system/componentes/desempenho'
 import { CartaoRa, type HabilidadeRa, type MensagemRa } from '../../design-system/componentes/desempenho-ra'
@@ -23,6 +26,53 @@ export function AbaRa() {
     <EmptyState semBorda ilustracao={<Ilustracao nome="vazio-dados" tamanho={106} />} title="" description={<span className="text-sm leading-5 tracking-[0.3px] text-[#8B8B97]">Nenhum RA disponível</span>} />
   </div>
   return <CartaoRa titulo="Matemática e suas Tecnologias I" habilidades={habilidadesRa} onAbrir={(h) => navegar(`${rotasEstudante.desempenhoHabilidade}?ra=${h}`, 'entrar')} />
+}
+
+// Regime Domiciliar (10793 sem período, 10838 com período; folha Detalhamento 10863). "Visualizar" abre a atividade
+// em /desempenho/regime. As respostas salvas ficam guardadas enquanto o protótipo está aberto.
+export const disciplinasRegime: { id: string; nome: string; atividades: AtividadeRegime[] }[] = [
+  { id: 'matematica', nome: 'Matemática e suas Tecnologias I', atividades: [
+    { id: 'prova-extra', titulo: 'Prova Extra - Álgebra simples', responsavel: 'Sandro Costa da Rosa', situacao: 'Em andamento', esquema: 'info', entrega: '13/08/2025', solicitacao: '01/08/2025', arquivo: { nome: 'Prova Extra', tamanho: '100 MB' } },
+    { id: 'video', titulo: 'Atividade de video', responsavel: 'Sandro Costa da Rosa', situacao: 'Finalizado', esquema: 'positivo', entrega: '01/08/2025', solicitacao: '20/07/2025', arquivo: { nome: 'Atividade de video', tamanho: '100 MB' } },
+  ] },
+  { id: 'portugues', nome: 'Português', atividades: [
+    { id: 'redacao', titulo: 'Redação - Texto dissertativo', responsavel: 'Helena Martins Vieira', situacao: 'Em andamento', esquema: 'info', entrega: '20/08/2025', solicitacao: '05/08/2025', arquivo: { nome: 'Proposta de redação', tamanho: '100 MB' } },
+  ] },
+]
+export const respostasRegime = new Map<string, string>([['matematica/video', '']])
+
+export function AbaRegime({ periodo, onPeriodo }: { periodo?: string; onPeriodo: () => void }) {
+  const navegar = useNavegarComTransicao()
+  const [aberta, setAberta] = useState<(typeof disciplinasRegime)[number] | undefined>()
+  const [ultima, setUltima] = useState(disciplinasRegime[0])
+  const abrir = (d: (typeof disciplinasRegime)[number]) => { setUltima(d); setAberta(d) }
+  return <div className="flex flex-col gap-4">
+    <div className="flex h-5 items-center"><SeletorPeriodo rotulo={periodo ?? 'Período'} onClick={onPeriodo} /></div>
+    <section className="flex flex-col gap-4 rounded-xl bg-white px-4 py-3">
+      <h2 className="text-sm leading-5 font-bold tracking-[0.3px] !text-[#15161F]">Regime domiciliar disponível</h2>
+      {periodo
+        ? <div className="-mt-1 flex flex-col gap-2">{disciplinasRegime.map((d) => <ItemDisciplina key={d.id} titulo={d.nome} onClick={() => abrir(d)} />)}</div>
+        : <p className="-mt-3 px-0 py-3 text-sm leading-5 tracking-[0.3px] text-[#8B8B97]">Selecione um período</p>}
+    </section>
+    {/* Modal sheet - Detalhamento (10863): atividades da disciplina; "Visualizar" entra na atividade pela direita */}
+    <FolhaModal aberto={!!aberta} onFechar={() => setAberta(undefined)} titulo={ultima.nome} divisoria className="rounded-t-2xl">
+      <div className="flex flex-col gap-2 p-4">
+        {ultima.atividades.map((a) => <CartaoAtividade key={a.id} atividade={a} onVisualizar={() => { setAberta(undefined); navegar(`${rotasEstudante.desempenhoRegime}?disciplina=${ultima.id}&atividade=${a.id}`, 'entrar') }} />)}
+      </div>
+    </FolhaModal>
+  </div>
+}
+
+// Acompanhamento pedagógico (10817): registro "Ciências da Natureza" pendente; abre /desempenho/acompanhamento.
+// Depois de confirmar a visualização, o registro fica "Visualizado" enquanto o protótipo está aberto.
+export const registroAcompanhamento = { disciplina: 'Ciências da Natureza', data: '15/10/2024', criadoPor: 'Mariana Alves Pereira', responsavel: 'Mariana Alves Pereira', motivo: 'Dificuldade de aprendizagem', visualizado: false }
+export function AbaAcompanhamento({ periodo, onPeriodo }: { periodo?: string; onPeriodo: () => void }) {
+  const navegar = useNavegarComTransicao()
+  const r = registroAcompanhamento
+  return <div className="flex flex-col gap-4">
+    <div className="flex h-5 items-center"><SeletorPeriodo rotulo={periodo ?? 'Período'} onClick={onPeriodo} /></div>
+    <CartaoAcompanhamento disciplina={r.disciplina} data={r.data} situacao={r.visualizado ? 'Visualizado' : 'Pendente'} esquema={r.visualizado ? 'positivo' : 'aviso'} criadoPor={r.criadoPor} onClick={() => navegar(rotasEstudante.desempenhoAcompanhamento, 'entrar')} />
+  </div>
 }
 
 /** Aba PEI: escolha o período (folha Período) para ver o PEI disponível da turma com o arquivo. */
