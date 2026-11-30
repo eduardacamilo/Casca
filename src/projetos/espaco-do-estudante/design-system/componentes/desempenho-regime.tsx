@@ -32,9 +32,9 @@ export function CaixaDatas({ linhas }: { linhas: { rotulo: string; valor: string
   </dl>
 }
 
-export type AtividadeRegime = { id: string; titulo: string; responsavel: string; situacao: string; esquema: EsquemaEtiqueta; entrega: string; solicitacao: string; arquivo: { nome: string; tamanho: string } }
-export function CartaoAtividade({ atividade, completo, onVisualizar, descricao, className }: { atividade: AtividadeRegime; /** Mostra a data de solicitação, a descrição e o arquivo (tela da atividade). */ completo?: boolean; onVisualizar?: () => void; descricao?: ReactNode; className?: string }) {
-  const datas = [{ rotulo: 'Data de Entrega', valor: atividade.entrega }, ...(completo ? [{ rotulo: 'Data de Solicitação', valor: atividade.solicitacao }] : [])]
+export type AtividadeRegime = { id: string; titulo: string; responsavel: string; situacao: string; esquema: EsquemaEtiqueta; entrega: string; solicitacao?: string; arquivo?: { nome: string; tamanho: string } }
+export function CartaoAtividade({ atividade, completo, onVisualizar, descricao, datas: datasProprias, className }: { atividade: AtividadeRegime; /** Mostra a data de solicitação e o arquivo (tela da atividade). */ completo?: boolean; onVisualizar?: () => void; /** Bloco "Descrição" (também fora do modo completo, ex.: instrumentos avaliativos 97018). */ descricao?: ReactNode; /** Linhas da caixa de datas no lugar de Entrega/Solicitação (ex.: "Data"). */ datas?: { rotulo: string; valor: string }[]; className?: string }) {
+  const datas = datasProprias ?? [{ rotulo: 'Data de Entrega', valor: atividade.entrega }, ...(completo && atividade.solicitacao ? [{ rotulo: 'Data de Solicitação', valor: atividade.solicitacao }] : [])]
   return <article className={cn('flex flex-col gap-3 rounded-xl border border-[#E1E7F8] bg-white p-4', className)}>
     <div className="flex flex-col gap-1">
       <h3 className="text-base leading-6 !font-normal tracking-[0.5px] !text-[#15161F]">{atividade.titulo}</h3>
@@ -47,10 +47,8 @@ export function CartaoAtividade({ atividade, completo, onVisualizar, descricao, 
       </div>
       <div className="px-3 pt-1 pb-3"><CaixaDatas linhas={datas} /></div>
     </div>
-    {completo && <>
-      <BlocoTexto titulo="Descrição">{descricao}</BlocoTexto>
-      <DocumentoAnexado nome={atividade.arquivo.nome} tamanho={atividade.arquivo.tamanho} />
-    </>}
+    {descricao !== undefined && <BlocoTexto titulo="Descrição">{descricao}</BlocoTexto>}
+    {completo && atividade.arquivo && <DocumentoAnexado nome={atividade.arquivo.nome} tamanho={atividade.arquivo.tamanho} />}
   </article>
 }
 

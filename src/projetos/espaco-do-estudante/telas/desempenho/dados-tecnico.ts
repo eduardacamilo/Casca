@@ -101,3 +101,27 @@ export const criteriosIndice = (uc: UcIndice) => [
   { rotulo: 'Quantidade de faltas', valor: '-' },
   { rotulo: 'Frequência', valor: '100,00 %' },
 ]
+
+// Avaliação por competência (boletim 3 92977, Nível de desempenho 96807 → Níveis de desempenho da UC 97018, folha
+// 93611, Registros Pedagógicos 98687). Níveis com as cores das tags do Figma (Tag Efetivo … Tag Não realizado).
+export const niveisDesempenho: Record<string, EsquemaEtiqueta> = { Efetivo: 'positivo', 'Em consolidação': 'info', 'Em desenvolvimento': 'aviso', Insuficiente: 'perigo', 'Não realizado': 'neutro', 'Com pendência': 'aviso', Aprovado: 'positivo', 'Em acompanhamento': 'aviso' }
+export const ucsCompetencia: { id: string; nome: string; desempenho?: string; docentes: string }[] = [
+  { id: 'mundo-do-trabalho', nome: 'Mundo do Trabalho', desempenho: 'Com pendência', docentes: 'Luiz Henrique de souza' },
+  { id: 'fundamentos-de-sistemas', nome: 'Fundamentos de Sistemas', docentes: 'Tatiani Mara Martello' },
+  { id: 'sistemas-operacionais', nome: 'Sistemas Operacionais', desempenho: 'Com pendência', docentes: 'Rubens Neri Portella Filho' },
+  { id: 'engenharia-de-software', nome: 'Engenharia de Software', desempenho: 'Aprovado', docentes: 'Luis Fernando Schwartz' },
+]
+export type Instrumento = { id: string; titulo: string; tipo: string; nivel: string; data: string; capacidades: { titulo: string; nivel: string }[] }
+export const instrumentos: Instrumento[] = [
+  { id: 'i1', titulo: 'Prova prática - Planejamento de carreira', tipo: 'Prova', nivel: 'Em consolidação', data: '13/08/2025', capacidades: [{ titulo: 'Capacidade 1', nivel: 'Efetivo' }, { titulo: 'Capacidade 2', nivel: 'Em consolidação' }, { titulo: 'Capacidade 3', nivel: 'Em desenvolvimento' }] },
+  { id: 'i2', titulo: 'Projeto - Perfil profissional', tipo: 'Projeto', nivel: 'Em consolidação', data: '27/08/2025', capacidades: [{ titulo: 'Capacidade 1', nivel: 'Em consolidação' }, { titulo: 'Capacidade 2', nivel: 'Efetivo' }, { titulo: 'Capacidade 3', nivel: 'Em consolidação' }] },
+  { id: 'i3', titulo: 'Seminário - Mercado de trabalho', tipo: 'Seminário', nivel: 'Em consolidação', data: '10/09/2025', capacidades: [{ titulo: 'Capacidade 1', nivel: 'Insuficiente' }, { titulo: 'Capacidade 2', nivel: 'Em desenvolvimento' }, { titulo: 'Capacidade 3', nivel: 'Não realizado' }] },
+]
+export const complementares: Instrumento[] = [
+  { id: 'c1', titulo: 'Atividade complementar - Estudo de caso', tipo: 'Atividade complementar', nivel: 'Em desenvolvimento', data: '17/09/2025', capacidades: [{ titulo: 'Capacidade 1', nivel: 'Em desenvolvimento' }, { titulo: 'Capacidade 2', nivel: 'Em consolidação' }] },
+]
+export const descricaoCapacidade = 'Descrição da capacidade avaliada neste instrumento.'
+export const registrosPedagogicos = [
+  { id: 'r1', titulo: 'Atitude / Capacidade social, organizativa e metodológica', situacao: 'Em acompanhamento', periodo: '21/10/2024' },
+  { id: 'r2', titulo: 'Frequência', situacao: 'Em acompanhamento', periodo: '18/10/2024' },
+]

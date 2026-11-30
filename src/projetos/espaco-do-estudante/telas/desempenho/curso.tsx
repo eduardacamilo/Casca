@@ -11,6 +11,7 @@ import { AbaBoletim, AbaFrequencia, AbaNotas, AbaPlano, useFiltroFrequencia } fr
 import { AbaJovemAprendiz, ucsAprendiz } from './abas-aprendiz'
 import { AbaAcompanhamento, AbaPei, AbaRa, AbaRegime } from './abas-ensino-medio'
 import { AbaIndice } from './abas-indice'
+import { AbaNiveis, AbaRegistros } from './competencia'
 import { AbaAac, avaliacoesGraduacao, criteriosGraduacao, ucsGraduacao } from './abas-graduacao'
 import { abasDoCenario, cenarios, programasEnsinoMedio, type IdCenario, type ProgramaEnsinoMedio } from './dados'
 // Desempenho do curso (Figma ↳ Estudante › Desempenho: [local] Header Desempenho + abas de cada cenário). A barra do
@@ -43,7 +44,7 @@ function DesempenhoCursoTela() {
   const voltar = () => navegar(rotasEstudante.desempenho, 'sair')
   const textoBaixar = aba === 'boletim' ? rotuloBaixar[id] : undefined
   // Abas já prototipadas (fase 2: Técnico). Boletim, Notas e Frequência do Técnico servem também ao ensino médio.
-  const tecnico = id === 'tecnico' || id === 'ensino-medio' || id === 'indice'
+  const tecnico = id === 'tecnico' || id === 'ensino-medio' || id === 'indice' || id === 'competencia'
   const propsAba = { periodo: periodo.periodo, periodos: cenario.periodos.itens, onPeriodo: periodo.abrir }
   const frequencia = useFiltroFrequencia()
   const graduacao = id === 'graduacao'
@@ -53,6 +54,8 @@ function DesempenhoCursoTela() {
     : medio && aba === 'pei' ? <AbaPei periodo={periodo.periodo} onPeriodo={periodo.abrir} />
     : medio && aba === 'regime' ? <AbaRegime periodo={periodo.periodo} onPeriodo={periodo.abrir} />
     : id === 'indice' && aba === 'indice' ? <AbaIndice />
+    : id === 'competencia' && aba === 'niveis' ? <AbaNiveis {...propsAba} />
+    : id === 'competencia' && aba === 'registros' ? <AbaRegistros />
     : medio && aba === 'acompanhamento' ? <AbaAcompanhamento periodo={periodo.periodo} onPeriodo={periodo.abrir} />
     : aprendiz && aba === 'boletim' ? <AbaBoletim {...propsAba} rotuloBaixar={textoBaixar} ucs={ucsAprendiz} />
     : aprendiz && aba === 'notas' ? <AbaNotas {...propsAba} />
@@ -72,7 +75,7 @@ function DesempenhoCursoTela() {
     {!modoMobile && <PageHeader title={`Desempenho · ${cenario.cabecalho.curso}`} />}
     <TelaMobile key={`${id}-${programa}`} barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]" rodape={barraFiltrar}>
       <BarraTopoApp titulo="Desempenho" cor="inversa" onVoltar={voltar} />
-      <CabecalhoDesempenho curso={cenario.cabecalho} abas={abas} aba={aba} onAba={setAba} />
+      <CabecalhoDesempenho curso={cenario.cabecalho} abas={abas} aba={aba} onAba={setAba} abasCompactas={id === 'competencia'} />
       <div className="flex flex-col gap-4 p-4">
         {conteudo ?? <>
           <div className="flex h-8 items-center justify-between gap-4">

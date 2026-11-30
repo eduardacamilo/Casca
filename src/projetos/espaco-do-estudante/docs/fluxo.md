@@ -41,6 +41,7 @@ Registro das regras de negócio do Espaço do Estudante e do percurso decidido. 
 | Acompanhamento (ensino médio) | registro / Confirmar visualização sem a ciência / com a ciência marcada | registro pedagógico (entra pela direita) / diálogo "Para continuar, é necessário confirmar…" / diálogo "Registro pedagógico visualizado!" e situação Visualizado, sem o botão (também na lista) |
 | Aluno conceito (estado "aluno-conceito", técnico) | UC em Notas / avaliação | folha de notas com fechar e avaliações com seta / "Avaliação e habilidades" (entra pela direita) com habilidade, conceito e capacidades socioemocionais |
 | Índice Acadêmico (estado "indice") | info do IAA Geral / semestre / UC do semestre | folha "Informação importante" / índice do semestre com IA e IAA (entra pela direita) / folha Detalhamento disciplina (aprovado ou reprovado) com os critérios |
+| Avaliação por competência (estado "competencia") | Boletim / Nível de desempenho › Baixar Relatório / UC / Visualizar / Registros Pedagógicos | boletim do técnico / diálogo do período e o relatório / Níveis de desempenho da UC (entra pela direita) com abas Instrumento Avaliativo e Complementar / folha Níveis de desempenho com as capacidades avaliadas / registros com situação e período |
 | Menu de serviços | cada item | tela do serviço |
 | Notificações | engrenagem | configurações de notificações |
 Destinos ainda não prototipados abrem uma tela "em construção" com o nome do quadro do Figma.

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Bloco } from '@/pages/vitrine-ui'
-import { BarraTopoApp, CabecalhoDesempenho, CartaoCurso, DialogoPeriodo, FolhaPeriodo, SeletorPeriodo, usePeriodo } from './desempenho'
+import { AbasPrimarias, BarraTopoApp, CabecalhoDesempenho, CartaoCurso, DialogoPeriodo, FolhaPeriodo, SeletorPeriodo, usePeriodo } from './desempenho'
 import { CartaoAac, CartaoArquivoAac, CartaoResultado } from './desempenho-aac'
 import { CartaoEmpresa, CartaoFicha } from './desempenho-aprendiz'
 import { BlocoCapacidades, CartaoHabilidade, CartaoIndiceGeral, PainelIndices } from './desempenho-indice'
@@ -84,6 +84,12 @@ export function VitrineDesempenho() {
         <BlocoCapacidades capacidades={[{ titulo: 'Atitude', situacao: 'Evidenciado', esquema: 'info', texto: 'Lorem ipsum dolor sit amet.' }, { titulo: 'Atitude', situacao: 'Em processo', esquema: 'aviso', texto: 'Lorem ipsum dolor sit amet.' }]} />
         <CartaoIndiceGeral titulo="Índice de Aproveitamento Acumulado Geral" rotulo="IAA Geral" valor="8,15" onInfo={() => undefined} />
         <PainelIndices titulo="Índice Acadêmico" linhas={[{ titulo: 'Aproveitamento Semestral', apoio: 'IA (Índice de Aproveitamento Semestral)', valor: '7,47' }, { titulo: 'Aproveitamento Acumulado', apoio: 'IAA (Índice de Aproveitamento Acumulado)', valor: '7,47' }]} />
+      </div>
+    </Bloco>
+    <Bloco titulo="Avaliação por competência: níveis de desempenho (Etiqueta md) e abas compactas" nota="Tag Efetivo, Em consolidação, Em desenvolvimento, Insuficiente e Não realizado; AbasPrimarias compacta (8px de cada lado)">
+      <div className="w-[360px] space-y-3 rounded-xl bg-[#F2F4F6] p-4">
+        <div className="flex flex-wrap gap-2"><Etiqueta tamanho="md" esquema="positivo">Efetivo</Etiqueta><Etiqueta tamanho="md" esquema="info">Em consolidação</Etiqueta><Etiqueta tamanho="md" esquema="aviso">Em desenvolvimento</Etiqueta><Etiqueta tamanho="md" esquema="perigo">Insuficiente</Etiqueta><Etiqueta tamanho="md" esquema="neutro">Não realizado</Etiqueta></div>
+        <div className="rounded-xl bg-white px-4"><AbasPrimarias cor="clara" compacta abas={[{ id: 'a', rotulo: 'Instrumento Avaliativo (3)' }, { id: 'b', rotulo: 'Complementar (1)' }]} valor="a" onChange={() => undefined} /></div>
       </div>
     </Bloco>
   </div>

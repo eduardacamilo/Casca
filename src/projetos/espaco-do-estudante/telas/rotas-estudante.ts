@@ -11,6 +11,7 @@ export const rotasEstudante = {
   desempenhoRaEnviado: '/desempenho/ra-enviado',
   desempenhoRegime: '/desempenho/regime',
   desempenhoAcompanhamento: '/desempenho/acompanhamento',
+  desempenhoNiveis: '/desempenho/niveis',
   financeiro: '/financeiro',
   perfil: '/perfil',
   requerimentos: '/requerimentos',
