@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 // Navegação do EducaUI (Figma Nav/Navigation):
-//   BarraNavegacao   = Nav_Bar_Base + Nav_item: barra inferior do app (52px), ícone 20px e rótulo 10/12 Bold;
+//   BarraNavegacao   = Nav_Bar_Base + Nav_item: barra inferior do app (56px, 5 itens de 72px, branco 70% com desfoque), ícone 20px e rótulo 10/12 Bold;
 //                      ativo na cor principal (ícone preenchido), inativo #ABAAB4.
 //   TrilhoNavegacao  = Navigation Rail: coluna de 80px (#F8FAFC), indicador em pílula 56x32 no item ativo, rótulo 12/16.
 //   GavetaNavegacao  = Navigation Drawer: painel #F2F4F6 com raio 16, títulos de seção 14/20 Medium e itens de 56px em
@@ -16,7 +16,7 @@ function Destino({ item, ativo, onSelect, className, children }: { item: ItemNav
 }
 
 export function BarraNavegacao({ itens, ativo, onSelect, className }: { itens: ItemNavegacao[]; ativo: string; onSelect: (id: string) => void; className?: string }) {
-  return <nav aria-label="Navegação principal" className={cn('flex h-[52px] items-center justify-around border-t border-[#E1E7F8] bg-white px-2', className)}>
+  return <nav aria-label="Navegação principal" className={cn('flex h-14 items-center justify-around border-t border-[#E1E7F8] bg-white/70 backdrop-blur-[50px]', className)}>
     {itens.map((item) => {
       const sel = item.id === ativo
       return <Destino key={item.id} item={item} ativo={sel} onSelect={onSelect} className={cn('relative flex min-w-0 flex-1 flex-col items-center gap-1 py-1 transition-transform active:scale-95 [&_svg]:size-5', sel ? 'text-primary' : 'text-[#ABAAB4]')}>

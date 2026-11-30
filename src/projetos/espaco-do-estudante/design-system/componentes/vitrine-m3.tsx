@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/wf'
 import { Bloco } from '@/pages/vitrine-ui'
 import { BotaoSegmentado, Deslizante, DeslizanteIntervalo } from './selecao'
-import { DicaRica, Fab } from './flutuantes'
+import { BotaoSuporte, DicaRica, Fab } from './flutuantes'
 import { BuscaAberta } from './busca'
 import { ItemDaLista, Lista } from './lista'
 import { Ilustracao } from '../ilustracoes/ilustracao'
@@ -38,6 +38,9 @@ export function VitrineSelecao() {
 
 export function VitrineFlutuantes() {
   return <div className="space-y-6">
+    <Bloco titulo="BotaoSuporte (Button_Icon da Home, Icon-Suport)" nota="fixo sobre a Home, leva ao atendimento; 44px na cor principal com contador">
+      <div className="flex items-center gap-4 rounded-xl bg-white p-4"><BotaoSuporte contador={5} /><BotaoSuporte /></div>
+    </Bloco>
     <Bloco titulo="Fab (FAB_Small e Extended FAB)" nota="primária, secundária, terciária e superfície; pequeno 40, médio 56, grande 96">
       <div className="flex flex-wrap items-end gap-4 rounded-xl bg-white p-4">
         <Fab icone={<Plus />} rotulo="Nova publicação" tamanho="pequeno" />

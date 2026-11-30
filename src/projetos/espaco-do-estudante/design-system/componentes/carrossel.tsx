@@ -4,18 +4,21 @@ import { cn } from '@/lib/utils'
 // Carrossel do EducaUI (Figma Carousel e Dots_Slide): itens com raio 28px, espaço de 8px, rolagem horizontal com encaixe.
 //   layout "multiplo" (Multi-browse/Uncontained): vários itens à vista, o último cortado na borda.
 //   layout "destaque" (Hero / Center-aligned hero): um item grande e a ponta do próximo.
-// PontosSlide: indicador de página com pontos de 6px (Secondary #F86EAB ativo, #F9E0F1 inativos; escuro: branco e #8B8B97).
+//   variante "banner" (Home do app, Figma Banners): itens com raio 12px e borda Outline Variant, pontos 8px abaixo.
+// PontosSlide: indicador de página com pontos de 6px (Secondary #F86EAB ativo, #F9E0F1 inativos; escuro: branco e #8B8B97;
+//   primaria: cor principal ativa e #8B8B97 inativos, como nos banners da Home).
 
-export function PontosSlide({ total, atual, escuro, onSelect }: { total: number; atual: number; escuro?: boolean; onSelect?: (i: number) => void }) {
+export function PontosSlide({ total, atual, escuro, primaria, onSelect }: { total: number; atual: number; escuro?: boolean; primaria?: boolean; onSelect?: (i: number) => void }) {
   return <div role="tablist" aria-label="Páginas" className="flex items-center justify-center gap-1">
     {Array.from({ length: total }, (_, i) => <button key={i} type="button" role="tab" aria-selected={i === atual} aria-label={`Página ${i + 1} de ${total}`} onClick={() => onSelect?.(i)}
-      className={cn('size-1.5 rounded-full transition-colors', i === atual ? (escuro ? 'bg-white' : 'bg-[#F86EAB]') : (escuro ? 'bg-[#8B8B97]' : 'bg-[#F9E0F1]'))} />)}
+      className={cn('size-1.5 rounded-full transition-colors', i === atual ? (escuro ? 'bg-white' : primaria ? 'bg-[var(--edu-p-600)]' : 'bg-[#F86EAB]') : (escuro || primaria ? 'bg-[#8B8B97]' : 'bg-[#F9E0F1]'))} />)}
   </div>
 }
 
-export function Carrossel({ children, layout = 'multiplo', larguraItem, altura = 205, pontos, rotulo = 'Carrossel', className }: {
+export function Carrossel({ children, layout = 'multiplo', variante = 'm3', larguraItem, altura = 205, pontos, rotulo = 'Carrossel', className }: {
   children: ReactNode
   layout?: 'multiplo' | 'destaque'
+  variante?: 'm3' | 'banner'
   /** Largura de cada item em px (padrão: 184 no múltiplo; 85% da largura no destaque). */
   larguraItem?: number
   altura?: number
@@ -40,10 +43,10 @@ export function Carrossel({ children, layout = 'multiplo', larguraItem, altura =
     const alvo = el?.children[i] as HTMLElement | undefined
     if (el && alvo) el.scrollTo({ left: alvo.offsetLeft - el.offsetLeft - 16, behavior: 'smooth' })
   }
-  return <div role="region" aria-roledescription="carrossel" aria-label={rotulo} className={cn('space-y-3', className)}>
-    <div ref={trilho} onScroll={aoRolar} className="flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 py-2 [scrollbar-width:none]">
-      {itens.map((item, i) => <div key={i} role="group" aria-roledescription="item" aria-label={`${i + 1} de ${itens.length}`} className="shrink-0 snap-start overflow-hidden rounded-[28px] bg-[#E1E3E5]" style={{ width: largura, height: altura }}>{item}</div>)}
+  return <div role="region" aria-roledescription="carrossel" aria-label={rotulo} className={cn(variante === 'banner' ? 'space-y-2' : 'space-y-3', className)}>
+    <div ref={trilho} onScroll={aoRolar} className={cn('flex snap-x snap-mandatory scroll-px-4 gap-2 overflow-x-auto px-4 [scrollbar-width:none]', variante === 'm3' && 'py-2')}>
+      {itens.map((item, i) => <div key={i} role="group" aria-roledescription="item" aria-label={`${i + 1} de ${itens.length}`} className={cn('shrink-0 snap-start overflow-hidden bg-[#E1E3E5]', variante === 'banner' ? 'rounded-xl border border-[#E1E7F8]' : 'rounded-[28px]')} style={{ width: largura, height: altura }}>{item}</div>)}
     </div>
-    {pontos && itens.length > 1 && <PontosSlide total={itens.length} atual={atual} onSelect={irPara} />}
+    {pontos && itens.length > 1 && <PontosSlide total={itens.length} atual={atual} primaria={variante === 'banner'} onSelect={irPara} />}
   </div>
 }

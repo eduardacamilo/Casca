@@ -13,8 +13,9 @@ Registro das regras de negócio do Espaço do Estudante e do percurso decidido. 
 | Origem | Ação | Destino |
 |---|---|---|
 | Home | ao abrir (0,3 s) | folha de avisos (1/N); imagem abre em tela cheia |
-| Home | Matrícula | menu de matrículas |
-| Home | Ajuda, botão de suporte | Central de ajuda |
+| Home | Matrícula | lista de matrículas (número, curso e seleção) |
+| Home | Ajuda | Central de ajuda (tópicos) |
+| Home | botão de suporte fixo (contador de mensagens) | Central de ajuda - Atendimento |
 | Home | busca "Não achou algo?" e "Mais opções" | menu de serviços (a busca abre com o campo ativo) |
 | Home | Requerimentos, Certificados, Assinaturas | telas dos serviços |
 | Home | cartão do dia / Identificação Estudantil | Quadro de horários / Identificação estudantil |

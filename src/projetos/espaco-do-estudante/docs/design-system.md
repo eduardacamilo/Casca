@@ -403,19 +403,21 @@ Ficam em `design-system/componentes/` e aparecem na vitrine (seções do projeto
 
 ### FAB e dica rica (`componentes/flutuantes.tsx`)
 - `Fab` (FAB_Small, FAB_Small_Label): `hierarquia` primária (cor principal), secundária `#E6136E`, terciária `#C85134` ou superfície; `tamanho` pequeno 40 (raio 12), médio 56 (raio 16), grande 96 (raio 28); `estendido` = ícone + rótulo, 56px.
+- `BotaoSuporte` (Button_Icon da Home, Icon-Suport): círculo de 44px na cor principal com o ícone de atendimento branco (pontos na cor principal) e `contador` vermelho de 16px no canto; fica fixo na Home (14px da direita, 9px acima da barra inferior) e leva à Central de ajuda - Atendimento.
 - `DicaRica` (Tooltip e Rich Tooltip): abre ao clicar/tocar. `estilo="destaque"` = azul EducaUI (Primary Container, raio 8, texto branco); `"superficie"` = M3 (`#EDEFF1`, raio 12, subtítulo Medium e `acao`). Para dica curta no hover continua o `tooltip` do Button da casca.
 
 ### Busca aberta (`componentes/busca.tsx`)
 - `BuscaAberta` (Search_View): fundo `#EAEFF3`, voltar, campo 16/24 com foco automático, limpar e divisória `#757687`; resultados como filhos (`ItemLista`) e `vazio` (ex.: `EmptyState` com a ilustração `vazio-busca`). `modo` tela-cheia (cabeçalho de 72px) ou modal (raio 28px). Esc fecha.
 
 ### Navegação do app (`componentes/navegacao-app.tsx`)
-- `BarraNavegacao` (Nav_Bar_Base, Nav_item): barra inferior de 52px, ícone 20px (use os Menu Icons do EducaUI, contorno e preenchido) e rótulo 10/12 Bold; ativo na cor principal, inativo `#ABAAB4`; `contador` em vermelho.
+- `BarraNavegacao` (Nav_Bar_Base, Nav_item): barra inferior de 56px (5 itens de 72px, branco 70% com desfoque), ícone 20px (use os Menu Icons do EducaUI, contorno e preenchido) e rótulo 10/12 Bold; ativo na cor principal, inativo `#ABAAB4`; `contador` em vermelho.
 - `TrilhoNavegacao` (Navigation Rail): coluna de 80px `#F8FAFC`, indicador em pílula 56x32 (Primary Fixed) no item ativo, rótulo 12/16; `topo` para menu e FAB.
+- `MenuServicos` (`componentes/menu-servicos.tsx`, Nav-Mobile_Menu_Line): cartão branco de 328x619 centralizado sobre scrim preto 50%, raio 16, sombra 0 12 16 6 preto 10%; símbolo do app no topo, fechar no canto, busca de 36px com contorno Outline Variant e lista de serviços (Icon_Highlight 40px, título 14/20 Bold, descrição 12/16, 12px entre itens). Pesquisa ativa: "Cancelar" ao lado da busca e "Em alta" (ícone history) enquanto o campo está vazio; com texto filtra os serviços. Não usa o Dialog da casca para não virar folha inferior no modo mobile.
 - `GavetaNavegacao` (Navigation Drawer): painel `#F2F4F6` com raio 16, títulos de seção 14/20 Medium, itens de 56px em pílula; ativo na cor principal com texto branco e contador.
 - No kit M3 do Figma, o indicador do Rail e do Drawer aparece em rosa/laranja; no código segue a cor principal, para acompanhar o tema do curso.
 
 ### Carrossel (`componentes/carrossel.tsx`)
-- `Carrossel`: rolagem horizontal com encaixe, itens com raio 28px e espaço de 8px; `layout` multiplo (itens de 184px) ou destaque (85% e a ponta do próximo); `pontos` mostra o `PontosSlide`.
+- `Carrossel`: rolagem horizontal com encaixe, itens com raio 28px e espaço de 8px; `layout` multiplo (itens de 184px) ou destaque (85% e a ponta do próximo); `pontos` mostra o `PontosSlide`. `variante="banner"` (banners da Home): raio 12px, borda Outline Variant, pontos 8px abaixo na cor principal (inativos `#8B8B97`).
 - `PontosSlide` (Dots_Slide): pontos de 6px, ativo `#F86EAB` e inativos `#F9E0F1` (escuro: branco e `#8B8B97`).
 
 ### Seletor de horário (`componentes/horario.tsx`)
