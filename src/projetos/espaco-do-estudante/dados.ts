@@ -41,6 +41,17 @@ export const espacoDoEstudante: DadosProjeto = {
       ],
     },
     {
+      id: 'desempenho',
+      title: 'Desempenho do estudante',
+      description: 'Boletim, notas, frequência e programas por tipo de curso (Figma ↳ Estudante, seção Desempenho). Em construção por fases: docs/plano-desempenho.md.',
+      profile: 'Estudante',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'Lista de cursos', path: '/desempenho', profile: 'Estudante', note: 'Filtro de situação e um cartão por curso (técnico, ensino médio, jovem aprendiz, graduação).', action: 'Toque num curso.', result: 'Abre o desempenho do curso, entrando pela direita.', availability: 'simulado' },
+        { title: 'Desempenho do curso', path: '/desempenho/curso?curso=tecnico', profile: 'Estudante', note: 'Cabeçalho com os dados do curso e abas; seletor de período e "Baixar boletim do período". No seletor de estado, escolha o programa do ensino médio ou os cenários sem cartão.', action: 'Troque de aba e escolha um período.', result: 'A pílula mostra o período escolhido.', availability: 'simulado' },
+      ],
+    },
+    {
       id: 'home-estudante-mobile',
       title: 'Home do Estudante',
       profile: 'Estudante',
@@ -56,6 +67,8 @@ export const espacoDoEstudante: DadosProjeto = {
     query: [
       { entity: 'home do estudante', path: '/home-estudante-mobile', options: [{ value: 'com-notas', label: 'Com notas e destaques' }, { value: 'sem-notas', label: 'Estudante novo (sem notas, banner de curso)' }, { value: 'pos-teste', label: 'Depois do teste (oportunidades de aprendizado)' }] },
       { entity: 'notificações', path: '/notificacoes', options: [{ value: 'com-itens', label: 'Com notificações' }, { value: 'vazio', label: 'Sem notificações (estados vazios)' }] },
+      { entity: 'desempenho', path: '/desempenho', options: [{ value: 'todos', label: 'Todos os cursos' }, { value: 'graduacao', label: 'Só graduação' }, { value: 'jovem-aprendiz', label: 'Só jovem aprendiz' }] },
+      { entity: 'desempenho do curso', path: '/desempenho/curso', options: [{ value: 'ra', label: 'Ensino médio: RA (recomposição)' }, { value: 'pei', label: 'Ensino médio: PEI' }, { value: 'regime', label: 'Ensino médio: Regime Domiciliar' }, { value: 'acompanhamento', label: 'Ensino médio: Acompanhamento pedagógico' }, { value: 'indice', label: 'Graduação: Índice Acadêmico' }, { value: 'competencia', label: 'Avaliação por competência' }] },
     ],
   },
   // rastreabilidade: { stories: [], ... },      HUs, telas, elementos, fluxos e lacunas (ver src/traceability.ts)

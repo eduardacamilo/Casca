@@ -1,10 +1,12 @@
 // Telas do Espaço do Estudante (rota + menu). As páginas ficam em ./telas/.
-import { Bell, Home, Smartphone } from '@/components/icons'
+import { Bell, ChartColumn, Home, Smartphone } from '@/components/icons'
 import type { Screen } from '../tipos'
 import HomeEstudanteMobile from './telas/home-estudante-mobile'
 import Inicio from './telas/inicio'
 import Notificacoes from './telas/notificacoes'
 import DescubraSeuFuturo from './telas/descubra-seu-futuro'
+import DesempenhoLista from './telas/desempenho/lista'
+import DesempenhoCurso from './telas/desempenho/curso'
 import { criarTelaEmConstrucao } from './telas/em-construcao'
 import { rotasEstudante, telasEmConstrucao } from './telas/rotas-estudante'
 
@@ -13,6 +15,8 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: '/', title: 'Início', group: 'Sistema', icon: Home, component: Inicio },
   { path: '/home-estudante-mobile', title: 'Home do Estudante', group: 'Telas', icon: Smartphone, component: HomeEstudanteMobile, profiles: ['Estudante'], telaCheiaMobile: true },
   { path: '/notificacoes', title: 'Notificações', group: 'Telas', icon: Bell, component: Notificacoes, profiles: ['Estudante'], telaCheiaMobile: true },
+  { path: rotasEstudante.desempenho, title: 'Desempenho', group: 'Telas', icon: ChartColumn, component: DesempenhoLista, profiles: ['Estudante'], telaCheiaMobile: true },
+  { path: rotasEstudante.desempenhoCurso, title: 'Desempenho do curso', group: 'Telas', icon: ChartColumn, component: DesempenhoCurso, profiles: ['Estudante'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.descubra, title: 'Descubra seu futuro', group: 'Telas', icon: Smartphone, component: DescubraSeuFuturo, profiles: ['Estudante'], telaCheiaMobile: true, hidden: true },
   // Destinos das interações do Figma ainda não prototipados (fora do menu; abertos pela navegação do app)
   ...telasEmConstrucao.map((t) => ({ path: rotasEstudante[t.id], title: t.titulo, group: 'Telas' as const, icon: Smartphone, component: criarTelaEmConstrucao(t), profiles: ['Estudante'], telaCheiaMobile: true, hidden: true })),

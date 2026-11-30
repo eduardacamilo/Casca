@@ -8,6 +8,7 @@ Registro das regras de negócio do Espaço do Estudante e do percurso decidido. 
 2. **Notificações** (`/notificacoes`): abas Pendências (boletos e documentos a resolver), Avisos (com não lidos e "Marcar como lidas") e Notícias; aviso e notícia abrem o detalhe em folha.
 
 3. **Descubra seu futuro** (`/descubra-seu-futuro`, Figma seção "Sugestão de curso"): estudante novo toca no banner de desconto da Home, responde 3 perguntas (área, objetivo, horas por semana; o botão só ativa com uma resposta), vê "Analisando suas preferências" por 1 s e recebe cursos recomendados por área. Ao voltar, a Home mostra "Oportunidades de Aprendizado" com os cursos do perfil.
+4. **Desempenho** (`/desempenho` → `/desempenho/curso?curso=…`, Figma seção Desempenho): lista de cursos com filtro de situação; cada curso abre o desempenho com o cabeçalho do curso e as abas do tipo de curso (técnico, ensino médio com o programa RA/PEI/Regime Domiciliar/Acompanhamento, jovem aprendiz, graduação; sem cartão: Índice Acadêmico e Avaliação por competência). O período é escolhido numa folha; o boletim do período, num diálogo. Plano e fases: [`plano-desempenho.md`](./plano-desempenho.md).
 
 ### Navegação (protótipo do Figma, seção Home)
 | Origem | Ação | Destino |
@@ -25,6 +26,8 @@ Registro das regras de negócio do Espaço do Estudante e do percurso decidido. 
 | Resultados | Voltar | Home depois do teste (sai pela direita) |
 | Resultados | Refazer teste | 1ª pergunta (entra pela direita) |
 | Barra inferior | Início, Desempenho, Financeiro, Notificações, Perfil | telas das abas |
+| Desempenho | Voltar / cartão do curso | Home (sai pela direita) / desempenho do curso (entra pela direita) |
+| Desempenho do curso | Voltar / abas / Período / Baixar boletim | lista (sai pela direita) / troca instantânea / folha Período / diálogo "Selecione o período" |
 | Menu de serviços | cada item | tela do serviço |
 | Notificações | engrenagem | configurações de notificações |
 Destinos ainda não prototipados abrem uma tela "em construção" com o nome do quadro do Figma.

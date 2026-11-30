@@ -1,0 +1,51 @@
+import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { EmptyState, PageHeader, TelaMobile } from '@/components/wf'
+import { modoMobile } from '@/hooks/use-mobile'
+import { useScreenStatus } from '@/hooks/use-screen-status'
+import { BarraTopoApp, CabecalhoDesempenho, DialogoPeriodo, FolhaPeriodo, SeletorPeriodo, usePeriodo } from '../../design-system/componentes/desempenho'
+import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
+import { rotasEstudante } from '../rotas-estudante'
+import { useNavegarComTransicao } from '../transicao'
+import { abasDoCenario, cenarios, programasEnsinoMedio, type IdCenario, type ProgramaEnsinoMedio } from './dados'
+// Desempenho do curso (Figma ↳ Estudante › Desempenho: [local] Header Desempenho + abas de cada cenário). A barra do
+// topo fica fixa na cor principal; Voltar sai pela direita para a lista. As abas trocam na hora (como no Figma).
+// Barra "Cards Desempenho": seletor de período (abre a folha Período) e, no Boletim, "Baixar boletim do período" (abre o
+// diálogo "Selecione o período"). O conteúdo de cada aba entra nas próximas fases do plano (docs/plano-desempenho.md).
+// Endereço: /desempenho/curso?curso=tecnico|ensino-medio|jovem-aprendiz|graduacao&aba=…
+// Estado de preview: programa do ensino médio (ra, pei, regime, acompanhamento) ou os cenários sem cartão (indice, competencia).
+const rotuloBaixar: Partial<Record<IdCenario, string>> = { tecnico: 'Baixar boletim do período', 'jovem-aprendiz': 'Baixar boletim', graduacao: 'Baixar boletim', competencia: 'Baixar Boletim do Período' }
+export default function DesempenhoCurso() {
+  const navegar = useNavegarComTransicao()
+  const [params] = useSearchParams()
+  const status = useScreenStatus()
+  const id: IdCenario = status === 'indice' || status === 'competencia' ? status : ((params.get('curso') as IdCenario) in cenarios ? params.get('curso') as IdCenario : 'tecnico')
+  const cenario = cenarios[id]
+  const programa = (programasEnsinoMedio.some((p) => p.id === status) ? status : 'ra') as ProgramaEnsinoMedio
+  const abas = abasDoCenario(cenario, programa)
+  // O cartão "Ensino médio" abre direto na aba do programa (Figma: RA selecionada); os outros abrem no Boletim
+  const abaInicial = params.get('aba') ?? (id === 'ensino-medio' || id === 'indice' ? abas[abas.length - 1].id : 'boletim')
+  const [aba, setAba] = useState(abas.some((a) => a.id === abaInicial) ? abaInicial : abas[0].id)
+  const atual = abas.find((a) => a.id === aba) ?? abas[0]
+  const periodo = usePeriodo()
+  const [baixar, setBaixar] = useState(false)
+  const voltar = () => navegar(rotasEstudante.desempenho, 'sair')
+  const textoBaixar = aba === 'boletim' ? rotuloBaixar[id] : undefined
+  return <>
+    {!modoMobile && <PageHeader title={`Desempenho · ${cenario.cabecalho.curso}`} />}
+    <TelaMobile key={`${id}-${programa}`} barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]">
+      <BarraTopoApp titulo="Desempenho" cor="inversa" onVoltar={voltar} />
+      <CabecalhoDesempenho curso={cenario.cabecalho} abas={abas} aba={aba} onAba={setAba} />
+      <div className="flex flex-col gap-4 p-4">
+        <div className="flex h-8 items-center justify-between gap-4">
+          <SeletorPeriodo rotulo={periodo.periodo ?? 'Período'} onClick={periodo.abrir} />
+          {textoBaixar && <button type="button" onClick={() => setBaixar(true)} className="h-8 shrink-0 rounded-full border border-[#E1E7F8] bg-white px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-800)] active:bg-[#F2F4F6]">{textoBaixar}</button>}
+        </div>
+        <EmptyState semBorda ilustracao={<Ilustracao nome="vazio-registro" tamanho={88} />} title={`${atual.rotulo}: em construção`}
+          description={<>Conteúdo desta aba na fase {atual.fase} do plano, a partir do Figma: <strong>{atual.figma}</strong>.</>} />
+      </div>
+    </TelaMobile>
+    <FolhaPeriodo aberto={periodo.aberta} onFechar={periodo.fechar} titulo={cenario.periodos.titulo} periodos={cenario.periodos.itens} valor={periodo.periodo} onEscolher={periodo.escolher} />
+    <DialogoPeriodo aberto={baixar} onFechar={() => setBaixar(false)} periodos={cenario.periodos.itens} onEscolher={() => setBaixar(false)} />
+  </>
+}
