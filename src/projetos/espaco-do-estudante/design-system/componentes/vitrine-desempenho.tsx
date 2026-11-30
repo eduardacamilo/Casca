@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button'
 import { Bloco } from '@/pages/vitrine-ui'
 import { BarraTopoApp, CabecalhoDesempenho, CartaoCurso, DialogoPeriodo, FolhaPeriodo, SeletorPeriodo, usePeriodo } from './desempenho'
 import { CartaoAac, CartaoArquivoAac, CartaoResultado } from './desempenho-aac'
+import { CartaoEmpresa, CartaoFicha } from './desempenho-aprendiz'
 import { AlertaAcao, CartaoDisciplina, CartaoFrequencia, CartaoNota, Etiqueta, ItemInfo, ListaInfo, Paginacao, PercentualFaltas, ResumoFrequencia } from './desempenho-conteudo'
 // Seção da vitrine: componentes de Desempenho (registrada em src/projetos/vitrines.ts).
 const abas = [{ id: 'boletim', rotulo: 'Boletim' }, { id: 'notas', rotulo: 'Notas' }, { id: 'frequencia', rotulo: 'Frequência' }, { id: 'plano', rotulo: 'Plano de Ensino' }]
@@ -52,6 +53,13 @@ export function VitrineDesempenho() {
         <CartaoAac titulo="AAC - Atividades Acadêmicas Complementares" situacao="Em andamento" faltante="12:00" linhas={[{ rotulo: 'CH Necessária', valor: '60:00' }, { rotulo: 'CH Realizada', valor: '48:00' }]} />
         <CartaoResultado titulo="TCC" criterios={[{ rotulo: 'Nota Final', valor: '9,00', esquema: 'marca' }, { rotulo: 'Parecer Final', valor: 'Aprovado', esquema: 'positivo' }]} />
         <CartaoArquivoAac atividade={{ titulo: 'Aula Inaugural', codigo: '1402013', modalidade: 'Ensino', deferido: true, data: '19/09/2024', responsavel: 'Luciana Schmitz', chEquivalente: '04:00', chRealizada: '04:00' }} />
+      </div>
+    </Bloco>
+    <Bloco titulo="Jovem Aprendiz: CartaoEmpresa, ItemInfo com aviso e contador, CartaoFicha" nota="Card_Top_Info_Details (Registered information), List_Info_Details Type=Badge e Card_Info_File_Typesetting (Evaluation sheet)">
+      <div className="w-[360px] space-y-3 rounded-xl bg-[#F2F4F6] p-4">
+        <CartaoEmpresa empresa="IBRAP INDUSTRIA BRASILEIRA DE ALUMINIO E PLASTICOS SA" monitor="Richard Figueiredo Preto" linhas={[{ rotulo: 'Inicio', valor: '12/06/2024' }, { rotulo: 'Término', valor: '04/08/2025' }]} />
+        <ListaInfo><ItemInfo titulo="Fichas Avaliativas" aviso contador={2} onClick={() => undefined} /><ItemInfo titulo="Ocorrências" contador={2} onClick={() => undefined} /></ListaInfo>
+        <CartaoFicha titulo="Ficha de Acompanhamento na Empresa - A14.0" situacao="Não Respondido" esquema="perigo" linhas={[{ rotulo: 'Código', valor: '220962' }]} onVerArquivo={() => undefined} />
       </div>
     </Bloco>
   </div>

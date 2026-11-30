@@ -13,6 +13,7 @@ import IconProximo from '~icons/material-symbols/chevron-right-rounded'
 import IconBaixar from '~icons/material-symbols/download-rounded'
 import { IconeCirculo } from '../icones/icone-educa'
 import { FabFechar } from './acoes'
+import { MarcadorBadge } from './chips'
 // Conteúdo das abas de Desempenho (Figma ↳ Estudante › Desempenho). Componentes do produto, com as medidas do Figma:
 //   Etiqueta          = Tag_Basic Variant=Secondary: sm (pílula 20px) e md (24px, raio 8); esquemas info, positivo,
 //                       perigo, aviso, neutro e marca.
@@ -56,10 +57,10 @@ export function ListaInfo({ children, className }: { children: ReactNode; classN
   return <div className={cn('flex flex-col overflow-hidden rounded-xl bg-white [&>*:not(:last-child)]:border-b [&>*:not(:last-child)]:border-[#E1E7F8]', className)}>{children}</div>
 }
 /** Linha de List_Info_Details: título 16/24 Bold, apoio 12/16 e, no fim, seta ou um valor (Etiqueta md). */
-export function ItemInfo({ titulo, apoio, fim, desativado, onClick, pesoTitulo = 'bold' }: { titulo: string; apoio?: string; fim?: ReactNode; desativado?: boolean; onClick?: () => void; pesoTitulo?: 'bold' | 'medium' }) {
+export function ItemInfo({ titulo, apoio, fim, desativado, onClick, pesoTitulo = 'bold', aviso, contador }: { titulo: string; apoio?: string; fim?: ReactNode; desativado?: boolean; onClick?: () => void; pesoTitulo?: 'bold' | 'medium'; /** Ponto vermelho de novidade antes do título (Type=Badge). */ aviso?: boolean; /** Contador (Badge_Marker Neutra md) antes da seta (Type=Badge). */ contador?: number }) {
   const conteudo = <>
     <span className="flex min-w-0 flex-1 flex-col justify-center gap-1">
-      <span className={cn('text-base leading-6 tracking-[0.5px]', pesoTitulo === 'bold' ? 'font-bold' : 'text-sm leading-5 font-medium tracking-[0.1px]', desativado ? 'text-[#444655]' : 'text-[#15161F]')}>{titulo}</span>
+      <span className="flex items-center justify-between gap-1"><span className="flex min-w-0 items-center gap-1.5">{aviso && <span aria-label="com novidades" className="size-1.5 shrink-0 rounded-full bg-[#D41F1F]" />}<span className={cn('text-base leading-6 tracking-[0.5px]', pesoTitulo === 'bold' ? 'font-bold' : 'text-sm leading-5 font-medium tracking-[0.1px]', desativado ? 'text-[#444655]' : 'text-[#15161F]')}>{titulo}</span></span>{contador !== undefined && <MarcadorBadge valor={contador} hierarquia="neutra" />}</span>
       {apoio && <span className={cn('text-xs leading-4 tracking-[0.4px]', desativado ? 'text-[#444655]' : 'text-[#8B8B97]')}>{apoio}</span>}
     </span>
     {fim ?? (onClick || desativado ? <SetaItem /> : null)}

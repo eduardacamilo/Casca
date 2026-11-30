@@ -7,6 +7,7 @@ import { AlertaAcao, BlocoTexto, CartaoFrequencia, ChipMes, meses, Paginacao, Pa
 import { rotasEstudante } from '../rotas-estudante'
 import { comTransicao, useNavegarComTransicao } from '../transicao'
 import { disciplinas, faltasUc, itensPlano, lorem, loremLongo } from './dados-tecnico'
+import { ListaFichas, ListaOcorrencias } from './abas-aprendiz'
 // Telas internas do Desempenho, abertas entrando pela direita (barra do topo branca com o nome da UC; Voltar sai pela
 // direita): aula do dia da falta (Habilidade H1 10613), frequência da UC (65562, com o seletor de mês "Month" 56563 e
 // paginação), Competências Gerais do Curso (10620), Funções (10634) e Objetivos Gerais da UC (10627).
@@ -25,7 +26,12 @@ export default function DesempenhoDetalhe() {
   const [pagina, setPagina] = useState(1)
   const item = itensPlano.find((i) => i.id === tipo)
   let corpo
-  if (tipo === 'frequencia-uc') {
+  let titulo = uc.nome
+  if (tipo === 'fichas' || tipo === 'ocorrencias') {
+    // Jovem Aprendiz: Fichas Avaliativas (10464, conteúdo 6px abaixo da barra) e Ocorrências (10780, logo abaixo da barra)
+    titulo = tipo === 'fichas' ? 'Fichas Avaliativas' : 'Ocorrências'
+    corpo = <div className={tipo === 'fichas' ? 'mt-[6px] p-4' : 'p-4'}>{tipo === 'fichas' ? <ListaFichas /> : <ListaOcorrencias />}</div>
+  } else if (tipo === 'frequencia-uc') {
     const porPagina = 10
     const lista = faltasUc.slice((pagina - 1) * porPagina, pagina * porPagina)
     corpo = <>
@@ -61,9 +67,9 @@ export default function DesempenhoDetalhe() {
     </div>
   }
   return <>
-    {!modoMobile && <PageHeader title={uc.nome} />}
+    {!modoMobile && <PageHeader title={titulo} />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]">
-      <BarraTopoApp titulo={uc.nome} cor="branca" onVoltar={voltar} />
+      <BarraTopoApp titulo={titulo} cor="branca" onVoltar={voltar} />
       {corpo}
     </TelaMobile>
   </>

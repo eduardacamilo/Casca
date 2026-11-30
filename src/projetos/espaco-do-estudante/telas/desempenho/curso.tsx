@@ -8,6 +8,7 @@ import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { AbaBoletim, AbaFrequencia, AbaNotas, AbaPlano, useFiltroFrequencia } from './abas-tecnico'
+import { AbaJovemAprendiz, ucsAprendiz } from './abas-aprendiz'
 import { AbaAac, avaliacoesGraduacao, criteriosGraduacao, ucsGraduacao } from './abas-graduacao'
 import { abasDoCenario, cenarios, programasEnsinoMedio, type IdCenario, type ProgramaEnsinoMedio } from './dados'
 // Desempenho do curso (Figma ↳ Estudante › Desempenho: [local] Header Desempenho + abas de cada cenário). A barra do
@@ -44,7 +45,12 @@ function DesempenhoCursoTela() {
   const propsAba = { periodo: periodo.periodo, periodos: cenario.periodos.itens, onPeriodo: periodo.abrir }
   const frequencia = useFiltroFrequencia()
   const graduacao = id === 'graduacao'
-  const conteudo = graduacao && aba === 'boletim' ? <AbaBoletim {...propsAba} rotuloBaixar={textoBaixar} ucs={ucsGraduacao} criteriosUc={criteriosGraduacao} />
+  const aprendiz = id === 'jovem-aprendiz'
+  const conteudo = aprendiz && aba === 'boletim' ? <AbaBoletim {...propsAba} rotuloBaixar={textoBaixar} ucs={ucsAprendiz} />
+    : aprendiz && aba === 'notas' ? <AbaNotas {...propsAba} />
+    : aprendiz && aba === 'frequencia' ? <AbaFrequencia {...propsAba} filtro={frequencia.filtro} />
+    : aprendiz && aba === 'jovem-aprendiz' ? <AbaJovemAprendiz />
+    : graduacao && aba === 'boletim' ? <AbaBoletim {...propsAba} rotuloBaixar={textoBaixar} ucs={ucsGraduacao} criteriosUc={criteriosGraduacao} />
     : graduacao && aba === 'notas' ? <AbaNotas {...propsAba} ucs={ucsGraduacao} avaliacoesUc={avaliacoesGraduacao} ucsSemNotas={new Set()} />
     : graduacao && aba === 'frequencia' ? <AbaFrequencia {...propsAba} filtro={frequencia.filtro} filtroNoTopo />
     : graduacao && aba === 'aac' ? <AbaAac />
