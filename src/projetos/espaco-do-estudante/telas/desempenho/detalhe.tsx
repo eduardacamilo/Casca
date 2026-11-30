@@ -3,10 +3,15 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import { PageHeader, TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
-import { AlertaAcao, BlocoTexto, CartaoFrequencia, ChipMes, meses, Paginacao, PainelInfo, PercentualFaltas, SeletorMes } from '../../design-system/componentes/desempenho-conteudo'
+import { AlertaAcao, BlocoTexto, CartaoDisciplina, CartaoFrequencia, ChipMes, Etiqueta, ItemInfo, ListaInfo, meses, Paginacao, PainelInfo, PercentualFaltas, SeletorMes } from '../../design-system/componentes/desempenho-conteudo'
 import { rotasEstudante } from '../rotas-estudante'
 import { comTransicao, useNavegarComTransicao } from '../transicao'
-import { disciplinas, faltasUc, itensPlano, lorem, loremLongo } from './dados-tecnico'
+import { avaliacoesConceito, capacidades, criteriosIndice, disciplinas, faltasUc, itensPlano, lorem, loremLongo, semestresIndice, type UcIndice } from './dados-tecnico'
+import { FolhaModal } from '../../design-system/componentes/folha-modal'
+import { BlocoCapacidades, CartaoHabilidade, PainelIndices } from '../../design-system/componentes/desempenho-indice'
+import { TopoRegistro } from '../../design-system/componentes/desempenho-regime'
+import IconEscola from '~icons/material-symbols/school-rounded'
+import IconCracha from '~icons/material-symbols/id-card-rounded'
 import { ListaFichas, ListaOcorrencias } from './abas-aprendiz'
 // Telas internas do Desempenho, abertas entrando pela direita (barra do topo branca com o nome da UC; Voltar sai pela
 // direita): aula do dia da falta (Habilidade H1 10613), frequência da UC (65562, com o seletor de mês "Month" 56563 e
@@ -24,10 +29,37 @@ export default function DesempenhoDetalhe() {
   const [ano, setAno] = useState(2025)
   const [seletor, setSeletor] = useState(false)
   const [pagina, setPagina] = useState(1)
+  const [folhaIndice, setFolhaIndice] = useState(false)
+  const [ucIndice, setUcIndice] = useState<UcIndice | undefined>()
   const item = itensPlano.find((i) => i.id === tipo)
   let corpo
   let titulo = uc.nome
-  if (tipo === 'fichas' || tipo === 'ocorrencias') {
+  if (tipo === 'avaliacao') {
+    // Aluno conceito: Avaliação e habilidades (10901), topo branco com a avaliação, a disciplina e o docente
+    const avaliacao = avaliacoesConceito[Number(params.get('avaliacao') ?? 0)] ?? avaliacoesConceito[0]
+    titulo = 'Avaliação'
+    corpo = <>
+      <TopoRegistro titulo={avaliacao.titulo} espacoLinhas={12} linhas={[{ icone: IconEscola, rotulo: 'Disciplina:', valor: uc.nome }, { icone: IconCracha, rotulo: 'Docente:', valor: avaliacao.professor }]} />
+      <div className="flex flex-col gap-4 p-4">
+        <CartaoHabilidade conceito="A*" texto={lorem} />
+        <BlocoCapacidades capacidades={capacidades} />
+      </div>
+    </>
+  } else if (tipo === 'indice') {
+    // Índice - 1º semestre (10929): IA e IAA do semestre e as UCs, que abrem a folha Detalhamento disciplina (11238 / 11255)
+    const semestre = semestresIndice.find((s) => s.id === params.get('semestre')) ?? semestresIndice[0]
+    titulo = semestre.nome
+    corpo = <div className="flex flex-col gap-4 p-4">
+      <PainelIndices titulo="Índice Acadêmico" linhas={[{ titulo: 'Aproveitamento Semestral ', apoio: 'IA (Índice de Aproveitamento Semestral)', valor: semestre.ia }, { titulo: 'Aproveitamento Acumulado', apoio: 'IAA (Índice de Aproveitamento Acumulado)', valor: semestre.iaa }]} />
+      <div className="flex flex-col gap-2">{semestre.ucs.map((u) => <CartaoDisciplina key={u.id} situacao={u.situacao} esquema={u.situacao === 'Aprovado' ? 'positivo' : 'perigo'} titulo={u.nome} onClick={() => { setUcIndice(u); setFolhaIndice(true) }} />)}</div>
+      <FolhaModal aberto={folhaIndice} onFechar={() => setFolhaIndice(false)} titulo={semestre.nome} divisoria className="rounded-t-2xl">
+        {ucIndice && <>
+          <div className="flex items-center gap-4 border-b border-[#E1E7F8] px-4 py-3"><p className="min-w-0 flex-1 text-[22px] leading-7 text-[#15161F]">{ucIndice.nome}</p><Etiqueta esquema={ucIndice.situacao === 'Aprovado' ? 'positivo' : 'perigo'}>{ucIndice.situacao}</Etiqueta></div>
+          <div className="p-4"><ListaInfo className="border border-[#E1E7F8]">{criteriosIndice(ucIndice).map((c) => <ItemInfo key={c.rotulo} titulo={c.rotulo} apoio={c.apoio} fim={<Etiqueta tamanho="md" esquema={c.valor === '-' ? 'neutro' : 'marca'}>{c.valor}</Etiqueta>} />)}</ListaInfo></div>
+        </>}
+      </FolhaModal>
+    </div>
+  } else if (tipo === 'fichas' || tipo === 'ocorrencias') {
     // Jovem Aprendiz: Fichas Avaliativas (10464, conteúdo 6px abaixo da barra) e Ocorrências (10780, logo abaixo da barra)
     titulo = tipo === 'fichas' ? 'Fichas Avaliativas' : 'Ocorrências'
     corpo = <div className={tipo === 'fichas' ? 'mt-[6px] p-4' : 'p-4'}>{tipo === 'fichas' ? <ListaFichas /> : <ListaOcorrencias />}</div>

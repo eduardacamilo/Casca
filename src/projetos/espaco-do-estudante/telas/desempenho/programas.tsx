@@ -4,7 +4,7 @@ import { PageHeader, TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
 import { BarraAcoes, BlocoTexto, BotaoCheio } from '../../design-system/componentes/desempenho-conteudo'
-import { CaixaCiencia, CaixaDatas, CartaoAtividade, DialogoConfirmacao, TopoRegistro } from '../../design-system/componentes/desempenho-regime'
+import { CaixaCiencia, CaixaDatas, CartaoAtividade, DialogoConfirmacao, linhasRegistro, TopoRegistro } from '../../design-system/componentes/desempenho-regime'
 import { CampoTextoLongo, DocumentoAnexado, EnvioArquivo } from '../../design-system/componentes/campos'
 import { FolhaModal } from '../../design-system/componentes/folha-modal'
 import { rotasEstudante } from '../rotas-estudante'
@@ -92,7 +92,7 @@ export function DesempenhoAcompanhamento() {
     {!modoMobile && <PageHeader title={`Acompanhamento · ${r.disciplina}`} />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]" rodape={rodape}>
       <BarraTopoApp titulo="Acompanhamento" cor="branca" onVoltar={() => voltarPara(navigate, navegar, 'acompanhamento')} />
-      <TopoRegistro disciplina={r.disciplina} situacao={visualizado ? 'Visualizado' : 'Pendente'} esquema={visualizado ? 'positivo' : 'aviso'} responsavel={r.responsavel} criacao={r.data} />
+      <TopoRegistro titulo={r.disciplina} situacao={visualizado ? 'Visualizado' : 'Pendente'} esquema={visualizado ? 'positivo' : 'aviso'} linhas={linhasRegistro(r.responsavel, r.data)} />
       <div className="flex flex-col gap-4 p-4">
         <article className="flex flex-col gap-2 rounded-xl border border-[#E1E7F8] bg-white px-4 py-3">
           <h3 className="text-base leading-6 !font-normal tracking-[0.5px] !text-[#15161F]">{r.motivo}</h3>

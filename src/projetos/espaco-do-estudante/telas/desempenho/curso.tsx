@@ -10,6 +10,7 @@ import { useNavegarComTransicao } from '../transicao'
 import { AbaBoletim, AbaFrequencia, AbaNotas, AbaPlano, useFiltroFrequencia } from './abas-tecnico'
 import { AbaJovemAprendiz, ucsAprendiz } from './abas-aprendiz'
 import { AbaAcompanhamento, AbaPei, AbaRa, AbaRegime } from './abas-ensino-medio'
+import { AbaIndice } from './abas-indice'
 import { AbaAac, avaliacoesGraduacao, criteriosGraduacao, ucsGraduacao } from './abas-graduacao'
 import { abasDoCenario, cenarios, programasEnsinoMedio, type IdCenario, type ProgramaEnsinoMedio } from './dados'
 // Desempenho do curso (Figma ↳ Estudante › Desempenho: [local] Header Desempenho + abas de cada cenário). A barra do
@@ -34,7 +35,7 @@ function DesempenhoCursoTela() {
   const programa = (programasEnsinoMedio.some((p) => p.id === status) ? status : 'ra') as ProgramaEnsinoMedio
   const abas = abasDoCenario(cenario, programa)
   // O cartão "Ensino médio" abre direto na aba do programa (Figma: RA selecionada); os outros abrem no Boletim
-  const abaInicial = params.get('aba') ?? (id === 'ensino-medio' || id === 'indice' ? abas[abas.length - 1].id : 'boletim')
+  const abaInicial = params.get('aba') ?? (id === 'ensino-medio' || id === 'indice' ? abas[abas.length - 1].id : status === 'aluno-conceito' ? 'notas' : 'boletim')
   const [aba, setAba] = useState(abas.some((a) => a.id === abaInicial) ? abaInicial : abas[0].id)
   const atual = abas.find((a) => a.id === aba) ?? abas[0]
   const periodo = usePeriodo()
@@ -42,7 +43,7 @@ function DesempenhoCursoTela() {
   const voltar = () => navegar(rotasEstudante.desempenho, 'sair')
   const textoBaixar = aba === 'boletim' ? rotuloBaixar[id] : undefined
   // Abas já prototipadas (fase 2: Técnico). Boletim, Notas e Frequência do Técnico servem também ao ensino médio.
-  const tecnico = id === 'tecnico' || id === 'ensino-medio'
+  const tecnico = id === 'tecnico' || id === 'ensino-medio' || id === 'indice'
   const propsAba = { periodo: periodo.periodo, periodos: cenario.periodos.itens, onPeriodo: periodo.abrir }
   const frequencia = useFiltroFrequencia()
   const graduacao = id === 'graduacao'
@@ -51,6 +52,7 @@ function DesempenhoCursoTela() {
   const conteudo = medio && aba === 'ra' ? <AbaRa />
     : medio && aba === 'pei' ? <AbaPei periodo={periodo.periodo} onPeriodo={periodo.abrir} />
     : medio && aba === 'regime' ? <AbaRegime periodo={periodo.periodo} onPeriodo={periodo.abrir} />
+    : id === 'indice' && aba === 'indice' ? <AbaIndice />
     : medio && aba === 'acompanhamento' ? <AbaAcompanhamento periodo={periodo.periodo} onPeriodo={periodo.abrir} />
     : aprendiz && aba === 'boletim' ? <AbaBoletim {...propsAba} rotuloBaixar={textoBaixar} ucs={ucsAprendiz} />
     : aprendiz && aba === 'notas' ? <AbaNotas {...propsAba} />

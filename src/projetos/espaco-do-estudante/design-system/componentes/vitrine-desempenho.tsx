@@ -4,7 +4,8 @@ import { Bloco } from '@/pages/vitrine-ui'
 import { BarraTopoApp, CabecalhoDesempenho, CartaoCurso, DialogoPeriodo, FolhaPeriodo, SeletorPeriodo, usePeriodo } from './desempenho'
 import { CartaoAac, CartaoArquivoAac, CartaoResultado } from './desempenho-aac'
 import { CartaoEmpresa, CartaoFicha } from './desempenho-aprendiz'
-import { CaixaCiencia, CartaoAcompanhamento, CartaoAtividade, DialogoConfirmacao, ItemDisciplina, TopoRegistro } from './desempenho-regime'
+import { BlocoCapacidades, CartaoHabilidade, CartaoIndiceGeral, PainelIndices } from './desempenho-indice'
+import { CaixaCiencia, CartaoAcompanhamento, CartaoAtividade, DialogoConfirmacao, ItemDisciplina, linhasRegistro, TopoRegistro } from './desempenho-regime'
 import { AlertaAcao, CartaoDisciplina, CartaoFrequencia, CartaoNota, Etiqueta, ItemInfo, ListaInfo, Paginacao, PercentualFaltas, ResumoFrequencia } from './desempenho-conteudo'
 // Seção da vitrine: componentes de Desempenho (registrada em src/projetos/vitrines.ts).
 const abas = [{ id: 'boletim', rotulo: 'Boletim' }, { id: 'notas', rotulo: 'Notas' }, { id: 'frequencia', rotulo: 'Frequência' }, { id: 'plano', rotulo: 'Plano de Ensino' }]
@@ -70,11 +71,20 @@ export function VitrineDesempenho() {
         <ItemDisciplina titulo="Matemática e suas Tecnologias I" onClick={() => undefined} />
         <CartaoAtividade atividade={{ id: 'a', titulo: 'Prova Extra - Álgebra simples', responsavel: 'Sandro Costa da Rosa', situacao: 'Em andamento', esquema: 'info', entrega: '13/08/2025', solicitacao: '01/08/2025', arquivo: { nome: 'Prova Extra', tamanho: '100 MB' } }} onVisualizar={() => undefined} />
         <CartaoAcompanhamento disciplina="Ciências da Natureza" data="15/10/2024" situacao="Pendente" esquema="aviso" criadoPor="Mariana Alves Pereira" onClick={() => undefined} />
-        <TopoRegistro disciplina="Ciências da Natureza" situacao="Visualizado" esquema="positivo" responsavel="Mariana Alves Pereira" criacao="15/10/2024" />
+        <TopoRegistro titulo="Ciências da Natureza" situacao="Visualizado" esquema="positivo" linhas={linhasRegistro('Mariana Alves Pereira', '15/10/2024')} />
         <CaixaCiencia marcado={ciente} onChange={setCiente}>Declaro estar ciente e ter conhecimento do registro pedagógico e de sua descrição.</CaixaCiencia>
         <div className="flex gap-2"><Button variant="outline" onClick={() => setConfirmacao('positivo')}>Confirmação positiva</Button><Button variant="outline" onClick={() => setConfirmacao('negativo')}>Confirmação negativa</Button></div>
       </div>
       <DialogoConfirmacao aberto={!!confirmacao} onFechar={() => setConfirmacao(undefined)} tipo={confirmacao ?? 'positivo'} titulo={confirmacao === 'negativo' ? 'Para continuar, é necessário confirmar a visualização do registro pedagógico!' : 'Resposta enviada'} />
+    </Bloco>
+    <Bloco titulo="Aluno conceito e Índice Acadêmico: CartaoNota com seta, CartaoHabilidade, BlocoCapacidades, CartaoIndiceGeral e PainelIndices" nota="folha 11200, Avaliação e habilidades 10901, Índice Acadêmico 11217 e Índice - 1º semestre 10929">
+      <div className="w-[360px] space-y-3 rounded-xl bg-[#F2F4F6] p-4">
+        <CartaoNota titulo="RP - Desafio de raciocínio Lógico Blockly" professor="Carlos Roberto da Silva Filho" data="14/09/2024" onAbrir={() => undefined} />
+        <CartaoHabilidade conceito="A*" texto="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque at pulvinar justo." />
+        <BlocoCapacidades capacidades={[{ titulo: 'Atitude', situacao: 'Evidenciado', esquema: 'info', texto: 'Lorem ipsum dolor sit amet.' }, { titulo: 'Atitude', situacao: 'Em processo', esquema: 'aviso', texto: 'Lorem ipsum dolor sit amet.' }]} />
+        <CartaoIndiceGeral titulo="Índice de Aproveitamento Acumulado Geral" rotulo="IAA Geral" valor="8,15" onInfo={() => undefined} />
+        <PainelIndices titulo="Índice Acadêmico" linhas={[{ titulo: 'Aproveitamento Semestral', apoio: 'IA (Índice de Aproveitamento Semestral)', valor: '7,47' }, { titulo: 'Aproveitamento Acumulado', apoio: 'IAA (Índice de Aproveitamento Acumulado)', valor: '7,47' }]} />
+      </div>
     </Bloco>
   </div>
 }

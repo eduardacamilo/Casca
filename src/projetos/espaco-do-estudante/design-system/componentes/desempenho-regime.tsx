@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react'
+import { useRef, type ComponentType, type ReactNode, type SVGProps } from 'react'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import { cn } from '@/lib/utils'
 import IconAvancar from '~icons/material-symbols/arrow-forward-ios-rounded'
@@ -70,15 +70,19 @@ export function CartaoAcompanhamento({ disciplina, data, situacao, esquema, cria
   </button>
 }
 
-export function TopoRegistro({ disciplina, situacao, esquema, responsavel, criacao }: { disciplina: string; situacao: string; esquema: EsquemaEtiqueta; responsavel: string; criacao: string }) {
+export type LinhaTopo = { icone: ComponentType<SVGProps<SVGSVGElement>>; rotulo: string; valor: string }
+/** Faixa branca "Top" de um registro: título 16/24 Medium, situação opcional e linhas com ícone 16px #F86EAB.
+ *  `espacoLinhas` 8 (registro pedagógico) ou 12 (avaliação, 10901). */
+export function TopoRegistro({ titulo, situacao, esquema = 'aviso', linhas, espacoLinhas = 8 }: { titulo: string; situacao?: string; esquema?: EsquemaEtiqueta; linhas: LinhaTopo[]; espacoLinhas?: 8 | 12 }) {
   return <div className="flex flex-col gap-3 bg-white px-4 py-3">
-    <div className="flex items-center gap-3"><h2 className="min-w-0 flex-1 text-base leading-6 !font-medium tracking-[0.2px] !text-[#15161F]">{disciplina}</h2><Etiqueta esquema={esquema}>{situacao}</Etiqueta></div>
-    <dl className="flex flex-col gap-2 text-xs leading-4 font-medium tracking-[0.5px]">
-      <div className="flex items-center gap-2"><dt className="flex items-center gap-1 text-[#444655]"><IconCracha className="size-4 text-[#F86EAB]" aria-hidden />Resposável:</dt><dd className="text-[#15161F]">{responsavel}</dd></div>
-      <div className="flex items-center gap-2"><dt className="flex items-center gap-1 text-[#444655]"><IconCalendario className="size-4 text-[#F86EAB]" aria-hidden />Data de criação:</dt><dd className="text-[#15161F]">{criacao}</dd></div>
+    <div className="flex items-center gap-3"><h2 className="min-w-0 flex-1 text-base leading-6 !font-medium tracking-[0.2px] !text-[#15161F]">{titulo}</h2>{situacao && <Etiqueta esquema={esquema}>{situacao}</Etiqueta>}</div>
+    <dl className={cn('flex flex-col text-xs leading-4 font-medium tracking-[0.5px]', espacoLinhas === 8 ? 'gap-2' : 'gap-3')}>
+      {linhas.map(({ icone: Icone, rotulo, valor }) => <div key={rotulo} className="flex items-center gap-2"><dt className="flex shrink-0 items-center gap-1 text-[#444655]"><Icone className="size-4 text-[#F86EAB]" aria-hidden />{rotulo}</dt><dd className="min-w-0 text-[#15161F]">{valor}</dd></div>)}
     </dl>
   </div>
 }
+/** Linhas do registro pedagógico: responsável e data de criação. */
+export const linhasRegistro = (responsavel: string, criacao: string): LinhaTopo[] => [{ icone: IconCracha, rotulo: 'Resposável:', valor: responsavel }, { icone: IconCalendario, rotulo: 'Data de criação:', valor: criacao }]
 
 export function CaixaCiencia({ marcado, onChange, desativado, children }: { marcado: boolean; onChange: (v: boolean) => void; desativado?: boolean; children: ReactNode }) {
   return <label className={cn('flex items-start gap-3', !desativado && 'cursor-pointer')}>

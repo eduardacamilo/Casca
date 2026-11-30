@@ -79,14 +79,17 @@ export function BlocoTexto({ titulo, pesoTitulo = 'regular', children }: { titul
 }
 
 /** Cartão de avaliação na folha de notas: título, professor • data, conceito e observação opcional. */
-export function CartaoNota({ titulo, professor, data, nota, esquema, observacao }: { titulo: string; professor: string; data: string; nota: string; esquema: EsquemaEtiqueta; observacao?: string }) {
-  return <article className="flex flex-col gap-4 rounded-xl border border-[#E1E7F8] bg-white p-4">
-    <div className="flex gap-3">
+/** Cartão de avaliação. Com `onAbrir` (aluno conceito, folha 11200) troca o conceito pela seta e abre a avaliação. */
+export function CartaoNota({ titulo, professor, data, nota, esquema, observacao, onAbrir }: { titulo: string; professor: string; data: string; nota?: string; esquema?: EsquemaEtiqueta; observacao?: string; onAbrir?: () => void }) {
+  return <article onClick={onAbrir} className={cn('flex flex-col gap-4 rounded-xl border border-[#E1E7F8] bg-white p-4', onAbrir && 'cursor-pointer active:bg-[#F8FAFC]')}>
+    <div className={cn('flex gap-3', onAbrir && 'items-center')}>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <p className="text-base leading-6 tracking-[0.5px] text-[#15161F]">{titulo}</p>
         <p className="flex flex-wrap gap-1 text-xs leading-4 tracking-[0.4px] text-[#8B8B97]"><span>{professor}</span><span aria-hidden>•</span><span>{data}</span></p>
       </div>
-      <Etiqueta esquema={esquema} tamanho="md">{nota}</Etiqueta>
+      {onAbrir
+        ? <button type="button" aria-label={`Abrir ${titulo}`} onClick={(e) => { e.stopPropagation(); onAbrir() }} className="grid size-[30px] shrink-0 place-items-center rounded-full text-[#444655] active:bg-[#15161F]/10"><IconAvancar className="size-[18px]" /></button>
+        : nota && <Etiqueta esquema={esquema} tamanho="md">{nota}</Etiqueta>}
     </div>
     {observacao && <BlocoTexto titulo="Observação">{observacao}</BlocoTexto>}
   </article>

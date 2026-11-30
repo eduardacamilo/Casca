@@ -9,7 +9,7 @@ import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
 import imagemBoletim from '../../design-system/ilustracoes/img/desempenho/boletim.png'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
-import { avaliacoes, criterios, disciplinas, indices, itensPlano, mesesFiltro, registros, registrosMundo, semNotas, type Disciplina, type Registro } from './dados-tecnico'
+import { avaliacoes, avaliacoesConceito, criterios, disciplinas, indices, itensPlano, mesesFiltro, registros, registrosMundo, semNotas, type Disciplina, type Registro } from './dados-tecnico'
 // Abas do cenário Técnico (Figma ↳ Estudante › Desempenho): Boletim (10108, 11273), Notas (10123, folha 10214,
 // vazio 10765), Frequência (10136, 10152, 10176, filtro 10728, por UC 65421) e Plano de Ensino (10693, 10704).
 // Telas internas (aula da falta, frequência da UC, competências, funções, objetivos) abrem em /desempenho/detalhe,
@@ -47,9 +47,11 @@ export function AbaBoletim({ periodo, periodos, onPeriodo, rotuloBaixar = 'Baixa
 
 // ── Notas ──
 export function AbaNotas({ periodo, onPeriodo, ucs = disciplinas, avaliacoesUc = avaliacoes, ucsSemNotas = semNotas }: PropsAba & { ucs?: Disciplina[]; avaliacoesUc?: typeof avaliacoes; ucsSemNotas?: Set<string> }) {
-  const vazio = useScreenStatus() === 'notas-vazio'
+  const status = useScreenStatus()
+  const vazio = status === 'notas-vazio'
   const [aberta, setAberta] = useState(false)
   const [uc, setUc] = useState<Disciplina>(ucs[0])
+  if (status === 'aluno-conceito') return <NotasConceito periodo={periodo} onPeriodo={onPeriodo} ucs={ucs} />
   return <div className="flex flex-col gap-4">
     <LinhaPeriodo periodo={periodo} onPeriodo={onPeriodo} />
     <ListaInfo>{ucs.map((d) => ucsSemNotas.has(d.id)
@@ -68,6 +70,25 @@ export function AbaNotas({ periodo, onPeriodo, ucs = disciplinas, avaliacoesUc =
 }
 
 // ── Frequência ──
+/** Notas do aluno conceito (11187, folha 11200): todas as UCs abrem a folha, que tem fechar; cada avaliação tem seta e
+ *  entra pela direita em "Avaliação e habilidades" (10901). */
+function NotasConceito({ periodo, onPeriodo, ucs }: { periodo?: string; onPeriodo: () => void; ucs: Disciplina[] }) {
+  const navegar = useNavegarComTransicao()
+  const [aberta, setAberta] = useState(false)
+  const [uc, setUc] = useState<Disciplina>(ucs[0])
+  const abrir = (i: number) => { setAberta(false); navegar(`${rotasEstudante.desempenhoDetalhe}?tipo=avaliacao&uc=${uc.id}&avaliacao=${i}`, 'entrar') }
+  return <div className="flex flex-col gap-4">
+    <LinhaPeriodo periodo={periodo} onPeriodo={onPeriodo} />
+    <ListaInfo>{ucs.map((d) => <ItemInfo key={d.id} titulo={d.nome} onClick={() => { setUc(d); setAberta(true) }} />)}</ListaInfo>
+    <FolhaModal aberto={aberta} onFechar={() => setAberta(false)} rotulo={`Notas de ${uc.nome}`}>
+      <span aria-hidden className="block h-[52px] shrink-0 border-b border-[#E1E7F8]" />
+      <div className="flex items-center gap-4 border-b border-[#E1E7F8] px-4 py-3"><p className="min-w-0 flex-1 text-[22px] leading-7 text-[#15161F]">{uc.nome}</p><Etiqueta esquema={uc.esquema}>{uc.situacao}</Etiqueta></div>
+      <div className="flex max-h-[472px] flex-col gap-2 overflow-y-auto p-4">
+        {avaliacoesConceito.map((a, i) => <CartaoNota key={a.titulo + a.data} {...a} onAbrir={() => abrir(i)} />)}
+      </div>
+    </FolhaModal>
+  </div>
+}
 export function AbaFrequencia({ periodo, onPeriodo, filtro, filtroNoTopo }: PropsAba & { filtro: FiltroFrequencia; filtroNoTopo?: boolean }) {
   const navegar = useNavegarComTransicao()
   const status = useScreenStatus()

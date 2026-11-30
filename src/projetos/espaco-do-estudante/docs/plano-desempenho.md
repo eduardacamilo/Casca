@@ -102,7 +102,7 @@ A construir no Design System do projeto (com variantes, seção na vitrine e doc
 4. **Jovem Aprendiz (B1)** (feita): aba Jovem Aprendiz, Fichas Avaliativas, Ocorrências.
 5. **Ensino médio I (D1–D2)** (feita): RA (atividade, histórico de mensagens, envio) e PEI.
 6. **Ensino médio II (D3–D4)** (feita): Regime Domiciliar e Acompanhamento pedagógico (respostas e confirmações).
-7. **Ensino médio III (D5–D6)**: Aluno conceito e Índice Acadêmico.
+7. **Ensino médio III (D5–D6)** (feita): Aluno conceito e Índice Acadêmico.
 8. **Avaliação por competência (E1–E3)**: boletim por competência, Níveis de desempenho, Registros Pedagógicos.
 
 Em cada fase: ler a árvore de cada quadro (medidas, cores, fontes), exportar imagens e ícones do Figma, montar com os

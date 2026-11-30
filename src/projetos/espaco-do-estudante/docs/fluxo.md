@@ -39,6 +39,8 @@ Registro das regras de negócio do Espaço do Estudante e do percurso decidido. 
 | PEI (ensino médio) | Período | folha Período; escolhido o período, mostra o PEI disponível da turma com o arquivo |
 | Regime Domiciliar (ensino médio) | Período / disciplina / Visualizar / Responder › Salvar resposta / Histórico de Respostas › Visualizar | folha Período; lista das disciplinas / folha Detalhamento com as atividades / atividade completa (entra pela direita) / folha "Responder Tarefa" e diálogo "Resposta enviada"; a atividade passa a mostrar "Histórico de Respostas (01)" / folha Histórico de Respostas |
 | Acompanhamento (ensino médio) | registro / Confirmar visualização sem a ciência / com a ciência marcada | registro pedagógico (entra pela direita) / diálogo "Para continuar, é necessário confirmar…" / diálogo "Registro pedagógico visualizado!" e situação Visualizado, sem o botão (também na lista) |
+| Aluno conceito (estado "aluno-conceito", técnico) | UC em Notas / avaliação | folha de notas com fechar e avaliações com seta / "Avaliação e habilidades" (entra pela direita) com habilidade, conceito e capacidades socioemocionais |
+| Índice Acadêmico (estado "indice") | info do IAA Geral / semestre / UC do semestre | folha "Informação importante" / índice do semestre com IA e IAA (entra pela direita) / folha Detalhamento disciplina (aprovado ou reprovado) com os critérios |
 | Menu de serviços | cada item | tela do serviço |
 | Notificações | engrenagem | configurações de notificações |
 Destinos ainda não prototipados abrem uma tela "em construção" com o nome do quadro do Figma.

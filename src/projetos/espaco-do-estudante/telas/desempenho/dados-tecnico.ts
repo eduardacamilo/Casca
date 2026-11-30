@@ -53,3 +53,51 @@ export const itensPlano = [
   { id: 'funcoes', titulo: 'Funções' },
   { id: 'objetivos', titulo: 'Objetivos Gerais da Unidade Curricular' },
 ] as const
+
+// Aluno conceito (folha 11200): as avaliações abrem "Avaliação e habilidades" (10901), sem o conceito na folha
+export const avaliacoesConceito = avaliacoes.map((a) => ({ titulo: a.titulo, professor: a.professor, data: a.data, observacao: a.titulo.startsWith('Código') || a.titulo.startsWith('Profissões') ? lorem : undefined }))
+export const capacidades: { titulo: string; situacao: string; esquema: EsquemaEtiqueta; texto: string }[] = [
+  { titulo: 'Atitude', situacao: 'Evidenciado', esquema: 'info', texto: lorem },
+  { titulo: 'Atitude', situacao: 'Não Evidenciado', esquema: 'perigo', texto: lorem },
+  { titulo: 'Atitude', situacao: 'Em processo', esquema: 'aviso', texto: lorem },
+]
+// Índice Acadêmico (11217 → Índice - 1º semestre 10929; folhas 11238 aprovado e 11255 reprovado)
+export type UcIndice = { id: string; nome: string; situacao: 'Aprovado' | 'Reprovado'; validacao: string }
+export const semestresIndice: { id: string; nome: string; ia: string; iaa: string; ucs: UcIndice[] }[] = [
+  { id: '1', nome: '1º Semestre', ia: '7,47', iaa: '7,47', ucs: [
+    { id: 'ambiente', nome: 'Ciências do Ambiente e Sustentabilidade', situacao: 'Aprovado', validacao: 'Validação de competências' },
+    { id: 'desenho', nome: 'Desenho Técnico I', situacao: 'Reprovado', validacao: 'Aproveitamento de estudos' },
+    { id: 'introducao', nome: 'Introdução à Engenharia', situacao: 'Aprovado', validacao: 'Validação de competências' },
+    { id: 'metodologia', nome: 'Metodologia Científica e Tecnológica', situacao: 'Aprovado', validacao: 'Validação de competências' },
+    { id: 'metrologia', nome: 'Metrologia I', situacao: 'Aprovado', validacao: 'Validação de competências' },
+    { id: 'pre-calculo', nome: 'Pré-Cálculo', situacao: 'Aprovado', validacao: 'Validação de competências' },
+  ] },
+  { id: '2', nome: '2º Semestre', ia: '8,02', iaa: '7,75', ucs: [
+    { id: 'calculo-1', nome: 'Cálculo I', situacao: 'Aprovado', validacao: 'Validação de competências' },
+    { id: 'desenho-2', nome: 'Desenho Técnico I', situacao: 'Aprovado', validacao: 'Validação de competências' },
+    { id: 'fisica-1', nome: 'Física I', situacao: 'Aprovado', validacao: 'Validação de competências' },
+    { id: 'quimica', nome: 'Química Geral', situacao: 'Aprovado', validacao: 'Validação de competências' },
+  ] },
+  { id: '3', nome: '3º Semestre', ia: '8,40', iaa: '7,96', ucs: [
+    { id: 'calculo-2', nome: 'Cálculo II', situacao: 'Aprovado', validacao: 'Validação de competências' },
+    { id: 'algebra', nome: 'Álgebra Linear', situacao: 'Aprovado', validacao: 'Validação de competências' },
+    { id: 'fisica-2', nome: 'Física II', situacao: 'Reprovado', validacao: 'Aproveitamento de estudos' },
+    { id: 'materiais', nome: 'Ciência dos Materiais', situacao: 'Aprovado', validacao: 'Validação de competências' },
+  ] },
+  { id: '4', nome: '4º Semestre', ia: '8,90', iaa: '8,15', ucs: [
+    { id: 'mecanica', nome: 'Mecânica Geral', situacao: 'Aprovado', validacao: 'Validação de competências' },
+    { id: 'resistencia', nome: 'Resistência dos Materiais', situacao: 'Aprovado', validacao: 'Validação de competências' },
+    { id: 'fisica-2b', nome: 'Física II', situacao: 'Aprovado', validacao: 'Validação de competências' },
+    { id: 'termodinamica', nome: 'Termodinâmica', situacao: 'Aprovado', validacao: 'Validação de competências' },
+  ] },
+]
+export const iaaGeral = '8,15'
+/** Critérios da folha Detalhamento disciplina do índice (11238 / 11255). */
+export const criteriosIndice = (uc: UcIndice) => [
+  { rotulo: 'Média da unidade curricular sem exame', valor: '7,47' },
+  { rotulo: 'Exame', valor: '-' },
+  { rotulo: 'Média Final', valor: '7,47', apoio: uc.validacao },
+  { rotulo: 'Média Parcial 1', valor: '7,47' },
+  { rotulo: 'Quantidade de faltas', valor: '-' },
+  { rotulo: 'Frequência', valor: '100,00 %' },
+]

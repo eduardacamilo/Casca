@@ -57,7 +57,7 @@ export const cenarios: Record<IdCenario, Cenario> = {
   indice: {
     id: 'indice',
     cabecalho: { situacao, curso: 'Engenharia Mecânica', turma: 'Turma - GR ENGM 2021/1 N1', tipo: 'Graduação', matricula: 'Matrícula 1775527' },
-    abas: [...abasBase('Desempenho - boletim 1 (10108)', 'Desempenho - notas (11187, aluno conceito)', 'Desempenho - frequencia (10136)', 7), { id: 'indice', rotulo: 'Índice Acadêmico', figma: 'Desempenho - Índice Acadêmico (11217)', fase: 7 }],
+    abas: [...abasBase('Desempenho - boletim 1 (10108)', 'Desempenho - notas (10123)', 'Desempenho - frequencia (10136)', 7), { id: 'indice', rotulo: 'Índice Acadêmico', figma: 'Desempenho - Índice Acadêmico (11217)', fase: 7 }],
     periodos: { titulo: 'Período', itens: ['1º período', '2º período'] },
   },
   competencia: {
