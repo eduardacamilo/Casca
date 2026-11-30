@@ -9,6 +9,7 @@ import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
 import { AbaBoletim, AbaFrequencia, AbaNotas, AbaPlano, useFiltroFrequencia } from './abas-tecnico'
 import { AbaJovemAprendiz, ucsAprendiz } from './abas-aprendiz'
+import { AbaPei, AbaRa } from './abas-ensino-medio'
 import { AbaAac, avaliacoesGraduacao, criteriosGraduacao, ucsGraduacao } from './abas-graduacao'
 import { abasDoCenario, cenarios, programasEnsinoMedio, type IdCenario, type ProgramaEnsinoMedio } from './dados'
 // Desempenho do curso (Figma ↳ Estudante › Desempenho: [local] Header Desempenho + abas de cada cenário). A barra do
@@ -46,7 +47,10 @@ function DesempenhoCursoTela() {
   const frequencia = useFiltroFrequencia()
   const graduacao = id === 'graduacao'
   const aprendiz = id === 'jovem-aprendiz'
-  const conteudo = aprendiz && aba === 'boletim' ? <AbaBoletim {...propsAba} rotuloBaixar={textoBaixar} ucs={ucsAprendiz} />
+  const medio = id === 'ensino-medio'
+  const conteudo = medio && aba === 'ra' ? <AbaRa />
+    : medio && aba === 'pei' ? <AbaPei periodo={periodo.periodo} onPeriodo={periodo.abrir} />
+    : aprendiz && aba === 'boletim' ? <AbaBoletim {...propsAba} rotuloBaixar={textoBaixar} ucs={ucsAprendiz} />
     : aprendiz && aba === 'notas' ? <AbaNotas {...propsAba} />
     : aprendiz && aba === 'frequencia' ? <AbaFrequencia {...propsAba} filtro={frequencia.filtro} />
     : aprendiz && aba === 'jovem-aprendiz' ? <AbaJovemAprendiz />

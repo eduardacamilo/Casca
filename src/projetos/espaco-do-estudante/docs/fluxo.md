@@ -35,6 +35,8 @@ Registro das regras de negócio do Espaço do Estudante e do percurso decidido. 
 | Plano de Ensino | UC / Competências, Funções, Objetivos / Voltar | detalhe da UC na própria aba / telas de texto (entram pela direita) / lista de UCs |
 | Graduação | Baixar boletim / Filtrar (link no topo) / AAC/TCC/Estágio › Visualizar AAC | diálogo com os 6 semestres / folha Filtrar / folha AAC com as atividades (deferidas ou não) |
 | Jovem Aprendiz | Fichas Avaliativas / Ocorrências / Ver arquivo | fichas de acompanhamento na empresa (respondidas ou não) / ocorrências com descrição e arquivo (entram pela direita) / visualização do arquivo |
+| RA (ensino médio) | habilidade / Especificações do RA / Enviar atividade › Salvar resposta / Histórico de Mensagens | habilidade com enunciado, anexos e envios (entra pela direita) / visualização / folha "Responder Tarefa" e "Agora é só esperar!" (Sair volta ao RA) / chat com o docente (não é em tempo real) |
+| PEI (ensino médio) | Período | folha Período; escolhido o período, mostra o PEI disponível da turma com o arquivo |
 | Menu de serviços | cada item | tela do serviço |
 | Notificações | engrenagem | configurações de notificações |
 Destinos ainda não prototipados abrem uma tela "em construção" com o nome do quadro do Figma.

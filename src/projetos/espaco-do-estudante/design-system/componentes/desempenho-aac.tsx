@@ -7,9 +7,9 @@ import { Etiqueta, type EsquemaEtiqueta } from './desempenho-conteudo'
 //   CartaoResultado  = Card_Info_Details_Typesetting Type=Grades: título 16/24 Medium, critérios com valor e observação.
 //   CartaoArquivoAac = Card_Info_File_Typesetting Type=AAC File: atividade, código • modalidade, situação, dados do
 //                      deferimento e CH realizada.
-export function CaixaValores({ linhas, larguraRotulo }: { linhas: { rotulo: string; valor: string }[]; larguraRotulo?: number }) {
+export function CaixaValores({ linhas, larguraRotulo }: { linhas: { rotulo: string; valor: string; empilhado?: boolean }[]; larguraRotulo?: number }) {
   return <dl className="flex flex-col gap-2 rounded-lg bg-[#F2F4F6] p-2 text-xs leading-4">
-    {linhas.map((l) => <div key={l.rotulo} className="flex items-center justify-between gap-1.5"><dt className="tracking-[0.4px] text-[#444655]" style={larguraRotulo ? { maxWidth: larguraRotulo } : undefined}>{l.rotulo}</dt><dd className="text-right font-medium tracking-[0.5px] text-[#15161F]">{l.valor}</dd></div>)}
+    {linhas.map((l) => <div key={l.rotulo} className={l.empilhado ? 'flex flex-col gap-0.5' : 'flex items-center justify-between gap-1.5'}><dt className="tracking-[0.4px] text-[#444655]" style={larguraRotulo ? { maxWidth: larguraRotulo } : undefined}>{l.rotulo}</dt><dd className={cn('font-medium tracking-[0.5px] text-[#15161F]', !l.empilhado && 'text-right')}>{l.valor}</dd></div>)}
   </dl>
 }
 

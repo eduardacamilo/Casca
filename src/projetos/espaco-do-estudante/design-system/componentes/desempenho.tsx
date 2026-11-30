@@ -60,7 +60,7 @@ export function CartaoCurso({ curso, onClick }: { curso: CursoResumo; onClick?: 
 
 export type AbaPrimaria = { id: string; rotulo: string }
 /** Abas M3 primárias na cor inversa (sobre a cor principal), em fila que desliza. */
-export function AbasPrimarias({ abas, valor, onChange, rotulo, className }: { abas: AbaPrimaria[]; valor: string; onChange: (id: string) => void; rotulo?: string; className?: string }) {
+export function AbasPrimarias({ abas, valor, onChange, rotulo, cor = 'inversa', className }: { abas: AbaPrimaria[]; valor: string; onChange: (id: string) => void; rotulo?: string; /** inversa: sobre a cor principal; clara: sobre fundo branco (ativa na cor principal, inativas #444655). */ cor?: 'inversa' | 'clara'; className?: string }) {
   const fila = useRef<HTMLDivElement>(null)
   // Mantém a aba ativa à vista na fila (como no Figma, com a última aba selecionada a fila aparece rolada)
   useEffect(() => {
@@ -71,8 +71,8 @@ export function AbasPrimarias({ abas, valor, onChange, rotulo, className }: { ab
     {abas.map((aba) => {
       const ativa = aba.id === valor
       return <button key={aba.id} type="button" role="tab" aria-selected={ativa} onClick={() => onChange(aba.id)}
-        className={cn('flex h-12 shrink-0 items-center px-3 text-sm leading-5 font-medium tracking-[0.1px] whitespace-nowrap text-white', !ativa && 'opacity-60')}>
-        <span className="relative flex h-12 items-center">{aba.rotulo}{ativa && <span aria-hidden className="absolute inset-x-[2px] bottom-0 h-[3px] rounded-t-full bg-white" />}</span>
+        className={cn('flex h-12 shrink-0 items-center justify-center px-3 text-sm leading-5 font-medium tracking-[0.1px] whitespace-nowrap', cor === 'clara' ? (ativa ? 'text-[var(--edu-p-600)]' : 'text-[#444655]') : cn('text-white', !ativa && 'opacity-60'))}>
+        <span className="relative flex h-12 items-center">{aba.rotulo}{ativa && <span aria-hidden className={cn('absolute inset-x-[2px] bottom-0 h-[3px] rounded-t-full', cor === 'clara' ? 'bg-[var(--edu-p-600)]' : 'bg-white')} />}</span>
       </button>
     })}
   </div>
