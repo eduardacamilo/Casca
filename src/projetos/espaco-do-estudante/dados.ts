@@ -152,6 +152,17 @@ export const espacoDoEstudante: DadosProjeto = {
       ],
     },
     {
+      id: 'certificados',
+      title: 'Certificados',
+      description: 'Diplomas, certificados e históricos por curso (Figma ↳ Estudante › Certificados). Plano: docs/plano-certificados.md.',
+      profile: 'Estudante',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'Certificados', path: '/certificados', profile: 'Estudante', note: 'Seletor do curso e os cartões dos certificados.', action: 'Toque no seletor e escolha outro curso.', result: 'A lista muda conforme o curso (um curso sem certificados mostra "Nenhum certificado").', availability: 'simulado' },
+        { title: 'Visualizar certificado', path: '/certificados', profile: 'Estudante', note: 'Visualizador em tela cheia com baixar e "Enviar por e-mail" (sem ação por enquanto).', action: 'Toque em "Certificado Final" e depois em baixar.', result: 'Baixa a imagem do certificado.', availability: 'simulado' },
+      ],
+    },
+    {
       id: 'home-estudante-mobile',
       title: 'Home do Estudante',
       profile: 'Estudante',
@@ -168,6 +179,7 @@ export const espacoDoEstudante: DadosProjeto = {
       { entity: 'home do estudante', path: '/home-estudante-mobile', options: [{ value: 'com-notas', label: 'Com notas e destaques' }, { value: 'sem-notas', label: 'Estudante novo (sem notas, banner de curso)' }, { value: 'pos-teste', label: 'Depois do teste (oportunidades de aprendizado)' }] },
       { entity: 'notificações', path: '/notificacoes', options: [{ value: 'com-itens', label: 'Com notificações' }, { value: 'vazio', label: 'Sem notificações (estados vazios)' }] },
       { entity: 'pendência de documentação', path: '/pendencia-documentacao', options: [{ value: 'com-pendencias', label: 'Com documentos' }, { value: 'vazio', label: 'Nenhum documento pendente' }] },
+      { entity: 'certificados', path: '/certificados', options: [{ value: 'com-certificados', label: 'Com certificados' }, { value: 'vazio', label: 'Nenhum certificado' }] },
       { entity: 'documentos', path: '/documentos', options: [{ value: 'com-documentos', label: 'Com documentos' }, { value: 'vazio', label: 'Nenhum documento disponível' }] },
       { entity: 'contato', path: '/perfil/contato', options: [{ value: 'sem-edicao', label: 'Sem edição (fale com a secretaria)' }, { value: 'edicao', label: 'Com edição (adicionar e-mail e telefone)' }] },
       { entity: 'polo EaD', path: '/perfil/polo', options: [{ value: 'com-polo', label: 'Com polo cadastrado' }, { value: 'vazio', label: 'Nenhum polo cadastrado' }] },
