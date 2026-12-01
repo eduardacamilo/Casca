@@ -14,6 +14,7 @@ import DesempenhoNiveis from './telas/desempenho/competencia'
 import Financeiro from './telas/financeiro/financeiro'
 import FinanceiroContrato from './telas/financeiro/contrato'
 import Perfil from './telas/perfil/perfil'
+import { PerfilDados, PerfilEndereco, PerfilPolo } from './telas/perfil/cadastro'
 import { criarTelaEmConstrucao } from './telas/em-construcao'
 import { rotasEstudante, telasEmConstrucao } from './telas/rotas-estudante'
 
@@ -33,6 +34,9 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.financeiro, title: 'Financeiro', group: 'Telas', icon: Wallet, component: Financeiro, profiles: ['Estudante'], telaCheiaMobile: true },
   { path: rotasEstudante.financeiroContrato, title: 'Financeiro: detalhes do contrato', group: 'Telas', icon: Wallet, component: FinanceiroContrato, profiles: ['Estudante'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.perfil, title: 'Perfil', group: 'Telas', icon: User, component: Perfil, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true },
+  { path: rotasEstudante.perfilDados, title: 'Perfil: dados pessoais', group: 'Telas', icon: User, component: PerfilDados, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.perfilEndereco, title: 'Perfil: endereço', group: 'Telas', icon: User, component: PerfilEndereco, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.perfilPolo, title: 'Perfil: polo EaD', group: 'Telas', icon: User, component: PerfilPolo, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.descubra, title: 'Descubra seu futuro', group: 'Telas', icon: Smartphone, component: DescubraSeuFuturo, profiles: ['Estudante'], telaCheiaMobile: true, hidden: true },
   // Destinos das interações do Figma ainda não prototipados (fora do menu; abertos pela navegação do app)
   ...telasEmConstrucao.map((t) => ({ path: rotasEstudante[t.id], title: t.titulo, group: 'Telas' as const, icon: Smartphone, component: criarTelaEmConstrucao(t), profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true })),

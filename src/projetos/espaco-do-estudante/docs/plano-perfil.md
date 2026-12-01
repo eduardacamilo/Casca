@@ -45,7 +45,7 @@ Novos em `design-system/componentes/perfil.tsx` (com vitrine e `docs/design-syst
 
 1. **Perfil** (feita): cabeçalho, matrículas (copiar), grupos de links, Tema escuro, Sair, versão e as folhas Termos de uso,
    Política de privacidade e Aviso legal.
-2. **Dados pessoais, Endereço e Polo EaD** (com o seletor de data e o vazio do polo).
+2. **Dados pessoais, Endereço e Polo EaD** (feita) (com o seletor de data e o vazio do polo).
 3. **Contato e Alterar senha** (os dois cenários do contato, menu do tipo de telefone, regras da senha).
 4. **Perfil com responsável e Responsáveis** (abas por responsável).
 

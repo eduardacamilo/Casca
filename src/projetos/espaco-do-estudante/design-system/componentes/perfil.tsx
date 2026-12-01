@@ -13,6 +13,7 @@ import { FolhaModal } from './folha-modal'
 //   InterruptorEduca= Switch M3 (52×32): desligado #E1E3E5 com contorno 2px #757687 e alça 16px; ligado na cor principal
 //                     com alça branca 24px.
 //   FolhaTexto      = Modal sheet termos de uso: alça e fechar, título 22/28 Bold e o texto 14/20 que rola.
+//   CampoLeitura    = campo Fill somente leitura das telas Dados pessoais, Endereço e Polo EaD.
 
 export function CartaoMatricula({ curso, matricula }: { curso: string; matricula: string }) {
   const [copiado, setCopiado] = useState(false)
@@ -69,4 +70,13 @@ export function FolhaTexto({ aberto, onFechar, titulo, paragrafos }: { aberto: b
       <div className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">{paragrafos.map((p, i) => <p key={i}>{p}</p>)}</div>
     </div>
   </FolhaModal>
+}
+
+/** Text_Field_Search Type=Fill somente leitura (#F2F4F6, raio 8, padding 8/12): rótulo 12/16 e valor 16/24; sem rótulo,
+ *  o valor quebra em várias linhas (ex.: nome do Polo EaD). */
+export function CampoLeitura({ rotulo, valor }: { rotulo?: string; valor: string }) {
+  return <div className="flex min-h-12 flex-col justify-center rounded-lg bg-[#F2F4F6] px-3 py-2 text-[#15161F]">
+    {rotulo && <span className="text-xs leading-4 tracking-[0.4px]">{rotulo}</span>}
+    <span className={cn('text-base leading-6 tracking-[0.5px]', rotulo && 'truncate')}>{valor}</span>
+  </div>
 }

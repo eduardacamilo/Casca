@@ -48,10 +48,11 @@ export function ResumoCobrancas({ pagos, vencidos, aVencer }: { pagos: number; v
   </section>
 }
 
-export function AvisoInfo({ titulo, texto }: { titulo: string; texto?: string }) {
-  return <div role="note" className="flex gap-3 rounded-lg bg-[#D6EDFF] px-3 py-2">
-    <IconInfo className="size-6 shrink-0 text-[#107CD1]" aria-hidden />
-    <div className="flex min-w-0 flex-1 flex-col gap-1 text-xs leading-4 tracking-[0.4px] text-[#15161F]"><p className="font-bold">{titulo}</p>{texto && <p>{texto}</p>}</div>
+/** Alert_Action: informativo (#D6EDFF, ícone #107CD1) ou aviso (#FFE8CD, ícone #BB6401); título em negrito, salvo `tituloRegular`. */
+export function AvisoInfo({ titulo, texto, esquema = 'info', tituloRegular }: { titulo: string; texto?: string; esquema?: 'info' | 'aviso'; tituloRegular?: boolean }) {
+  return <div role="note" className={cn('flex gap-3 rounded-lg px-3 py-2', esquema === 'info' ? 'bg-[#D6EDFF]' : 'bg-[#FFE8CD]')}>
+    <IconInfo className={cn('size-6 shrink-0', esquema === 'info' ? 'text-[#107CD1]' : 'text-[#BB6401]')} aria-hidden />
+    <div className="flex min-w-0 flex-1 flex-col gap-1 text-xs leading-4 tracking-[0.4px] text-[#15161F]"><p className={tituloRegular ? undefined : 'font-bold'}>{titulo}</p>{texto && <p>{texto}</p>}</div>
   </div>
 }
 

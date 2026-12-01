@@ -4,7 +4,8 @@ import { Bloco } from '@/pages/vitrine-ui'
 import IconConta from '~icons/material-symbols/account-circle'
 import IconLua from '~icons/material-symbols/dark-mode-rounded'
 import avatar from '../ilustracoes/img/perfil/avatar-talya.png'
-import { CabecalhoPerfil, FolhaTexto, GrupoLinks, InterruptorEduca, LinhaInterruptor, LinksPerfil } from './perfil'
+import { AvisoInfo } from './financeiro'
+import { CabecalhoPerfil, CampoLeitura, FolhaTexto, GrupoLinks, InterruptorEduca, LinhaInterruptor, LinksPerfil } from './perfil'
 // Seção da vitrine: componentes do Perfil (registrada em src/projetos/vitrines.ts).
 export function VitrinePerfil() {
   const [ligado, setLigado] = useState(false)
@@ -20,6 +21,13 @@ export function VitrinePerfil() {
         <div className="flex items-center gap-3"><InterruptorEduca ligado={false} onChange={() => undefined} rotulo="Desligado" /><InterruptorEduca ligado onChange={() => undefined} rotulo="Ligado" /><Button variant="outline" onClick={() => setFolha(true)}>Folha de texto</Button></div>
       </div>
       <FolhaTexto aberto={folha} onFechar={() => setFolha(false)} titulo="Aviso Legal - Download de fotos" paragrafos={['Os pais ou representantes legais do aluno, menor de idade, ao fazerem o download de foto disponibilizada na Agenda Digital, manifestam a concordância no tratamento da imagem para uso pessoal e não comercial.']} />
+    </Bloco>
+    <Bloco titulo="CampoLeitura e AvisoInfo (aviso)" nota="Dados pessoais 6993, Endereço 7029 e Polo EaD 7052: campos somente leitura e o aviso da secretaria">
+      <div className="w-[360px] space-y-4 rounded-xl bg-white p-4">
+        <CampoLeitura rotulo="CPF" valor="794.560.099-98" />
+        <CampoLeitura valor="Centro de Educação e Tecnologias Arivaldo Silveira Fontes" />
+        <AvisoInfo esquema="aviso" tituloRegular titulo="Para alterar as informações, entre em contato com a secretaria da sua unidade." />
+      </div>
     </Bloco>
   </div>
 }
