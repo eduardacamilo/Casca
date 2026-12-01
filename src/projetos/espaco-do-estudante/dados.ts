@@ -92,6 +92,17 @@ export const espacoDoEstudante: DadosProjeto = {
       ],
     },
     {
+      id: 'financeiro',
+      title: 'Financeiro do estudante',
+      description: 'Cobranças, filtro, cartões e contratos (Figma ↳ Estudante › Financeiro - NOVO). Plano e fases: docs/plano-financeiro.md.',
+      profile: 'Estudante',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'Cobranças', path: '/financeiro', profile: 'Estudante', note: 'Resumo, aviso da versão web e as cobranças com situação, parcela, linha digitável e forma de pagamento.', action: 'Toque em (i) numa cobrança e copie a linha digitável.', result: 'A dica mostra o curso; o ícone de copiar vira um check.', availability: 'simulado' },
+        { title: 'Filtro', path: '/financeiro', profile: 'Estudante', note: 'Folha Filtrar com situação, curso, ano e método de pagamento.', action: 'Toque em Filtrar, escolha "Vencido" e Aplicar.', result: '"Filtrar (1)" e só as 3 cobranças vencidas; "Limpar filtro" volta a todas.', availability: 'simulado' },
+      ],
+    },
+    {
       id: 'home-estudante-mobile',
       title: 'Home do Estudante',
       profile: 'Estudante',
@@ -107,6 +118,7 @@ export const espacoDoEstudante: DadosProjeto = {
     query: [
       { entity: 'home do estudante', path: '/home-estudante-mobile', options: [{ value: 'com-notas', label: 'Com notas e destaques' }, { value: 'sem-notas', label: 'Estudante novo (sem notas, banner de curso)' }, { value: 'pos-teste', label: 'Depois do teste (oportunidades de aprendizado)' }] },
       { entity: 'notificações', path: '/notificacoes', options: [{ value: 'com-itens', label: 'Com notificações' }, { value: 'vazio', label: 'Sem notificações (estados vazios)' }] },
+      { entity: 'financeiro', path: '/financeiro', options: [{ value: 'com-cobrancas', label: 'Com cobranças' }, { value: 'vazio', label: 'Sem cobranças' }] },
       { entity: 'desempenho do curso', path: '/desempenho/curso', options: [{ value: 'padrao', label: 'Padrão' }, { value: 'boletim-indices', label: 'Boletim com IA e IAA (especificações)' }, { value: 'notas-vazio', label: 'Notas: folha sem notas' }, { value: 'frequencia-inicial', label: 'Frequência: antes de filtrar' }, { value: 'frequencia-por-uc', label: 'Frequência por unidade curricular' }, { value: 'ra-vazio', label: 'Ensino médio: RA sem habilidades' }] },
     ],
   },

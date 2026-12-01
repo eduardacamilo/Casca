@@ -1,5 +1,5 @@
 // Telas do Espaço do Estudante (rota + menu). As páginas ficam em ./telas/.
-import { Bell, ChartColumn, Home, Smartphone } from '@/components/icons'
+import { Bell, ChartColumn, Home, Smartphone, Wallet } from '@/components/icons'
 import type { Screen } from '../tipos'
 import HomeEstudanteMobile from './telas/home-estudante-mobile'
 import Inicio from './telas/inicio'
@@ -11,6 +11,7 @@ import DesempenhoDetalhe from './telas/desempenho/detalhe'
 import DesempenhoHabilidade, { DesempenhoRaEnviado } from './telas/desempenho/habilidade'
 import { DesempenhoAcompanhamento, DesempenhoRegimeAtividade } from './telas/desempenho/programas'
 import DesempenhoNiveis from './telas/desempenho/competencia'
+import Financeiro from './telas/financeiro/financeiro'
 import { criarTelaEmConstrucao } from './telas/em-construcao'
 import { rotasEstudante, telasEmConstrucao } from './telas/rotas-estudante'
 
@@ -27,6 +28,7 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.desempenhoRegime, title: 'Desempenho: atividade do regime domiciliar', group: 'Telas', icon: ChartColumn, component: DesempenhoRegimeAtividade, profiles: ['Estudante'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.desempenhoAcompanhamento, title: 'Desempenho: acompanhamento pedagógico', group: 'Telas', icon: ChartColumn, component: DesempenhoAcompanhamento, profiles: ['Estudante'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.desempenhoNiveis, title: 'Desempenho: níveis de desempenho da UC', group: 'Telas', icon: ChartColumn, component: DesempenhoNiveis, profiles: ['Estudante'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.financeiro, title: 'Financeiro', group: 'Telas', icon: Wallet, component: Financeiro, profiles: ['Estudante'], telaCheiaMobile: true },
   { path: rotasEstudante.descubra, title: 'Descubra seu futuro', group: 'Telas', icon: Smartphone, component: DescubraSeuFuturo, profiles: ['Estudante'], telaCheiaMobile: true, hidden: true },
   // Destinos das interações do Figma ainda não prototipados (fora do menu; abertos pela navegação do app)
   ...telasEmConstrucao.map((t) => ({ path: rotasEstudante[t.id], title: t.titulo, group: 'Telas' as const, icon: Smartphone, component: criarTelaEmConstrucao(t), profiles: ['Estudante'], telaCheiaMobile: true, hidden: true })),

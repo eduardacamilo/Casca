@@ -182,7 +182,7 @@ export function BotaoCheio({ children, onClick, className }: { children: ReactNo
 export { IconFiltro }
 
 /** Campo de seleção preenchido (Text_Field_Search Type=Fill) com menu suspenso. */
-export function CampoSelecao({ rotulo, valor, opcoes, onChange }: { rotulo: string; valor: string; opcoes: string[]; onChange: (v: string) => void }) {
+export function CampoSelecao({ rotulo, valor, opcoes, onChange, abrirPara = 'cima' }: { rotulo: string; valor: string; opcoes: string[]; onChange: (v: string) => void; /** Lado em que o menu abre (cima: barra de filtro no rodapé; baixo: campos dentro de folhas). */ abrirPara?: 'cima' | 'baixo' }) {
   const [aberto, setAberto] = useState(false)
   const caixa = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -196,8 +196,8 @@ export function CampoSelecao({ rotulo, valor, opcoes, onChange }: { rotulo: stri
       <span className="flex min-w-0 flex-1 flex-col"><span className="text-xs leading-4 tracking-[0.4px] text-[#15161F]">{rotulo}</span><span className="truncate text-base leading-6 tracking-[0.5px] text-[#15161F]">{valor}</span></span>
       <IconSeta className="size-6 shrink-0 text-[#444655]" aria-hidden />
     </button>
-    {aberto && <ul role="listbox" aria-label={rotulo} className="absolute inset-x-0 bottom-full z-10 mb-1 max-h-[200px] overflow-y-auto rounded bg-[#EDEFF1] py-2 shadow-[0_2px_6px_2px_rgb(0_0_0/0.15),0_1px_2px_rgb(0_0_0/0.3)]">
-      {opcoes.map((o) => <li key={o}><button type="button" role="option" aria-selected={o === valor} onClick={() => { onChange(o); setAberto(false) }} className="flex h-10 w-full items-center px-3 py-2 text-left text-base leading-6 tracking-[0.5px] text-[#15161F] active:bg-[#15161F]/[0.08]">{o}</button></li>)}
+    {aberto && <ul role="listbox" aria-label={rotulo} className={cn('absolute inset-x-0 z-10 max-h-[200px]', abrirPara === 'cima' ? 'bottom-full mb-1' : 'top-full mt-1', 'overflow-y-auto rounded bg-[#EDEFF1] py-2 shadow-[0_2px_6px_2px_rgb(0_0_0/0.15),0_1px_2px_rgb(0_0_0/0.3)]')}>
+      {opcoes.map((o) => <li key={o}><button type="button" role="option" aria-selected={o === valor} onClick={() => { onChange(o); setAberto(false) }} className="flex min-h-10 w-full items-center px-3 py-2 text-left text-base leading-6 tracking-[0.5px] text-[#15161F] active:bg-[#15161F]/[0.08]">{o}</button></li>)}
     </ul>}
   </div>
 }
@@ -243,18 +243,18 @@ export function CartaoUcProfessor({ uc, professor }: { uc: string; professor: st
 }
 
 /** Visualização do boletim do período (Modal visualizar boletim): fundo escuro, título, baixar e "Enviar por e-mail". */
-export function VisualizadorBoletim({ aberto, onFechar, titulo, imagem }: { aberto: boolean; onFechar: () => void; titulo: string; imagem: string }) {
+export function VisualizadorBoletim({ aberto, onFechar, titulo, imagem, documento = 'boletim' }: { aberto: boolean; onFechar: () => void; titulo: string; imagem: string; /** Nome do documento no download e na leitura de tela (ex.: "boleto"). */ documento?: string }) {
   const caixa = useRef<HTMLDivElement>(null)
   return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop data-slot="visualizador-boletim-overlay" className="fixed inset-0 z-50 bg-black/75 duration-200 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
       <DialogPrimitive.Popup ref={caixa} tabIndex={-1} initialFocus={caixa} data-slot="visualizador-boletim" className="fixed inset-0 z-50 flex flex-col outline-none duration-200 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0">
         <FabFechar className="absolute top-[var(--safe-top,0px)] right-0.5 z-10" onClick={onFechar} />
-        <div className="flex shrink-0 items-center gap-2 px-4 pt-[calc(var(--safe-top,0px)+20px)]">
+        {/* o fechar fica no canto, logo abaixo da barra de status; título e baixar descem para não ficar por baixo dele */}<div className="flex shrink-0 items-center gap-2 px-4 pt-[calc(var(--safe-top,0px)+46px)]">
           <DialogPrimitive.Title className="min-w-0 flex-1 text-base leading-6 !font-normal tracking-[0.5px] !text-white">{titulo}</DialogPrimitive.Title>
-          <a href={imagem} download={`boletim-${titulo}.png`} aria-label="Baixar boletim" className="grid size-10 place-items-center rounded-full bg-white text-[#444655]"><IconBaixar className="size-6" /></a>
+          <a href={imagem} download={`${documento}-${titulo}.png`} aria-label={`Baixar ${documento}`} className="grid size-10 place-items-center rounded-full bg-white text-[#444655]"><IconBaixar className="size-6" /></a>
         </div>
-        <div className="grid min-h-0 flex-1 place-items-center py-6"><img src={imagem} alt={`Boletim do ${titulo}`} className="max-h-[544px] w-full max-w-[480px] object-contain" /></div>
+        <div className="grid min-h-0 flex-1 place-items-center py-6"><img src={imagem} alt={`${documento[0].toUpperCase()}${documento.slice(1)} ${titulo}`} className="max-h-[544px] w-full max-w-[480px] object-contain" /></div>
         <div className="shrink-0 px-2.5 pt-2 pb-[calc(var(--safe-bottom,0px)+8px)]"><button type="button" onClick={onFechar} className="h-10 w-full rounded-full bg-white text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-800)]">Enviar por e-mail</button></div>
       </DialogPrimitive.Popup>
     </DialogPrimitive.Portal>

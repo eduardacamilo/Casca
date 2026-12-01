@@ -1,0 +1,36 @@
+import { useState } from 'react'
+import { Bloco } from '@/pages/vitrine-ui'
+import { Button } from '@/components/ui/button'
+import imagemQr from '../ilustracoes/img/financeiro/qr-code.png'
+import { AvisoInfo, CaixaSelecao, CartaoCobranca, DialogoQrCode, FolhaCartaoVinculado, LinhaCartao, ResumoCobrancas, type Cobranca } from './financeiro'
+// Seção da vitrine: componentes do Financeiro (registrada em src/projetos/vitrines.ts).
+const exemplo: Cobranca = { id: 'v1', situacao: 'Aguardando', parcela: '2/5', linha: '894946189498465156489166548964631668', vencimento: '30/10/2024', valor: 'R$ 333,00', via: 'Cartão de Credito', curso: 'Técnico em Desenvolvimento de Sistemas - T TDES 2024/1 M1 - Presencial - Luis Fernando Schwartz', acoes: ['cartao', 'qrcode', 'boleto'] }
+export function VitrineFinanceiro() {
+  const [marcado, setMarcado] = useState(false)
+  const [sel, setSel] = useState(false)
+  const [qr, setQr] = useState(false)
+  const [cartao, setCartao] = useState(false)
+  return <div className="flex flex-col gap-6">
+    <Bloco titulo="CartaoCobranca (Card_Payment_Finance)" nota="seleção, situação, parcela, linha digitável com copiar, (i) com a dica do curso, vencimento, valor, forma de pagamento e ações">
+      <div className="w-[360px] space-y-3 rounded-xl bg-[#F2F4F6] p-4">
+        <CartaoCobranca cobranca={exemplo} selecionada={sel} onSelecionar={setSel} />
+        <CartaoCobranca cobranca={{ ...exemplo, id: 'v2', situacao: 'A vencer', parcela: '5/5', prazo: 'Em 10 dias', via: 'Pix', acoes: ['qrcode', 'boleto'] }} selecionada={false} onSelecionar={() => undefined} />
+      </div>
+    </Bloco>
+    <Bloco titulo="ResumoCobrancas, AvisoInfo e CaixaSelecao" nota="Resumo (barra Pagos/Vencido/A vencer), Alert_Action informativo e Checkboxes (desmarcada, marcada, parcial)">
+      <div className="w-[360px] space-y-3 rounded-xl bg-[#F2F4F6] p-4">
+        <ResumoCobrancas pagos={10} vencidos={3} aVencer={2} />
+        <AvisoInfo titulo="Alterações na forma de pagamento apenas na versão web." texto="Acesse pelo navegador para continuar." />
+        <div className="flex gap-6 px-2"><CaixaSelecao marcado={marcado} onChange={setMarcado} rotulo="Exemplo" /><CaixaSelecao marcado onChange={() => undefined} rotulo="Marcada" /><CaixaSelecao marcado={false} parcial onChange={() => undefined} rotulo="Parcial" /></div>
+      </div>
+    </Bloco>
+    <Bloco titulo="DialogoQrCode, FolhaCartaoVinculado e LinhaCartao" nota="Modal - pagar com qr code (45015) e Modal sheet - Cartão vinculado (45106)">
+      <div className="w-[360px] space-y-3 rounded-xl bg-[#F2F4F6] p-4">
+        <div className="rounded-xl bg-white p-4"><LinhaCartao cartao={{ apelido: 'Cartão pessoal', final: '123' }} /></div>
+        <div className="flex gap-2"><Button variant="outline" onClick={() => setQr(true)}>QR-code</Button><Button variant="outline" onClick={() => setCartao(true)}>Cartão vinculado</Button></div>
+      </div>
+      <DialogoQrCode aberto={qr} onFechar={() => setQr(false)} imagem={imagemQr} codigo="894946189498465156489166548964631668" />
+      <FolhaCartaoVinculado aberto={cartao} onFechar={() => setCartao(false)} vencimento="30/10/2024" parcela="R$ 333,00" cartao={{ apelido: 'Cartão pessoal', final: '123' }} />
+    </Bloco>
+  </div>
+}
