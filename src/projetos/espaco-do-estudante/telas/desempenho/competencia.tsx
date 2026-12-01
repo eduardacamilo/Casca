@@ -54,7 +54,7 @@ export default function DesempenhoNiveis() {
   const [aberto, setAberto] = useState<Instrumento | undefined>()
   const [ultimo, setUltimo] = useState<Instrumento>(instrumentos[0])
   const lista = aba === 'instrumentos' ? instrumentos : complementares
-  const voltar = () => (history.length > 1 ? comTransicao('sair', () => navigate(-1)) : navegar(`${rotasEstudante.desempenhoCurso}?status=competencia&aba=niveis`, 'sair'))
+  const voltar = () => (history.length > 1 ? comTransicao('sair', () => navigate(-1)) : navegar(`${rotasEstudante.desempenhoCurso}?curso=competencia&aba=niveis`, 'sair'))
   return <>
     {!modoMobile && <PageHeader title={`Níveis de desempenho · ${uc.nome}`} />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]">

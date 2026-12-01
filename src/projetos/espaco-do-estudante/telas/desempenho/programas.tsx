@@ -19,7 +19,7 @@ import { loremLongo } from './dados-tecnico'
 //   Registro do Acompanhamento pedagógico (10876 / 10942 / 10968): confirmar sem marcar a ciência mostra o aviso 11176;
 //   marcada, confirma (11170) e o registro passa a "Visualizado", sem o botão. Endereço: /desempenho/acompanhamento
 const voltarPara = (navigate: ReturnType<typeof useNavigate>, navegar: ReturnType<typeof useNavegarComTransicao>, aba: string) =>
-  history.length > 1 ? comTransicao('sair', () => navigate(-1)) : navegar(`${rotasEstudante.desempenhoCurso}?curso=ensino-medio&aba=${aba}&status=${aba}`, 'sair')
+  history.length > 1 ? comTransicao('sair', () => navigate(-1)) : navegar(`${rotasEstudante.desempenhoCurso}?curso=ensino-medio&aba=${aba}`, 'sair')
 
 export function DesempenhoRegimeAtividade() {
   const navigate = useNavigate()

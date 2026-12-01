@@ -46,12 +46,12 @@ export function AbaBoletim({ periodo, periodos, onPeriodo, rotuloBaixar = 'Baixa
 }
 
 // ── Notas ──
-export function AbaNotas({ periodo, onPeriodo, ucs = disciplinas, avaliacoesUc = avaliacoes, ucsSemNotas = semNotas }: PropsAba & { ucs?: Disciplina[]; avaliacoesUc?: typeof avaliacoes; ucsSemNotas?: Set<string> }) {
+export function AbaNotas({ periodo, onPeriodo, ucs = disciplinas, avaliacoesUc = avaliacoes, ucsSemNotas = semNotas, conceito }: PropsAba & { ucs?: Disciplina[]; avaliacoesUc?: typeof avaliacoes; ucsSemNotas?: Set<string>; /** Aluno conceito (11187): avaliações com seta que abrem Avaliação e habilidades. */ conceito?: boolean }) {
   const status = useScreenStatus()
   const vazio = status === 'notas-vazio'
   const [aberta, setAberta] = useState(false)
   const [uc, setUc] = useState<Disciplina>(ucs[0])
-  if (status === 'aluno-conceito') return <NotasConceito periodo={periodo} onPeriodo={onPeriodo} ucs={ucs} />
+  if (conceito) return <NotasConceito periodo={periodo} onPeriodo={onPeriodo} ucs={ucs} />
   return <div className="flex flex-col gap-4">
     <LinhaPeriodo periodo={periodo} onPeriodo={onPeriodo} />
     <ListaInfo>{ucs.map((d) => ucsSemNotas.has(d.id)

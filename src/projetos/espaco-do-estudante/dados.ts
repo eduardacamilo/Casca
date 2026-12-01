@@ -40,15 +40,55 @@ export const espacoDoEstudante: DadosProjeto = {
         { title: 'Teste e cursos recomendados', path: '/descubra-seu-futuro', profile: 'Estudante', note: 'Início, 3 perguntas, análise automática (1 s) e cursos recomendados por área, com as animações de tela do protótipo do Figma.', action: 'Responda as perguntas e toque em Voltar nos resultados.', result: 'A Home passa a mostrar "Oportunidades de Aprendizado"; "Refazer teste" volta à 1ª pergunta.', availability: 'simulado' },
       ],
     },
+    // Desempenho: uma jornada por perfil de estudante (cada perfil mostra os seus cursos na lista e aplica a cor do curso)
     {
-      id: 'desempenho',
-      title: 'Desempenho do estudante',
-      description: 'Boletim, notas, frequência e programas por tipo de curso (Figma ↳ Estudante, seção Desempenho). Em construção por fases: docs/plano-desempenho.md.',
+      id: 'desempenho-padrao',
+      title: 'Desempenho: estudante com vários cursos',
+      description: 'Lista do Figma com 4 cursos (técnico, ensino médio, jovem aprendiz e graduação). O ensino médio reúne os programas RA, PEI, Regime Domiciliar e Acompanhamento pedagógico.',
       profile: 'Estudante',
       dispositivo: 'mobile',
       steps: [
-        { title: 'Lista de cursos', path: '/desempenho', profile: 'Estudante', note: 'Filtro de situação e um cartão por curso (técnico, ensino médio, jovem aprendiz, graduação).', action: 'Toque num curso.', result: 'Abre o desempenho do curso, entrando pela direita.', availability: 'simulado' },
-        { title: 'Desempenho do curso', path: '/desempenho/curso?curso=tecnico', profile: 'Estudante', note: 'Cabeçalho com os dados do curso e abas; seletor de período e "Baixar boletim do período". No seletor de estado, escolha o programa do ensino médio ou os cenários sem cartão.', action: 'Troque de aba e escolha um período.', result: 'A pílula mostra o período escolhido.', availability: 'simulado' },
+        { title: 'Lista de cursos', path: '/desempenho', profile: 'Estudante', note: 'Filtro de situação e um cartão por curso.', action: 'Toque em "Ensino médio".', result: 'Abre o ensino médio na aba RA, entrando pela direita.', availability: 'simulado' },
+        { title: 'RA: habilidade e envio', path: '/desempenho/curso?curso=ensino-medio&aba=ra', profile: 'Estudante', note: 'Habilidade H1 com enunciado, anexos e histórico de mensagens.', action: 'Abra a habilidade, toque em "Enviar atividade" e salve a resposta.', result: '"Agora é só esperar!"; Sair volta ao RA.', availability: 'simulado' },
+        { title: 'Regime Domiciliar', path: '/desempenho/curso?curso=ensino-medio&aba=regime', profile: 'Estudante', note: 'Escolha o período para ver as disciplinas.', action: 'Abra Matemática, toque em Visualizar e responda a atividade.', result: '"Resposta enviada" e o Histórico de Respostas na atividade.', availability: 'simulado' },
+        { title: 'Acompanhamento pedagógico', path: '/desempenho/curso?curso=ensino-medio&aba=acompanhamento', profile: 'Estudante', note: 'Registro pendente de Ciências da Natureza.', action: 'Abra o registro, marque a ciência e confirme a visualização.', result: 'O registro passa a "Visualizado" (sem marcar, aparece o aviso).', availability: 'simulado' },
+        { title: 'Técnico: frequência', path: '/desempenho/curso?curso=tecnico&aba=frequencia', profile: 'Estudante', note: 'Frequência por dia com filtro; a falta abre a aula do dia.', action: 'Toque numa falta.', result: 'Abre a aula do dia, entrando pela direita.', availability: 'simulado' },
+      ],
+    },
+    {
+      id: 'desempenho-tecnico',
+      title: 'Desempenho: estudante do técnico',
+      description: 'Três cursos técnicos, um por forma de avaliação: notas com Plano de Ensino, aluno conceito e avaliação por competência (tema Técnico).',
+      profile: 'Estudante: Técnico',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'Lista de cursos', path: '/desempenho', profile: 'Estudante: Técnico', note: 'Desenvolvimento de Sistemas (notas), Eletromecânica (conceito) e Automação Industrial (competência).', action: 'Toque em "Técnico em Eletromecânica".', result: 'Abre o curso na aba Notas.', availability: 'simulado' },
+        { title: 'Aluno conceito', path: '/desempenho/curso?curso=tecnico-conceito&aba=notas', profile: 'Estudante: Técnico', note: 'A folha de notas lista as avaliações com seta.', action: 'Abra Mundo do Trabalho e toque numa avaliação.', result: 'Avaliação e habilidades: conceito e capacidades socioemocionais.', availability: 'simulado' },
+        { title: 'Avaliação por competência', path: '/desempenho/curso?curso=competencia&aba=niveis', profile: 'Estudante: Técnico', note: 'Nível de desempenho por UC e "Baixar Relatório".', action: 'Abra Mundo do Trabalho e toque em Visualizar num instrumento.', result: 'Folha Níveis de desempenho com as capacidades avaliadas.', availability: 'simulado' },
+        { title: 'Plano de Ensino', path: '/desempenho/curso?curso=tecnico&aba=plano', profile: 'Estudante: Técnico', note: 'Competências, funções e objetivos da UC.', action: 'Abra uma UC e um item do plano.', result: 'O item abre entrando pela direita.', availability: 'simulado' },
+      ],
+    },
+    {
+      id: 'desempenho-uni-senai',
+      title: 'Desempenho: estudante da graduação',
+      description: 'Graduação em ADS (AAC/TCC/Estágio) e Engenharia Mecânica (Índice Acadêmico), tema Uni Senai.',
+      profile: 'Estudante: Uni Senai',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'Lista de cursos', path: '/desempenho', profile: 'Estudante: Uni Senai', note: 'Os dois cursos de graduação.', action: 'Toque em "Engenharia Mecânica".', result: 'Abre o curso na aba Índice Acadêmico.', availability: 'simulado' },
+        { title: 'Índice Acadêmico', path: '/desempenho/curso?curso=indice', profile: 'Estudante: Uni Senai', note: 'IAA Geral com "Informação importante" e os semestres.', action: 'Abra o 1º Semestre e uma UC.', result: 'Índice do semestre e a folha com os critérios da UC.', availability: 'simulado' },
+        { title: 'AAC/TCC/Estágio', path: '/desempenho/curso?curso=graduacao&aba=aac', profile: 'Estudante: Uni Senai', note: 'Atividades complementares, TCC e estágio.', action: 'Abra uma atividade.', result: 'Folha com os detalhes da atividade.', availability: 'simulado' },
+      ],
+    },
+    {
+      id: 'desempenho-aprendizagem',
+      title: 'Desempenho: jovem aprendiz',
+      description: 'Curso da Aprendizagem Industrial com a aba Jovem Aprendiz (tema Aprendizagem Industrial).',
+      profile: 'Estudante: Aprendizagem Industrial',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'Lista de cursos', path: '/desempenho', profile: 'Estudante: Aprendizagem Industrial', note: 'Um curso (Figma 10424).', action: 'Toque no curso.', result: 'Abre o desempenho do curso no Boletim.', availability: 'simulado' },
+        { title: 'Jovem Aprendiz', path: '/desempenho/curso?curso=jovem-aprendiz&aba=jovem-aprendiz', profile: 'Estudante: Aprendizagem Industrial', note: 'Empresa, Fichas Avaliativas e Ocorrências.', action: 'Abra Fichas Avaliativas.', result: 'Lista de fichas, entrando pela direita.', availability: 'simulado' },
       ],
     },
     {
@@ -67,8 +107,7 @@ export const espacoDoEstudante: DadosProjeto = {
     query: [
       { entity: 'home do estudante', path: '/home-estudante-mobile', options: [{ value: 'com-notas', label: 'Com notas e destaques' }, { value: 'sem-notas', label: 'Estudante novo (sem notas, banner de curso)' }, { value: 'pos-teste', label: 'Depois do teste (oportunidades de aprendizado)' }] },
       { entity: 'notificações', path: '/notificacoes', options: [{ value: 'com-itens', label: 'Com notificações' }, { value: 'vazio', label: 'Sem notificações (estados vazios)' }] },
-      { entity: 'desempenho', path: '/desempenho', options: [{ value: 'todos', label: 'Todos os cursos' }, { value: 'graduacao', label: 'Só graduação' }, { value: 'jovem-aprendiz', label: 'Só jovem aprendiz' }] },
-      { entity: 'desempenho do curso', path: '/desempenho/curso', options: [{ value: 'padrao', label: 'Padrão' }, { value: 'boletim-indices', label: 'Boletim com IA e IAA (especificações)' }, { value: 'notas-vazio', label: 'Notas: folha sem notas' }, { value: 'aluno-conceito', label: 'Notas: aluno conceito (avaliação e habilidades)' }, { value: 'frequencia-inicial', label: 'Frequência: antes de filtrar' }, { value: 'frequencia-por-uc', label: 'Frequência por unidade curricular' }, { value: 'ra', label: 'Ensino médio: RA (recomposição)' }, { value: 'ra-vazio', label: 'Ensino médio: RA sem habilidades' }, { value: 'pei', label: 'Ensino médio: PEI' }, { value: 'regime', label: 'Ensino médio: Regime Domiciliar' }, { value: 'acompanhamento', label: 'Ensino médio: Acompanhamento pedagógico' }, { value: 'indice', label: 'Graduação: Índice Acadêmico' }, { value: 'competencia', label: 'Avaliação por competência' }] },
+      { entity: 'desempenho do curso', path: '/desempenho/curso', options: [{ value: 'padrao', label: 'Padrão' }, { value: 'boletim-indices', label: 'Boletim com IA e IAA (especificações)' }, { value: 'notas-vazio', label: 'Notas: folha sem notas' }, { value: 'frequencia-inicial', label: 'Frequência: antes de filtrar' }, { value: 'frequencia-por-uc', label: 'Frequência por unidade curricular' }, { value: 'ra-vazio', label: 'Ensino médio: RA sem habilidades' }] },
     ],
   },
   // rastreabilidade: { stories: [], ... },      HUs, telas, elementos, fluxos e lacunas (ver src/traceability.ts)

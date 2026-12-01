@@ -120,3 +120,11 @@ componentes do DS, ligar as interações do protótipo, comparar com capturas do
 4. **Aprendizagem 360**: existe também o rascunho "Rescunho - desempenho" (97767:93928) com níveis de competência; a fase 8
    segue só a seção Desempenho, a menos que você queira incluir o rascunho.
 5. **Notificação ao mudar status** (nota do RA): fica só registrada no `fluxo.md`, sem simular a notificação?
+
+## 6. Organização por perfil (depois das 8 fases)
+
+- Ponto 1 resolvido misturando perfis e abas: cada perfil de estudante da casca mostra os seus cursos na lista (`cursosDoPerfil` em `telas/desempenho/dados.ts`) e aplica a cor do curso.
+  - Padrão (e Cursos Profissionais / Educação Cooperativa, sem cenário no Figma): os 4 cartões do Figma; o ensino médio reúne RA, PEI, Regime Domiciliar e Acompanhamento como abas (7 abas que deslizam).
+  - Técnico: `tecnico` (notas, Plano de Ensino), `tecnico-conceito` (Técnico em Eletromecânica, aluno conceito) e `competencia` (Técnico em Automação Industrial). Os modelos de Boletim/Notas não se misturam, por isso são cursos separados; no Figma os dois usam o cabeçalho do TDS.
+  - Uni Senai: `graduacao` e `indice` (Engenharia Mecânica). Aprendizagem Industrial: `jovem-aprendiz` (como os quadros 10394 e 10424, de um curso).
+- O seletor de estado ficou só com variações de tela; uma jornada por perfil em `dados.ts` do projeto.
