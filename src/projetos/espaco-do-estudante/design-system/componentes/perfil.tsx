@@ -90,11 +90,12 @@ export function FolhaTexto({ aberto, onFechar, titulo, paragrafos }: { aberto: b
 
 /** Text_Field_Search Type=Fill somente leitura (#F2F4F6, raio 8, padding 8/12): rótulo 12/16 e valor 16/24; sem rótulo,
  *  o valor quebra em várias linhas (ex.: nome do Polo EaD). */
-export function CampoLeitura({ rotulo, valor }: { rotulo?: string; valor: string }) {
-  return <div className="flex min-h-12 flex-col justify-center rounded-lg bg-[#F2F4F6] px-3 py-2 text-[#15161F]">
+export function CampoLeitura({ rotulo, valor, fim }: { rotulo?: string; valor: string; /** Conteúdo à direita, fora do campo (ex.: ícone do tipo de telefone, 18px). */ fim?: ReactNode }) {
+  const campo = <div className="flex min-h-12 min-w-0 flex-1 flex-col justify-center rounded-lg bg-[#F2F4F6] px-3 py-2 text-[#15161F]">
     {rotulo && <span className="text-xs leading-4 tracking-[0.4px]">{rotulo}</span>}
     <span className={cn('text-base leading-6 tracking-[0.5px]', rotulo && 'truncate')}>{valor}</span>
   </div>
+  return fim ? <div className="flex items-center gap-3">{campo}<span className="shrink-0 text-[var(--edu-p-600)]">{fim}</span></div> : campo
 }
 
 // ── Contato (7005 sem edição / 7015 com edição, menu Dropdown tipo de telefone 7124) e Alterar senha (7037) ──

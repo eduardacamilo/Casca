@@ -111,6 +111,20 @@ export const espacoDoEstudante: DadosProjeto = {
       steps: [
         { title: 'Perfil', path: '/perfil', profile: 'Estudante', note: 'Avatar, matrículas com copiar e os grupos de links.', action: 'Copie uma matrícula e abra "Termos de uso".', result: 'O ícone vira um check; a folha de Termos de uso sobe com o texto completo.', availability: 'simulado' },
         { title: 'Perfil do responsável', path: '/perfil', profile: 'Responsável', note: 'Menu com Responsáveis no lugar de Polo EaD e Aviso legal abaixo de Termos de uso.', action: 'Abra "Aviso legal".', result: 'Folha "Aviso Legal - Download de fotos".', availability: 'simulado' },
+        { title: 'Responsáveis', path: '/perfil/responsaveis', profile: 'Responsável', note: 'Uma aba por responsável, com os dados pessoais e os contatos.', action: 'Troque de responsável.', result: 'Os dados e os telefones mudam na hora.', availability: 'simulado' },
+      ],
+    },
+    {
+      id: 'responsavel',
+      title: 'Responsável: app do estudante',
+      description: 'O perfil Responsável vê o app igual ao Estudante (Padrão), no tema verde. Muda só o Perfil: Responsáveis no lugar de Polo EaD e Aviso legal abaixo de Termos de uso.',
+      profile: 'Responsável',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'Home', path: '/home-estudante-mobile', profile: 'Responsável', note: 'Home do Padrão no tema verde do Responsável.', availability: 'simulado' },
+        { title: 'Desempenho', path: '/desempenho', profile: 'Responsável', note: 'Os 4 cursos do Padrão (técnico, ensino médio, jovem aprendiz, graduação).', availability: 'simulado' },
+        { title: 'Financeiro', path: '/financeiro', profile: 'Responsável', note: 'Cobranças, cartões e contratos, iguais ao Padrão.', availability: 'simulado' },
+        { title: 'Perfil do responsável', path: '/perfil', profile: 'Responsável', note: 'Responsáveis no lugar de Polo EaD e Aviso legal abaixo de Termos de uso.', action: 'Abra "Responsáveis".', result: 'Uma aba por responsável, com os dados e os contatos.', availability: 'simulado' },
       ],
     },
     {

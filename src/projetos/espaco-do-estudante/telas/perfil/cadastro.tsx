@@ -5,13 +5,14 @@ import { modoMobile } from '@/hooks/use-mobile'
 import { useScreenStatus } from '@/hooks/use-screen-status'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
 import { AvisoInfo } from '../../design-system/componentes/financeiro'
-import { BotaoAdicionar, CampoLeitura, CampoSenha, ListaEmails, ListaTelefones, RegrasSenha, regrasSenha, type TipoTelefone } from '../../design-system/componentes/perfil'
+import { AbasPilula } from '../../design-system/componentes/abas'
+import { BotaoAdicionar, CampoLeitura, tiposTelefone, CampoSenha, ListaEmails, ListaTelefones, RegrasSenha, regrasSenha, type TipoTelefone } from '../../design-system/componentes/perfil'
 import { BarraAcoes } from '../../design-system/componentes/desempenho-conteudo'
 import { DialogoConfirmacao } from '../../design-system/componentes/desempenho-regime'
 import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
 import { rotasEstudante } from '../rotas-estudante'
 import { comTransicao, useNavegarComTransicao } from '../transicao'
-import { contato, dadosPessoais, endereco, polo } from './dados'
+import { contato, dadosPessoais, endereco, polo, responsaveis } from './dados'
 // Telas de cadastro do Perfil, somente leitura (decisão: sem o botão Salvar; a alteração é com a secretaria):
 //   Dados pessoais (6993) e Endereço (7029): campos Fill e o aviso da secretaria (Alert_Action #FFE8CD).
 //   Polo EaD (7052): nome do polo e o endereço; estado de preview "vazio" mostra "Nenhum Polo Ead cadastrado" (7080).
@@ -108,5 +109,21 @@ export function PerfilSenha() {
     </div>
     <RegrasSenha senha={nova} />
     <DialogoConfirmacao aberto={salvo} onFechar={() => { setSalvo(false); navegar(rotasEstudante.perfil, 'sair') }} titulo="Senha alterada" />
+  </TelaCadastro>
+}
+
+// Responsáveis (perfil Responsável da casca; Especificações › Responsáveis 1–3): abas em pílula por responsável (trocam
+// na hora), "Dados Pessoais" e "Contatos" somente leitura (sem Salvar), telefones com o ícone do tipo.
+export function PerfilResponsaveis() {
+  const [aba, setAba] = useState(responsaveis[0].id)
+  const r = responsaveis.find((x) => x.id === aba) ?? responsaveis[0]
+  const titulo = (t: string) => <h2 className="text-base leading-6 !font-bold tracking-[0.5px] !text-[#15161F]">{t}</h2>
+  return <TelaCadastro titulo="Responsáveis">
+    <AbasPilula abas={responsaveis.map((x) => ({ id: x.id, rotulo: x.aba }))} valor={aba} onChange={setAba} rotulo="Responsáveis" className="-mx-4 px-4" />
+    <section className="flex flex-col gap-4">{titulo('Dados Pessoais')}<Campos lista={[{ rotulo: 'Nome', valor: r.nome }, { rotulo: 'CPF', valor: r.cpf }, { rotulo: 'RG', valor: r.rg }, { rotulo: 'Nascimento', valor: r.nascimento }]} /></section>
+    <section className="flex flex-col gap-4">{titulo('Contatos')}
+      <CampoLeitura rotulo="E-mail" valor={r.email} />
+      {r.telefones.map((t, i) => { const tipo = tiposTelefone.find((x) => x.id === t.tipo) ?? tiposTelefone[1]; return <CampoLeitura key={i} rotulo="Telefone" valor={t.numero} fim={<span title={t.tipo} aria-label={t.tipo}>{tipo.icone('size-[18px]')}</span>} /> })}
+    </section>
   </TelaCadastro>
 }

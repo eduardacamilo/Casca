@@ -47,7 +47,7 @@ Novos em `design-system/componentes/perfil.tsx` (com vitrine e `docs/design-syst
    Política de privacidade e Aviso legal.
 2. **Dados pessoais, Endereço e Polo EaD** (feita) (com o seletor de data e o vazio do polo).
 3. **Contato e Alterar senha** (feita) (os dois cenários do contato, menu do tipo de telefone, regras da senha).
-4. **Perfil com responsável e Responsáveis** (abas por responsável).
+4. **Perfil com responsável e Responsáveis** (feita) (abas por responsável).
 
 ## 5. Decisões
 

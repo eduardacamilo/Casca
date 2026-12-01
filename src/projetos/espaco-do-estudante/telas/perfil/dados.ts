@@ -22,3 +22,10 @@ export const contato = {
   emails: ['exemplo.conta@gmail.com', 'conta.exemplo@hotmail.com', 'exemplo.exemplo@oul.com'],
   telefones: [{ numero: '(48) 99799-8888', tipo: 'Celular' as const }, { numero: '(48) 77777-6666', tipo: 'Trabalho' as const }, { numero: '(48) 55555-4444', tipo: 'Residencial' as const }],
 }
+// Responsáveis (Especificações › Responsáveis 1–3: 7182, 7206, 7238). Nomes, e-mail e tipos de telefone do Figma; as
+// datas de nascimento e os números variam (no Figma todos repetem os do estudante).
+export const responsaveis = [
+  { id: 'larissa', aba: 'Larissa de Macedo M.', nome: 'Larissa de Macedo Machado', cpf: '794.560.099-98', rg: '14.362.150-6', nascimento: '12/05/1985', email: 'exemplo.conta@gmail.com', telefones: [{ numero: '(48) 99799-8888', tipo: 'Celular' as const }] },
+  { id: 'luiz', aba: 'Luiz Henrique M.', nome: 'Luiz Henrique Machado', cpf: '512.330.871-04', rg: '11.208.774-3', nascimento: '03/09/1982', email: 'luiz.machado@gmail.com', telefones: [{ numero: '(48) 99652-1430', tipo: 'Celular' as const }, { numero: '(48) 3244-1180', tipo: 'Residencial' as const }, { numero: '(48) 3021-7700', tipo: 'Trabalho' as const }] },
+  { id: 'thaisa', aba: 'Thaisa Sousa', nome: 'Thaisa Sousa', cpf: '630.418.225-71', rg: '9.874.512-0', nascimento: '21/11/1990', email: 'thaisa.sousa@gmail.com', telefones: [{ numero: '(48) 98823-4417', tipo: 'Celular' as const }] },
+]

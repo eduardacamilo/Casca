@@ -14,32 +14,33 @@ import DesempenhoNiveis from './telas/desempenho/competencia'
 import Financeiro from './telas/financeiro/financeiro'
 import FinanceiroContrato from './telas/financeiro/contrato'
 import Perfil from './telas/perfil/perfil'
-import { PerfilContato, PerfilDados, PerfilEndereco, PerfilPolo, PerfilSenha } from './telas/perfil/cadastro'
+import { PerfilContato, PerfilDados, PerfilEndereco, PerfilPolo, PerfilResponsaveis, PerfilSenha } from './telas/perfil/cadastro'
 import { criarTelaEmConstrucao } from './telas/em-construcao'
 import { rotasEstudante, telasEmConstrucao } from './telas/rotas-estudante'
 
 export const telasEspacoDoEstudante: Screen[] = [
   // '/' substitui o "Bem-vindo ao ProtoShell" da casca enquanto este projeto está ativo
   { path: '/', title: 'Início', group: 'Sistema', icon: Home, component: Inicio },
-  { path: '/home-estudante-mobile', title: 'Home do Estudante', group: 'Telas', icon: Smartphone, component: HomeEstudanteMobile, profiles: ['Estudante'], telaCheiaMobile: true },
-  { path: '/notificacoes', title: 'Notificações', group: 'Telas', icon: Bell, component: Notificacoes, profiles: ['Estudante'], telaCheiaMobile: true },
-  { path: rotasEstudante.desempenho, title: 'Desempenho', group: 'Telas', icon: ChartColumn, component: DesempenhoLista, profiles: ['Estudante'], telaCheiaMobile: true },
-  { path: rotasEstudante.desempenhoCurso, title: 'Desempenho do curso', group: 'Telas', icon: ChartColumn, component: DesempenhoCurso, profiles: ['Estudante'], telaCheiaMobile: true, hidden: true },
-  { path: rotasEstudante.desempenhoDetalhe, title: 'Desempenho: detalhe', group: 'Telas', icon: ChartColumn, component: DesempenhoDetalhe, profiles: ['Estudante'], telaCheiaMobile: true, hidden: true },
-  { path: rotasEstudante.desempenhoHabilidade, title: 'Desempenho: habilidade do RA', group: 'Telas', icon: ChartColumn, component: DesempenhoHabilidade, profiles: ['Estudante'], telaCheiaMobile: true, hidden: true },
-  { path: rotasEstudante.desempenhoRaEnviado, title: 'Desempenho: atividade enviada', group: 'Telas', icon: ChartColumn, component: DesempenhoRaEnviado, profiles: ['Estudante'], telaCheiaMobile: true, hidden: true },
-  { path: rotasEstudante.desempenhoRegime, title: 'Desempenho: atividade do regime domiciliar', group: 'Telas', icon: ChartColumn, component: DesempenhoRegimeAtividade, profiles: ['Estudante'], telaCheiaMobile: true, hidden: true },
-  { path: rotasEstudante.desempenhoAcompanhamento, title: 'Desempenho: acompanhamento pedagógico', group: 'Telas', icon: ChartColumn, component: DesempenhoAcompanhamento, profiles: ['Estudante'], telaCheiaMobile: true, hidden: true },
-  { path: rotasEstudante.desempenhoNiveis, title: 'Desempenho: níveis de desempenho da UC', group: 'Telas', icon: ChartColumn, component: DesempenhoNiveis, profiles: ['Estudante'], telaCheiaMobile: true, hidden: true },
-  { path: rotasEstudante.financeiro, title: 'Financeiro', group: 'Telas', icon: Wallet, component: Financeiro, profiles: ['Estudante'], telaCheiaMobile: true },
-  { path: rotasEstudante.financeiroContrato, title: 'Financeiro: detalhes do contrato', group: 'Telas', icon: Wallet, component: FinanceiroContrato, profiles: ['Estudante'], telaCheiaMobile: true, hidden: true },
+  { path: '/home-estudante-mobile', title: 'Home do Estudante', group: 'Telas', icon: Smartphone, component: HomeEstudanteMobile, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true },
+  { path: '/notificacoes', title: 'Notificações', group: 'Telas', icon: Bell, component: Notificacoes, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true },
+  { path: rotasEstudante.desempenho, title: 'Desempenho', group: 'Telas', icon: ChartColumn, component: DesempenhoLista, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true },
+  { path: rotasEstudante.desempenhoCurso, title: 'Desempenho do curso', group: 'Telas', icon: ChartColumn, component: DesempenhoCurso, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.desempenhoDetalhe, title: 'Desempenho: detalhe', group: 'Telas', icon: ChartColumn, component: DesempenhoDetalhe, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.desempenhoHabilidade, title: 'Desempenho: habilidade do RA', group: 'Telas', icon: ChartColumn, component: DesempenhoHabilidade, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.desempenhoRaEnviado, title: 'Desempenho: atividade enviada', group: 'Telas', icon: ChartColumn, component: DesempenhoRaEnviado, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.desempenhoRegime, title: 'Desempenho: atividade do regime domiciliar', group: 'Telas', icon: ChartColumn, component: DesempenhoRegimeAtividade, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.desempenhoAcompanhamento, title: 'Desempenho: acompanhamento pedagógico', group: 'Telas', icon: ChartColumn, component: DesempenhoAcompanhamento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.desempenhoNiveis, title: 'Desempenho: níveis de desempenho da UC', group: 'Telas', icon: ChartColumn, component: DesempenhoNiveis, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.financeiro, title: 'Financeiro', group: 'Telas', icon: Wallet, component: Financeiro, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true },
+  { path: rotasEstudante.financeiroContrato, title: 'Financeiro: detalhes do contrato', group: 'Telas', icon: Wallet, component: FinanceiroContrato, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.perfil, title: 'Perfil', group: 'Telas', icon: User, component: Perfil, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true },
   { path: rotasEstudante.perfilDados, title: 'Perfil: dados pessoais', group: 'Telas', icon: User, component: PerfilDados, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.perfilEndereco, title: 'Perfil: endereço', group: 'Telas', icon: User, component: PerfilEndereco, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.perfilContato, title: 'Perfil: contato', group: 'Telas', icon: User, component: PerfilContato, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.perfilSenha, title: 'Perfil: alterar senha', group: 'Telas', icon: User, component: PerfilSenha, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.perfilResponsaveis, title: 'Perfil: responsáveis', group: 'Telas', icon: User, component: PerfilResponsaveis, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.perfilPolo, title: 'Perfil: polo EaD', group: 'Telas', icon: User, component: PerfilPolo, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
-  { path: rotasEstudante.descubra, title: 'Descubra seu futuro', group: 'Telas', icon: Smartphone, component: DescubraSeuFuturo, profiles: ['Estudante'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.descubra, title: 'Descubra seu futuro', group: 'Telas', icon: Smartphone, component: DescubraSeuFuturo, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   // Destinos das interações do Figma ainda não prototipados (fora do menu; abertos pela navegação do app)
   ...telasEmConstrucao.map((t) => ({ path: rotasEstudante[t.id], title: t.titulo, group: 'Telas' as const, icon: Smartphone, component: criarTelaEmConstrucao(t), profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true })),
 ]
