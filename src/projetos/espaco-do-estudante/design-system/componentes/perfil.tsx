@@ -1,8 +1,24 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Switch as SwitchPrimitive } from '@base-ui/react/switch'
 import { cn } from '@/lib/utils'
 import IconCopiar from '~icons/material-symbols/content-copy-rounded'
 import IconCopiado from '~icons/material-symbols/check-rounded'
+import IconCasa from '~icons/material-symbols/home-rounded'
+import IconCelular from '~icons/material-symbols/phone-android-rounded'
+import IconRecado from '~icons/material-symbols/mic-rounded'
+import IconTrabalho from '~icons/material-symbols/apartment-rounded'
+import IconFax from '~icons/material-symbols/print-rounded'
+import IconEstrangeiro from '~icons/material-symbols/language'
+import IconComercial from '~icons/material-symbols/location-on-rounded'
+import IconSeta from '~icons/material-symbols/arrow-drop-down-rounded'
+import IconRadioSim from '~icons/material-symbols/radio-button-checked'
+import IconRadioNao from '~icons/material-symbols/radio-button-unchecked'
+import IconMais from '~icons/material-symbols/add-rounded'
+import IconVer from '~icons/material-symbols/visibility-rounded'
+import IconOcultar from '~icons/material-symbols/visibility-off-rounded'
+import IconOk from '~icons/material-symbols/check-circle-rounded'
+import IconPonto from '~icons/material-symbols/circle'
+import imagemWhatsapp from '../ilustracoes/img/perfil/whatsapp.svg'
 import { BotaoLinkPerfil } from './acoes'
 import { FolhaModal } from './folha-modal'
 // Componentes do Perfil (Figma ↳ Estudante › Perfil, nó 96862:6966):
@@ -78,5 +94,99 @@ export function CampoLeitura({ rotulo, valor }: { rotulo?: string; valor: string
   return <div className="flex min-h-12 flex-col justify-center rounded-lg bg-[#F2F4F6] px-3 py-2 text-[#15161F]">
     {rotulo && <span className="text-xs leading-4 tracking-[0.4px]">{rotulo}</span>}
     <span className={cn('text-base leading-6 tracking-[0.5px]', rotulo && 'truncate')}>{valor}</span>
+  </div>
+}
+
+// ── Contato (7005 sem edição / 7015 com edição, menu Dropdown tipo de telefone 7124) e Alterar senha (7037) ──
+const mascara = (url: string) => ({ maskImage: `url("${url}")`, WebkitMaskImage: `url("${url}")`, maskSize: 'contain', WebkitMaskSize: 'contain', maskRepeat: 'no-repeat', WebkitMaskRepeat: 'no-repeat' })
+/** Ícone do WhatsApp (exportado do Figma), na cor do texto. */
+export function IconeWhatsapp({ className }: { className?: string }) {
+  return <span aria-hidden className={cn('inline-block bg-current', className)} style={mascara(imagemWhatsapp)} />
+}
+export const tiposTelefone = [
+  { id: 'Residencial', icone: (c: string) => <IconCasa className={c} /> },
+  { id: 'Celular', icone: (c: string) => <IconCelular className={c} /> },
+  { id: 'WhatsApp', icone: (c: string) => <IconeWhatsapp className={c} /> },
+  { id: 'Recado', icone: (c: string) => <IconRecado className={c} /> },
+  { id: 'Trabalho', icone: (c: string) => <IconTrabalho className={c} /> },
+  { id: 'Fax', icone: (c: string) => <IconFax className={c} /> },
+  { id: 'Estrangeiro', icone: (c: string) => <IconEstrangeiro className={c} /> },
+  { id: 'Comercial', icone: (c: string) => <IconComercial className={c} /> },
+] as const
+export type TipoTelefone = (typeof tiposTelefone)[number]['id']
+
+/** Campo Fill de 48px (272px de largura nas linhas de contato): valor 16/24, editável ou somente leitura. */
+function CampoContato({ valor, onChange, rotulo, placeholder, tipo = 'text' }: { valor: string; onChange?: (v: string) => void; rotulo: string; placeholder?: string; tipo?: 'text' | 'email' | 'tel' }) {
+  return <span className="flex h-12 min-w-0 flex-1 items-center rounded-lg bg-[#F2F4F6] px-3 py-2">
+    {onChange
+      ? <input type={tipo} value={valor} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} aria-label={rotulo} className="w-full bg-transparent text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#8B8B97]" />
+      : <span className="truncate text-base leading-6 tracking-[0.5px] text-[#15161F]" aria-label={rotulo}>{valor}</span>}
+  </span>
+}
+/** E-mails com o radio do preferencial (o preferencial ganha "Email preferencial" 12/16 na cor principal embaixo). */
+export function ListaEmails({ emails, preferencial, onPreferencial, onEditar }: { emails: string[]; preferencial: number; onPreferencial: (i: number) => void; onEditar?: (i: number, v: string) => void }) {
+  return <div role="radiogroup" aria-label="E-mail preferencial" className="flex flex-col gap-4">
+    {emails.map((e, i) => <div key={i} className="flex flex-col gap-1">
+      <div className="flex items-center gap-6">
+        <CampoContato valor={e} rotulo={`E-mail ${i + 1}`} tipo="email" placeholder="Novo e-mail" onChange={onEditar ? (v) => onEditar(i, v) : undefined} />
+        <button type="button" role="radio" aria-checked={i === preferencial} aria-label={`Tornar ${e || 'este e-mail'} preferencial`} onClick={() => onPreferencial(i)} className="relative grid size-8 shrink-0 place-items-center rounded-full text-[var(--edu-p-600)] before:absolute before:-inset-1 before:rounded-full active:before:bg-[#15161F]/10">
+          {i === preferencial ? <IconRadioSim className="size-6" /> : <IconRadioNao className="size-6 text-[#444655]" />}
+        </button>
+      </div>
+      {i === preferencial && <p className="text-xs leading-4 tracking-[0.4px] text-[var(--edu-p-600)]">Email preferencial</p>}
+    </div>)}
+  </div>
+}
+/** Telefones: campo e, à direita, o ícone do tipo com a seta que abre o menu de tipos (Dropdown #EDEFF1, raio 4). */
+export function ListaTelefones({ telefones, onTipo, onEditar }: { telefones: { numero: string; tipo: TipoTelefone }[]; onTipo: (i: number, t: TipoTelefone) => void; onEditar?: (i: number, v: string) => void }) {
+  const [aberto, setAberto] = useState<number | undefined>()
+  const caixa = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (aberto === undefined) return
+    const fora = (e: PointerEvent) => { if (!caixa.current?.contains(e.target as Node)) setAberto(undefined) }
+    document.addEventListener('pointerdown', fora)
+    return () => document.removeEventListener('pointerdown', fora)
+  }, [aberto])
+  return <div ref={caixa} className="flex flex-col gap-4">
+    {telefones.map((t, i) => { const tipo = tiposTelefone.find((x) => x.id === t.tipo) ?? tiposTelefone[1]; return <div key={i} className="relative flex items-center gap-3">
+      <CampoContato valor={t.numero} rotulo={`Telefone ${i + 1}`} tipo="tel" placeholder="Novo telefone" onChange={onEditar ? (v) => onEditar(i, v) : undefined} />
+      <button type="button" aria-haspopup="listbox" aria-expanded={aberto === i} aria-label={`Tipo do telefone: ${t.tipo}`} onClick={() => setAberto(aberto === i ? undefined : i)} className="flex h-[30px] w-11 shrink-0 items-center text-[var(--edu-p-600)]">
+        {tipo.icone('size-[18px]')}<IconSeta className="-ml-1 size-[30px] text-[#444655]" />
+      </button>
+      {aberto === i && <ul role="listbox" aria-label="Tipo de telefone" className="absolute top-full right-0 z-20 mt-1 w-[200px] rounded bg-[#EDEFF1] py-2 shadow-[0_2px_6px_2px_rgb(0_0_0/0.15),0_1px_2px_rgb(0_0_0/0.3)]">
+        {tiposTelefone.map((x) => <li key={x.id}><button type="button" role="option" aria-selected={x.id === t.tipo} onClick={() => { onTipo(i, x.id); setAberto(undefined) }} className="flex h-10 w-full items-center gap-3 px-3 text-left text-base leading-6 tracking-[0.5px] text-[#15161F] active:bg-[#15161F]/[0.08]">{x.icone('size-6 text-[#444655]')}{x.id}</button></li>)}
+      </ul>}
+    </div> })}
+  </div>
+}
+/** Link "Adicionar e-mail" / "Adicionar telefone" (Buttons text): + e rótulo 14/20 Medium na cor principal. */
+export function BotaoAdicionar({ rotulo, onClick }: { rotulo: string; onClick: () => void }) {
+  return <button type="button" onClick={onClick} className="flex h-5 w-fit items-center gap-1 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)]"><IconMais className="size-[18px]" aria-hidden />{rotulo}</button>
+}
+
+/** Campo de senha Fill (48px): rótulo 16/24 enquanto vazio; mostrar/ocultar a senha. */
+export function CampoSenha({ rotulo, valor, onChange }: { rotulo: string; valor: string; onChange: (v: string) => void }) {
+  const [ver, setVer] = useState(false)
+  return <label className="flex h-12 items-center gap-3 rounded-lg bg-[#F2F4F6] px-3 py-2">
+    <span className="flex min-w-0 flex-1 flex-col">
+      {valor && <span className="text-xs leading-4 tracking-[0.4px] text-[#15161F]">{rotulo}</span>}
+      <input type={ver ? 'text' : 'password'} value={valor} onChange={(e) => onChange(e.target.value)} placeholder={rotulo} aria-label={rotulo} autoComplete="new-password" className="w-full bg-transparent text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#15161F]" />
+    </span>
+    {valor && <button type="button" onClick={() => setVer((v) => !v)} aria-label={ver ? 'Ocultar senha' : 'Mostrar senha'} className="grid size-6 shrink-0 place-items-center text-[#444655]">{ver ? <IconOcultar className="size-6" /> : <IconVer className="size-6" />}</button>}
+  </label>
+}
+export const regrasSenha = [
+  { rotulo: '8 caracteres ou mais', ok: (s: string) => s.length >= 8 },
+  { rotulo: 'Letras maiúsculas e minúsculas', ok: (s: string) => /[a-z]/.test(s) && /[A-Z]/.test(s) },
+  { rotulo: 'Pelo menos um número', ok: (s: string) => /\d/.test(s) },
+  { rotulo: 'Não pode conter acentos', ok: (s: string) => s.length > 0 && !/[\u00C0-\u017F]/.test(s) },
+]
+/** "Sua senha deve conter": marcador (brightness_1) cinza; cada regra cumprida fica verde com check. */
+export function RegrasSenha({ senha }: { senha: string }) {
+  return <div className="flex flex-col gap-2 text-sm leading-5 tracking-[0.25px] text-[#15161F]">
+    <p>Sua senha deve conter</p>
+    <ul className="flex flex-col gap-2">{regrasSenha.map((r) => { const ok = r.ok(senha); return <li key={r.rotulo} className={cn('flex items-center gap-2', ok && 'text-[#27862C]')}>
+      {ok ? <IconOk className="size-[18px]" aria-label="cumprida" /> : <IconPonto className="size-[18px] text-[#8B8B97]" aria-hidden />}{r.rotulo}
+    </li> })}</ul>
   </div>
 }

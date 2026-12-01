@@ -39,8 +39,6 @@ export type DestinoEstudante = keyof typeof rotasEstudante
 
 // Telas ainda não prototipadas: título, quadro correspondente no Figma (↳ Estudante) e aba ativa da barra inferior.
 export const telasEmConstrucao: { id: DestinoEstudante; titulo: string; figma: string; aba?: string }[] = [
-  { id: 'perfilContato', titulo: 'Contato', figma: 'Perfil › Contato' },
-  { id: 'perfilSenha', titulo: 'Alterar senha', figma: 'Perfil › Alterar senha' },
   { id: 'perfilResponsaveis', titulo: 'Responsáveis', figma: 'Perfil › Especificações › Responsáveis' },
   { id: 'requerimentos', titulo: 'Requerimentos', figma: 'Requerimento - NOVO › Requerimento' },
   { id: 'certificados', titulo: 'Certificados', figma: 'Certificados › Certificado' },

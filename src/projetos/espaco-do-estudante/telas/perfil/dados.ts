@@ -17,3 +17,8 @@ export const endereco = [
   { rotulo: 'Número', valor: '456' },
 ]
 export const polo = { nome: 'Centro de Educação e Tecnologias Arivaldo Silveira Fontes', endereco: endereco.filter((c) => c.rotulo !== 'País') }
+// Contato (7005 / 7015): e-mails (o 1º é o preferencial) e telefones com o tipo
+export const contato = {
+  emails: ['exemplo.conta@gmail.com', 'conta.exemplo@hotmail.com', 'exemplo.exemplo@oul.com'],
+  telefones: [{ numero: '(48) 99799-8888', tipo: 'Celular' as const }, { numero: '(48) 77777-6666', tipo: 'Trabalho' as const }, { numero: '(48) 55555-4444', tipo: 'Residencial' as const }],
+}

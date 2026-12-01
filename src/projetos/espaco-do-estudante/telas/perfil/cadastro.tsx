@@ -1,26 +1,28 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { PageHeader, TelaMobile } from '@/components/wf'
 import { modoMobile } from '@/hooks/use-mobile'
 import { useScreenStatus } from '@/hooks/use-screen-status'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
 import { AvisoInfo } from '../../design-system/componentes/financeiro'
-import { CampoLeitura } from '../../design-system/componentes/perfil'
+import { BotaoAdicionar, CampoLeitura, CampoSenha, ListaEmails, ListaTelefones, RegrasSenha, regrasSenha, type TipoTelefone } from '../../design-system/componentes/perfil'
+import { BarraAcoes } from '../../design-system/componentes/desempenho-conteudo'
+import { DialogoConfirmacao } from '../../design-system/componentes/desempenho-regime'
 import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
 import { rotasEstudante } from '../rotas-estudante'
 import { comTransicao, useNavegarComTransicao } from '../transicao'
-import { dadosPessoais, endereco, polo } from './dados'
+import { contato, dadosPessoais, endereco, polo } from './dados'
 // Telas de cadastro do Perfil, somente leitura (decisão: sem o botão Salvar; a alteração é com a secretaria):
 //   Dados pessoais (6993) e Endereço (7029): campos Fill e o aviso da secretaria (Alert_Action #FFE8CD).
 //   Polo EaD (7052): nome do polo e o endereço; estado de preview "vazio" mostra "Nenhum Polo Ead cadastrado" (7080).
 // Topo branco com Voltar (sai pela direita para o Perfil), fundo branco.
-function TelaCadastro({ titulo, children }: { titulo: string; children: ReactNode }) {
+function TelaCadastro({ titulo, children, rodape }: { titulo: string; children: ReactNode; rodape?: ReactNode }) {
   const navigate = useNavigate()
   const navegar = useNavegarComTransicao()
   const voltar = () => (history.length > 1 ? comTransicao('sair', () => navigate(-1)) : navegar(rotasEstudante.perfil, 'sair'))
   return <>
     {!modoMobile && <PageHeader title={titulo} />}
-    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white">
+    <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-white" rodape={rodape}>
       <BarraTopoApp titulo={titulo} cor="branca" onVoltar={voltar} />
       <div className="flex flex-col gap-6 p-4">{children}</div>
     </TelaMobile>
@@ -51,5 +53,60 @@ export function PerfilPolo() {
           <section className="flex flex-col gap-4"><h2 className="text-base leading-6 !font-bold tracking-[0.5px] !text-[#15161F]">Polo EaD</h2><CampoLeitura valor={polo.nome} /></section>
           <section className="flex flex-col gap-4"><h2 className="text-base leading-6 !font-bold tracking-[0.5px] !text-[#15161F]">Endereço</h2><Campos lista={polo.endereco} /></section>
         </>}
+  </TelaCadastro>
+}
+
+/** Botão "Salvar" da barra ({local} Botton bar - salvar): desativado (#1A1B23 12%) até haver alteração. */
+function BotaoSalvar({ ativo, onClick }: { ativo: boolean; onClick: () => void }) {
+  return <BarraAcoes><button type="button" disabled={!ativo} onClick={onClick} className="h-10 rounded-full px-4 text-sm leading-5 font-medium tracking-[0.1px] transition-colors enabled:bg-[var(--edu-p-600)] enabled:text-white enabled:active:opacity-90 disabled:bg-[#1A1B23]/[0.12] disabled:text-[#15161F]">Salvar</button></BarraAcoes>
+}
+
+// Contato (7005 sem edição, padrão; estado de preview "edicao" = 7015): preferencial e tipo do telefone mudam nas duas;
+// com edição, "Adicionar e-mail" / "Adicionar telefone" acrescentam um campo vazio e os campos ficam editáveis.
+// "Salvar" fica ativo depois de alguma alteração e confirma "Contato atualizado".
+let contatoGuardado = { emails: [...contato.emails], preferencial: 0, telefones: contato.telefones.map((t) => ({ ...t })) as { numero: string; tipo: TipoTelefone }[] }
+export function PerfilContato() {
+  const edicao = useScreenStatus() === 'edicao'
+  const [dados, setDados] = useState(contatoGuardado)
+  const [alterado, setAlterado] = useState(false)
+  const [salvo, setSalvo] = useState(false)
+  const mudar = (d: typeof dados) => { setDados(d); setAlterado(true) }
+  const salvar = () => { contatoGuardado = { ...dados, emails: dados.emails.filter((e, i) => e.trim() || i === dados.preferencial), telefones: dados.telefones.filter((t) => t.numero.trim()) }; setDados(contatoGuardado); setAlterado(false); setSalvo(true) }
+  return <TelaCadastro titulo="Contato" rodape={<BotaoSalvar ativo={alterado} onClick={salvar} />}>
+    <section className="flex flex-col gap-4 pt-4">
+      <h2 className="text-base leading-6 !font-bold tracking-[0.5px] !text-[#15161F]">E-mail</h2>
+      <ListaEmails emails={dados.emails} preferencial={dados.preferencial} onPreferencial={(i) => mudar({ ...dados, preferencial: i })} onEditar={edicao ? (i, v) => mudar({ ...dados, emails: dados.emails.map((e, j) => (j === i ? v : e)) }) : undefined} />
+      {edicao && <BotaoAdicionar rotulo="Adicionar e-mail" onClick={() => mudar({ ...dados, emails: [...dados.emails, ''] })} />}
+    </section>
+    <section className="flex flex-col gap-4 pb-4">
+      <h2 className="text-base leading-6 !font-bold tracking-[0.5px] !text-[#15161F]">Telefone</h2>
+      <ListaTelefones telefones={dados.telefones} onTipo={(i, tipo) => mudar({ ...dados, telefones: dados.telefones.map((t, j) => (j === i ? { ...t, tipo } : t)) })} onEditar={edicao ? (i, v) => mudar({ ...dados, telefones: dados.telefones.map((t, j) => (j === i ? { ...t, numero: v } : t)) }) : undefined} />
+      {edicao && <BotaoAdicionar rotulo="Adicionar telefone" onClick={() => mudar({ ...dados, telefones: [...dados.telefones, { numero: '', tipo: 'Celular' }] })} />}
+    </section>
+    {!edicao && <AvisoInfo esquema="aviso" tituloRegular titulo="Para adicionar um contato, fale com a secretaria da sua unidade." />}
+    <DialogoConfirmacao aberto={salvo} onFechar={() => setSalvo(false)} titulo="Contato atualizado" />
+  </TelaCadastro>
+}
+
+// Alterar senha (7037): senha atual, nova e repetir; as regras ficam verdes quando cumpridas; "Salvar" ativa com a senha
+// atual preenchida, todas as regras cumpridas e a repetição igual; confirma "Senha alterada" e volta ao Perfil.
+export function PerfilSenha() {
+  const navegar = useNavegarComTransicao()
+  const [atual, setAtual] = useState('')
+  const [nova, setNova] = useState('')
+  const [repetir, setRepetir] = useState('')
+  const [salvo, setSalvo] = useState(false)
+  const valida = !!atual && regrasSenha.every((r) => r.ok(nova)) && nova === repetir
+  return <TelaCadastro titulo="Alterar senha" rodape={<BotaoSalvar ativo={valida} onClick={() => setSalvo(true)} />}>
+    <div className="flex flex-col gap-4">
+      <CampoSenha rotulo="Senha atual" valor={atual} onChange={setAtual} />
+      <CampoSenha rotulo="Nova senha" valor={nova} onChange={setNova} />
+      <div className="flex flex-col gap-1">
+        <CampoSenha rotulo="Repetir senha" valor={repetir} onChange={setRepetir} />
+        {repetir && repetir !== nova && <p className="px-4 text-xs leading-4 tracking-[0.4px] text-[#D41F1F]">As senhas não são iguais</p>}
+      </div>
+    </div>
+    <RegrasSenha senha={nova} />
+    <DialogoConfirmacao aberto={salvo} onFechar={() => { setSalvo(false); navegar(rotasEstudante.perfil, 'sair') }} titulo="Senha alterada" />
   </TelaCadastro>
 }
