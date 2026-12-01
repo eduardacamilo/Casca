@@ -13,7 +13,7 @@ import ThumbDownFilled from '~icons/material-symbols/thumb-down'
 //   BotaoPolegar    = Thumbs_Button: avaliação útil / não útil, botão de ícone 40px com contorno Outline Variant.
 //   FabFechar       = Small FAB_Button_Close: X de 30px em #F2F4F6 com área de toque de 46px, para fechar visualizações.
 
-export function BotaoLinkPerfil({ rotulo, descricao, icone, onClick, selecionado, selo, interruptor, className }: {
+export function BotaoLinkPerfil({ rotulo, descricao, icone, onClick, selecionado, selo, interruptor, semSeta, className }: {
   rotulo: string
   descricao?: string
   icone?: ReactNode
@@ -23,6 +23,8 @@ export function BotaoLinkPerfil({ rotulo, descricao, icone, onClick, selecionado
   selo?: ReactNode
   /** Estado Switch: um interruptor no lugar da seta. */
   interruptor?: { ligado: boolean; onChange: (ligado: boolean) => void }
+  /** Sem a seta no fim (ex.: Sair no Perfil). */
+  semSeta?: boolean
   className?: string
 }) {
   const conteudo = <>
@@ -32,7 +34,7 @@ export function BotaoLinkPerfil({ rotulo, descricao, icone, onClick, selecionado
       {descricao && <span className="block truncate text-xs leading-4 text-[#444655]">{descricao}</span>}
     </span>
     {selo}
-    {interruptor ? <Switch checked={interruptor.ligado} onCheckedChange={interruptor.onChange} aria-label={rotulo} /> : <ChevronRight className="size-6 shrink-0 text-[#ABAAB4]" aria-hidden />}
+    {interruptor ? <Switch checked={interruptor.ligado} onCheckedChange={interruptor.onChange} aria-label={rotulo} /> : semSeta ? null : <ChevronRight className="size-6 shrink-0 text-[#ABAAB4]" aria-hidden />}
   </>
   const classes = cn('flex w-full min-h-8 items-center gap-3 rounded-full p-0.5 transition-colors', selecionado && 'bg-[color-mix(in_srgb,var(--edu-p-600)_5%,transparent)]', className)
   if (interruptor) return <div className={classes}>{conteudo}</div>

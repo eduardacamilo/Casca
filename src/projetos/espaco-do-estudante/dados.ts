@@ -103,6 +103,17 @@ export const espacoDoEstudante: DadosProjeto = {
       ],
     },
     {
+      id: 'perfil',
+      title: 'Perfil do estudante',
+      description: 'Dados da conta, documentos e preferências (Figma ↳ Estudante › Perfil). Plano e fases: docs/plano-perfil.md. No perfil Responsável da casca aparecem Responsáveis e Aviso legal.',
+      profile: 'Estudante',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'Perfil', path: '/perfil', profile: 'Estudante', note: 'Avatar, matrículas com copiar e os grupos de links.', action: 'Copie uma matrícula e abra "Termos de uso".', result: 'O ícone vira um check; a folha de Termos de uso sobe com o texto completo.', availability: 'simulado' },
+        { title: 'Perfil do responsável', path: '/perfil', profile: 'Responsável', note: 'Menu com Responsáveis no lugar de Polo EaD e Aviso legal abaixo de Termos de uso.', action: 'Abra "Aviso legal".', result: 'Folha "Aviso Legal - Download de fotos".', availability: 'simulado' },
+      ],
+    },
+    {
       id: 'home-estudante-mobile',
       title: 'Home do Estudante',
       profile: 'Estudante',
