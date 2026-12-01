@@ -143,6 +143,7 @@ export const espacoDoEstudante: DadosProjeto = {
     query: [
       { entity: 'home do estudante', path: '/home-estudante-mobile', options: [{ value: 'com-notas', label: 'Com notas e destaques' }, { value: 'sem-notas', label: 'Estudante novo (sem notas, banner de curso)' }, { value: 'pos-teste', label: 'Depois do teste (oportunidades de aprendizado)' }] },
       { entity: 'notificações', path: '/notificacoes', options: [{ value: 'com-itens', label: 'Com notificações' }, { value: 'vazio', label: 'Sem notificações (estados vazios)' }] },
+      { entity: 'pendência de documentação', path: '/pendencia-documentacao', options: [{ value: 'com-pendencias', label: 'Com documentos' }, { value: 'vazio', label: 'Nenhum documento pendente' }] },
       { entity: 'contato', path: '/perfil/contato', options: [{ value: 'sem-edicao', label: 'Sem edição (fale com a secretaria)' }, { value: 'edicao', label: 'Com edição (adicionar e-mail e telefone)' }] },
       { entity: 'polo EaD', path: '/perfil/polo', options: [{ value: 'com-polo', label: 'Com polo cadastrado' }, { value: 'vazio', label: 'Nenhum polo cadastrado' }] },
       { entity: 'financeiro', path: '/financeiro', options: [{ value: 'com-cobrancas', label: 'Com cobranças' }, { value: 'vazio', label: 'Sem cobranças' }, { value: 'sem-contratos', label: 'Sem contrato vigente (sem rematrícula)' }] },

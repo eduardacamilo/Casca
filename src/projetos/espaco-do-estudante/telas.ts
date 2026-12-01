@@ -15,6 +15,7 @@ import DesempenhoNiveis from './telas/desempenho/competencia'
 import Financeiro from './telas/financeiro/financeiro'
 import FinanceiroContrato from './telas/financeiro/contrato'
 import Perfil from './telas/perfil/perfil'
+import PendenciaDocumentacao, { PendenciaCurso } from './telas/pendencias/pendencias'
 import { PerfilContato, PerfilDados, PerfilEndereco, PerfilPolo, PerfilResponsaveis, PerfilSenha } from './telas/perfil/cadastro'
 import { criarTelaEmConstrucao } from './telas/em-construcao'
 import { rotasEstudante, telasEmConstrucao } from './telas/rotas-estudante'
@@ -44,6 +45,8 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.perfilSenha, title: 'Perfil: alterar senha', group: 'Telas', icon: User, component: PerfilSenha, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.perfilResponsaveis, title: 'Perfil: responsáveis', group: 'Telas', icon: User, component: PerfilResponsaveis, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.perfilPolo, title: 'Perfil: polo EaD', group: 'Telas', icon: User, component: PerfilPolo, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.pendencias, title: 'Pendência de Documentação', group: 'Telas', icon: Smartphone, component: PendenciaDocumentacao, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.pendenciasCurso, title: 'Pendência de Documentação: curso', group: 'Telas', icon: Smartphone, component: PendenciaCurso, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.descubra, title: 'Descubra seu futuro', group: 'Telas', icon: Smartphone, component: DescubraSeuFuturo, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   // Destinos das interações do Figma ainda não prototipados (fora do menu; abertos pela navegação do app)
   ...telasEmConstrucao.map((t) => ({ path: rotasEstudante[t.id], title: t.titulo, group: 'Telas' as const, icon: Smartphone, component: criarTelaEmConstrucao(t), profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true })),

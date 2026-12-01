@@ -8,6 +8,7 @@ import { modoMobile } from '@/hooks/use-mobile'
 import { cn } from '@/lib/utils'
 import IconCampaign from '~icons/material-symbols/campaign'
 import IconReceipt from '~icons/material-symbols/receipt-long'
+import IconDocumento from '~icons/material-symbols/assignment-add'
 import { AbasPilula } from '../design-system/componentes/abas'
 import { IconeCabecalho } from '../design-system/componentes/cabecalhos'
 import { Ilustracao } from '../design-system/ilustracoes/ilustracao'
@@ -21,7 +22,12 @@ import { useNavegarComTransicao } from './transicao'
 // abas Pendências, Avisos e Notícias; aviso abre em folha, notícia abre em folha com imagem. Dados fictícios.
 // Estado de preview "vazio" (seletor da casca) mostra os estados vazios com as ilustrações do EducaUI.
 type Aba = 'pendencias' | 'avisos' | 'noticias'
-const pendencias = [{ id: 'p1', texto: 'Seu boleto está próximo do vencimento. Faça o pagamento para evitar encargos.', quando: 'Há 3 horas' }]
+// Pendências (6761 e Especificações 77569): documentação da matrícula (abre a Pendência de Documentação) e o boleto
+// (abre o Financeiro)
+const pendencias = [
+  { id: 'p0', texto: 'Regularize as pendências de documentação para sua matrícula', quando: 'Há 3 horas', destino: rotasEstudante.pendencias, documento: true },
+  { id: 'p1', texto: 'Seu boleto está próximo do vencimento. Faça o pagamento para evitar encargos.', quando: 'Há 3 horas', destino: rotasEstudante.financeiro, documento: false },
+]
 const avisosIniciais = [
   { id: 'a1', titulo: 'Biblioteca Blumenau - AVISO DE HORÁRIO PARA O DIA 03/01', quando: 'Há 3 horas', texto: 'A biblioteca funcionará das 8h às 12h no dia 03/01. Devoluções podem ser feitas na caixa de autoatendimento.', lido: false },
   { id: 'a2', titulo: 'Biblioteca Blumenau - AVISO DE HORÁRIO PARA O DIA 10/01', quando: '1 dia', texto: 'No dia 10/01 a biblioteca abre às 13h.', lido: true },
@@ -63,10 +69,10 @@ export default function NotificacoesEstudante() {
       ]} />
       {vazia && <EmptyState semBorda ilustracao={<Ilustracao nome={vazio[aba].ilustracao} tamanho={96} />} title={vazio[aba].texto} />}
 
-      {aba === 'pendencias' && <ul className="space-y-2 px-4">{listaPendencias.map((p) => <li key={p.id} className="flex gap-4 rounded-xl bg-[#F2F4F6] p-3">
-        <IconReceipt className="mt-1 size-6 shrink-0 text-primary" aria-hidden />
+      {aba === 'pendencias' && <ul className="space-y-2 px-4">{listaPendencias.map((p) => <li key={p.id}><button type="button" onClick={() => navegar(p.destino, 'entrar')} className="flex w-full gap-4 rounded-xl bg-[#F2F4F6] p-3 text-left transition-colors active:bg-[#E1E7F8]">
+        {p.documento ? <IconDocumento className="mt-1 size-6 shrink-0 text-primary" aria-hidden /> : <IconReceipt className="mt-1 size-6 shrink-0 text-primary" aria-hidden />}
         <span><span className="block text-sm leading-5 text-[#15161F]">{p.texto}</span><span className="mt-1 block text-xs leading-4 text-[#8B8B97]">{p.quando}</span></span>
-      </li>)}</ul>}
+      </button></li>)}</ul>}
 
       {aba === 'avisos' && listaAvisos.length > 0 && <>
         <button type="button" onClick={() => setAvisos((lista) => lista.map((a) => ({ ...a, lido: true })))} className="px-4 pb-3 text-sm leading-5 font-medium text-primary">Marcar como lidas</button>
