@@ -37,7 +37,7 @@ olho) e `FolhaHistoricoStatus` (detalhe do evento).
 
 1. **Lista e documentos do curso** (feita) (abas, cartões, vazio, cabeçalho do curso, lista de documentos) e as entradas
    (notificação e menu).
-2. **Detalhe do documento**: histórico de status (ver mais/menos, folhas do olho), envio (tipo, arquivos, enviar,
+2. **Detalhe do documento** (feita): histórico de status (ver mais/menos, folhas do olho), envio (tipo, arquivos, enviar,
    diálogo) e os estados pendente / reprovado / em análise / concluído; diálogo de reprovação.
 
 ## 5. Decisões

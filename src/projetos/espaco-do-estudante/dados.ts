@@ -128,6 +128,18 @@ export const espacoDoEstudante: DadosProjeto = {
       ],
     },
     {
+      id: 'pendencias',
+      title: 'Pendência de Documentação',
+      description: 'Envio dos documentos solicitados na matrícula (Figma ↳ Estudante › Pendência de Documentação - NOVO). Plano: docs/plano-pendencias.md.',
+      profile: 'Estudante',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'Notificação', path: '/notificacoes', profile: 'Estudante', note: 'Aba Pendências: "Regularize as pendências de documentação para sua matrícula".', action: 'Toque na pendência.', result: 'Abre a Pendência de Documentação.', availability: 'simulado' },
+        { title: 'Cursos e documentos', path: '/pendencia-documentacao', profile: 'Estudante', note: 'Abas Pendente, Em análise e Aprovada.', action: 'Abra o Técnico e o "Comprovante de identidade do aluno".', result: 'O alerta "Documento reprovado" aparece ao entrar.', availability: 'simulado' },
+        { title: 'Enviar documento', path: '/pendencia-documentacao/documento?curso=tecnico&doc=identidade-aluno', profile: 'Estudante', note: 'Escolha o tipo e anexe até 3 arquivos.', action: 'Toque em "Enviar documento".', result: '"Documento enviado"; o documento passa a Em análise.', availability: 'simulado' },
+      ],
+    },
+    {
       id: 'home-estudante-mobile',
       title: 'Home do Estudante',
       profile: 'Estudante',

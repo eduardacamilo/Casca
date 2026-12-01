@@ -49,7 +49,6 @@ export const telasEmConstrucao: { id: DestinoEstudante; titulo: string; figma: s
   { id: 'carteira', titulo: 'Carteira de transporte público', figma: 'Carteira de transporte púbico' },
   { id: 'identificacao', titulo: 'Identificação Estudantil', figma: 'Identificação estudantil' },
   { id: 'documentos', titulo: 'Documentos', figma: 'Documentos › [template] Documentos' },
-  { id: 'pendenciasDocumento', titulo: 'Documento pendente', figma: 'Pendência de Documentação - NOVO › Doc Pendente 2' },
   { id: 'pesquisas', titulo: 'Pesquisa de satisfação', figma: 'Pesquisas de satisfação › Pesquisas e Feedback' },
   { id: 'quadro', titulo: 'Quadro de horários', figma: 'Quadro de horários › Quadro de horarios' },
   { id: 'rematricula', titulo: 'Rematrícula', figma: 'Rematricula - NOVO › Rematricula em andamento' },
