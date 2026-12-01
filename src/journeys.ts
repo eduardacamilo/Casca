@@ -47,4 +47,5 @@ const jornadasCasca: Journey[] = [
     ],
   },
 ]
-export const journeys: Journey[] = [...(projetoAtivo.jornadas ?? []), ...jornadasCasca]
+// As jornadas de exemplo da casca usam os perfis de exemplo: saem junto com eles quando o projeto tem perfis próprios.
+export const journeys: Journey[] = [...(projetoAtivo.jornadas ?? []), ...(projetoAtivo.perfis?.length ? [] : jornadasCasca)]

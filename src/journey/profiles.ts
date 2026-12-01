@@ -23,7 +23,8 @@ const perfisCasca: ProfileDef[] = [
   { name: 'Administrador', grupo: 'Administrador', color: '#dc2626', user: { nome: 'Pessoa Administradora', email: 'admin@example.com' } },
 ]
 
-export const profiles: ProfileDef[] = [...perfisCasca, ...(projetoAtivo.perfis ?? [])]
+// Com um projeto que tem perfis próprios, os perfis de exemplo da casca (Geral, Exemplo A/B, Administrador) saem da lista.
+export const profiles: ProfileDef[] = projetoAtivo.perfis?.length ? projetoAtivo.perfis : perfisCasca
 export const grupos: Grupo[] = [...new Set(profiles.map((p) => p.grupo).filter((g): g is Grupo => !!g && g !== 'Geral'))]
 export const profileOf = (name: string): ProfileDef => profiles.find((p) => p.name === name) ?? { name, color: '#737373' }
 export const grupoDe = (name: string): Grupo | undefined => profileOf(name).grupo
