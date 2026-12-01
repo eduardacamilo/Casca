@@ -175,6 +175,18 @@ export const espacoDoEstudante: DadosProjeto = {
       ],
     },
     {
+      id: 'carteira-transporte',
+      title: 'Carteira de transporte público',
+      description: 'Consentimento para compartilhar os dados com a empresa de transporte (Figma ↳ Estudante › Carteira de transporte púbico). Plano: docs/plano-carteira-transporte.md.',
+      profile: 'Estudante',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'Compartilhar', path: '/carteira-transporte', profile: 'Estudante', note: 'Auto Viação Chapecó ainda não recebeu os dados.', action: 'Toque em "Compartilhar".', result: 'Abre o termo de aceite.', availability: 'simulado' },
+        { title: 'Assinar o termo', path: '/carteira-transporte/termo', profile: 'Estudante', note: 'Termo com rolagem, setas de página, baixar e Assinar.', action: 'Toque em Assinar e em "Assinar eletronicamente".', result: '"Termo assinado com sucesso!"; o OK volta à carteira já compartilhada.', availability: 'simulado' },
+        { title: 'Compartilhado', path: '/carteira-transporte', profile: 'Estudante', note: 'Não compartilhar, termo e histórico.', action: 'Abra o histórico e depois toque em "Não compartilhar".', result: 'O histórico mostra o novo "Aceito"; remover volta ao início com "Compartilhamento removido".', availability: 'simulado' },
+      ],
+    },
+    {
       id: 'home-estudante-mobile',
       title: 'Home do Estudante',
       profile: 'Estudante',
@@ -191,6 +203,7 @@ export const espacoDoEstudante: DadosProjeto = {
       { entity: 'home do estudante', path: '/home-estudante-mobile', options: [{ value: 'com-notas', label: 'Com notas e destaques' }, { value: 'sem-notas', label: 'Estudante novo (sem notas, banner de curso)' }, { value: 'pos-teste', label: 'Depois do teste (oportunidades de aprendizado)' }] },
       { entity: 'notificações', path: '/notificacoes', options: [{ value: 'com-itens', label: 'Com notificações' }, { value: 'vazio', label: 'Sem notificações (estados vazios)' }] },
       { entity: 'pendência de documentação', path: '/pendencia-documentacao', options: [{ value: 'com-pendencias', label: 'Com documentos' }, { value: 'vazio', label: 'Nenhum documento pendente' }] },
+      { entity: 'carteira de transporte', path: '/carteira-transporte', options: [{ value: 'nao-compartilhado', label: 'Não compartilhado' }, { value: 'compartilhado', label: 'Compartilhado' }, { value: 'vazio', label: 'Nenhuma empresa de transporte' }] },
       { entity: 'assinatura de documentos', path: '/assinatura-documentos', options: [{ value: 'aguardando', label: 'Antes de assinar' }, { value: 'assinado', label: 'Depois de assinar' }, { value: 'vazio', label: 'Nenhum documento disponível' }] },
       { entity: 'certificados', path: '/certificados', options: [{ value: 'com-certificados', label: 'Com certificados' }, { value: 'vazio', label: 'Nenhum certificado' }] },
       { entity: 'documentos', path: '/documentos', options: [{ value: 'com-documentos', label: 'Com documentos' }, { value: 'vazio', label: 'Nenhum documento disponível' }] },

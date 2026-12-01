@@ -98,7 +98,7 @@ export function BarraDocumento({ onPagina = (d) => irParaPagina(d), onBaixar, on
 
 // ── Diálogos (Modal - confirmar assinatura 13357, Baixando documento 13370, Arquivo baixado! 13374) ──
 // Caixa centralizada: branca, raio 12, padding 24, gap 24, 328px; título 22/28 Bold.
-function Dialogo({ aberto, onFechar, titulo, centro, children }: { aberto: boolean; onFechar: () => void; titulo: string; centro?: boolean; children?: ReactNode }) {
+export function DialogoCentral({ aberto, onFechar, titulo, centro, children }: { aberto: boolean; onFechar: () => void; titulo: string; centro?: boolean; children?: ReactNode }) {
   const caixa = useRef<HTMLDivElement>(null)
   return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
     <DialogPrimitive.Portal>
@@ -114,28 +114,29 @@ function Dialogo({ aberto, onFechar, titulo, centro, children }: { aberto: boole
 
 /** "Assinar documento": pergunta, Assinar (cheio) e Cancelar (contorno, texto #D41F1F), 8px entre os botões. */
 export function DialogoAssinar({ aberto, onFechar, onAssinar }: { aberto: boolean; onFechar: () => void; onAssinar: () => void }) {
-  return <Dialogo aberto={aberto} onFechar={onFechar} titulo="Assinar documento">
+  return <DialogoCentral aberto={aberto} onFechar={onFechar} titulo="Assinar documento">
     <DialogPrimitive.Description className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">Você confirma a assinatura do documento eletronicamente?</DialogPrimitive.Description>
     <div className="flex flex-col gap-2">
       <BotaoCheio className="w-full" onClick={onAssinar}>Assinar</BotaoCheio>
       <BotaoContorno className="w-full !text-[#D41F1F]" onClick={onFechar}>Cancelar</BotaoContorno>
     </div>
-  </Dialogo>
+  </DialogoCentral>
 }
 
 /** Confirmação de sucesso no modelo do "Arquivo baixado!" (13374): Feedback_Positive 72px e o título 22/28 Bold,
  *  sem botão; fecha ao tocar fora ou sozinho após 2,5 s. Usado no "Documento assinado!" (não existe no Figma; pedido
  *  da usuária para confirmar a assinatura). */
-export function DialogoSucesso({ aberto, onFechar, titulo }: { aberto: boolean; onFechar: () => void; titulo: string }) {
+export function DialogoSucesso({ aberto, onFechar, titulo, botaoOk }: { aberto: boolean; onFechar: () => void; titulo: string; /** Com botão OK (Carteira de transporte, 13437): não fecha sozinho. */ botaoOk?: boolean }) {
   useEffect(() => {
-    if (!aberto) return
+    if (!aberto || botaoOk) return
     const id = setTimeout(onFechar, 2500)
     return () => clearTimeout(id)
   }, [aberto]) // eslint-disable-line react-hooks/exhaustive-deps
-  return <Dialogo aberto={aberto} onFechar={onFechar} titulo={titulo} centro>
+  return <DialogoCentral aberto={aberto} onFechar={onFechar} titulo={titulo} centro>
     <Ilustracao nome="feedback-positivo" tamanho={72} />
     <DialogPrimitive.Title className="w-full text-[22px] leading-7 !font-bold !text-[#15161F]">{titulo}</DialogPrimitive.Title>
-  </Dialogo>
+    {botaoOk && <BotaoContorno className="w-full" onClick={onFechar}>OK</BotaoContorno>}
+  </DialogoCentral>
 }
 
 /** Loader (4 variantes trocando a cada 0,3 s: 20%, 45%, 75%, 100%) e, ao terminar, "Arquivo baixado!" com o
@@ -155,7 +156,7 @@ export function DialogoBaixar({ aberto, onFechar, onConcluir }: { aberto: boolea
   }, [aberto]) // eslint-disable-line react-hooks/exhaustive-deps
   const pronto = passo >= passos.length
   const pct = passos[Math.min(passo, passos.length - 1)]
-  return <Dialogo aberto={aberto} onFechar={onFechar} titulo={pronto ? 'Arquivo baixado!' : 'Baixando documento'} centro>
+  return <DialogoCentral aberto={aberto} onFechar={onFechar} titulo={pronto ? 'Arquivo baixado!' : 'Baixando documento'} centro>
     {pronto
       ? <><Ilustracao nome="feedback-positivo" tamanho={72} /><DialogPrimitive.Title className="w-full text-[22px] leading-7 !font-bold !text-[#15161F]">Arquivo baixado!</DialogPrimitive.Title></>
       : <><DialogPrimitive.Title className="w-full text-[22px] leading-7 !font-bold !text-[#15161F]">Baixando documento</DialogPrimitive.Title>
@@ -163,5 +164,5 @@ export function DialogoBaixar({ aberto, onFechar, onConcluir }: { aberto: boolea
           <span className="h-1 flex-1 overflow-hidden rounded-3xl bg-[#D9DBDC]"><span className="block h-full rounded-3xl bg-[var(--edu-p-600)] transition-[width] duration-300" style={{ width: `${pct}%` }} /></span>
           <span className="w-[33px] text-center text-xs leading-4 text-[#FF7352]">{pct}%</span>
         </div></>}
-  </Dialogo>
+  </DialogoCentral>
 }

@@ -20,6 +20,7 @@ import PendenciaDocumento from './telas/pendencias/documento'
 import Documentos, { DocumentosPasta } from './telas/documentos/documentos'
 import Certificados from './telas/certificados/certificados'
 import AssinaturaDocumentos, { AssinaturaDocumento } from './telas/assinaturas/assinaturas'
+import CarteiraTransporte, { CarteiraTermo } from './telas/carteira-transporte/carteira-transporte'
 import { PerfilContato, PerfilDados, PerfilEndereco, PerfilPolo, PerfilResponsaveis, PerfilSenha } from './telas/perfil/cadastro'
 import { criarTelaEmConstrucao } from './telas/em-construcao'
 import { rotasEstudante, telasEmConstrucao } from './telas/rotas-estudante'
@@ -57,6 +58,8 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.certificados, title: 'Certificados', group: 'Telas', icon: Smartphone, component: Certificados, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.assinaturas, title: 'Assinatura de documentos', group: 'Telas', icon: Smartphone, component: AssinaturaDocumentos, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.assinaturasDocumento, title: 'Assinatura de documentos: documento', group: 'Telas', icon: Smartphone, component: AssinaturaDocumento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.carteira, title: 'Carteira de transporte público', group: 'Telas', icon: Smartphone, component: CarteiraTransporte, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.carteiraTermo, title: 'Carteira de transporte: termo de aceite', group: 'Telas', icon: Smartphone, component: CarteiraTermo, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.descubra, title: 'Descubra seu futuro', group: 'Telas', icon: Smartphone, component: DescubraSeuFuturo, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   // Destinos das interações do Figma ainda não prototipados (fora do menu; abertos pela navegação do app)
   ...telasEmConstrucao.map((t) => ({ path: rotasEstudante[t.id], title: t.titulo, group: 'Telas' as const, icon: Smartphone, component: criarTelaEmConstrucao(t), profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true })),

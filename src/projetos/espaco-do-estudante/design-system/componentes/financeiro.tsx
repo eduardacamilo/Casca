@@ -120,7 +120,7 @@ export function DialogoQrCode({ aberto, onFechar, imagem, codigo }: { aberto: bo
   const compartilhar = () => { if (navigator.share) navigator.share({ title: 'Código de pagamento', text: codigo }).catch(() => undefined); else copiar() }
   return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Backdrop data-slot="dialogo-qr-overlay" className="fixed inset-0 z-50 bg-black/50 duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
+      <DialogPrimitive.Backdrop data-slot="dialogo-qr-overlay" className="fixed inset-0 z-50 bg-[rgba(0,0,0,0.5)] duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
       <DialogPrimitive.Popup ref={caixa} tabIndex={-1} initialFocus={caixa} data-slot="dialogo-qr"
         className="fixed top-1/2 left-1/2 z-50 flex w-[328px] max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-6 rounded-[18px] bg-white p-6 text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
         <FabFechar className="absolute top-0 right-0.5" onClick={onFechar} />
@@ -249,7 +249,7 @@ export function DialogoExcluirCartao({ cartao, onFechar, onExcluir }: { cartao?:
   if (cartao && cartao !== ultimo) setUltimo(cartao)
   return <DialogPrimitive.Root open={!!cartao} onOpenChange={(v) => !v && onFechar()}>
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Backdrop data-slot="dialogo-excluir-cartao-overlay" className="fixed inset-0 z-50 bg-black/50 duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
+      <DialogPrimitive.Backdrop data-slot="dialogo-excluir-cartao-overlay" className="fixed inset-0 z-50 bg-[rgba(0,0,0,0.5)] duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
       <DialogPrimitive.Popup ref={caixa} tabIndex={-1} initialFocus={caixa} data-slot="dialogo-excluir-cartao"
         className="fixed top-1/2 left-1/2 z-50 flex w-[328px] max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col gap-6 rounded-[18px] bg-white p-6 text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
         <DialogPrimitive.Title className="text-[22px] leading-7 !font-bold !text-[#15161F]">Você está preste a excluir um cartão</DialogPrimitive.Title>
@@ -292,7 +292,7 @@ export function DialogoAviso({ aberto, onFechar, titulo, texto }: { aberto: bool
   const caixa = useRef<HTMLDivElement>(null)
   return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Backdrop data-slot="dialogo-aviso-overlay" className="fixed inset-0 z-50 bg-black/50 duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
+      <DialogPrimitive.Backdrop data-slot="dialogo-aviso-overlay" className="fixed inset-0 z-50 bg-[rgba(0,0,0,0.5)] duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
       <DialogPrimitive.Popup ref={caixa} tabIndex={-1} initialFocus={caixa} data-slot="dialogo-aviso"
         className="fixed top-1/2 left-1/2 z-50 flex w-[328px] max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-4 rounded-xl bg-white p-6 text-center text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
         <IconInfo className="size-[72px] text-[#107CD1]" aria-hidden />

@@ -27,7 +27,7 @@ export function FolhaModal({ aberto, onFechar, titulo, rotulo, divisoria, semFec
   const folha = useRef<HTMLDivElement>(null)
   return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Backdrop data-slot="folha-modal-overlay" className="fixed inset-0 z-50 bg-black/50 duration-300 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
+      <DialogPrimitive.Backdrop data-slot="folha-modal-overlay" className="fixed inset-0 z-50 bg-[rgba(0,0,0,0.5)] duration-300 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
       <DialogPrimitive.Popup ref={folha} tabIndex={-1} initialFocus={folha} data-slot="folha-modal"
         className={cn('fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[calc(100dvh-var(--safe-top,0px)-8px)] w-full max-w-[480px] flex-col overflow-hidden rounded-t-[28px] bg-white pb-[var(--safe-bottom,0px)] text-[#15161F] outline-none duration-300 ease-in data-open:animate-in data-open:slide-in-from-bottom data-closed:animate-out data-closed:slide-out-to-bottom', className)}>
         {titulo

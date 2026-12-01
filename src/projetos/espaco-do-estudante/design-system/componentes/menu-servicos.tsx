@@ -38,7 +38,7 @@ export function MenuServicos({ aberto, onFechar, servicos, emAlta = [], onSeleci
   const cancelar = () => { setBusca(''); setAtiva(false); campo.current?.blur() }
   return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Backdrop data-slot="menu-servicos-overlay" className="fixed inset-0 z-50 bg-black/50 duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
+      <DialogPrimitive.Backdrop data-slot="menu-servicos-overlay" className="fixed inset-0 z-50 bg-[rgba(0,0,0,0.5)] duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
       <DialogPrimitive.Popup ref={cartao} tabIndex={-1} data-slot="menu-servicos" initialFocus={buscaAtivaInicial ? campo : cartao}
         className="fixed top-1/2 left-1/2 z-50 flex h-[619px] max-h-[calc(100%-32px)] w-[328px] max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl bg-white text-[#15161F] shadow-[0_12px_16px_6px_rgb(0_0_0/0.1)] duration-150 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
         <DialogPrimitive.Title className="sr-only">Mais opções</DialogPrimitive.Title>

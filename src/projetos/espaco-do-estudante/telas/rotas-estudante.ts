@@ -28,6 +28,7 @@ export const rotasEstudante = {
   assinaturas: '/assinatura-documentos',
   assinaturasDocumento: '/assinatura-documentos/documento',
   carteira: '/carteira-transporte',
+  carteiraTermo: '/carteira-transporte/termo',
   identificacao: '/identificacao-estudantil',
   documentos: '/documentos',
   documentosPasta: '/documentos/pasta',
@@ -46,7 +47,6 @@ export type DestinoEstudante = keyof typeof rotasEstudante
 // Telas ainda não prototipadas: título, quadro correspondente no Figma (↳ Estudante) e aba ativa da barra inferior.
 export const telasEmConstrucao: { id: DestinoEstudante; titulo: string; figma: string; aba?: string }[] = [
   { id: 'requerimentos', titulo: 'Requerimentos', figma: 'Requerimento - NOVO › Requerimento' },
-  { id: 'carteira', titulo: 'Carteira de transporte público', figma: 'Carteira de transporte púbico' },
   { id: 'identificacao', titulo: 'Identificação Estudantil', figma: 'Identificação estudantil' },
   { id: 'pesquisas', titulo: 'Pesquisa de satisfação', figma: 'Pesquisas de satisfação › Pesquisas e Feedback' },
   { id: 'quadro', titulo: 'Quadro de horários', figma: 'Quadro de horários › Quadro de horarios' },

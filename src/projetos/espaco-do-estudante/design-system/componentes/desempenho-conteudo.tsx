@@ -215,7 +215,7 @@ export function SeletorMes({ aberto, onFechar, mes, ano, onConfirmar }: { aberto
   const caixa = useRef<HTMLDivElement>(null)
   return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Backdrop data-slot="seletor-mes-overlay" className="fixed inset-0 z-50 bg-black/50 duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
+      <DialogPrimitive.Backdrop data-slot="seletor-mes-overlay" className="fixed inset-0 z-50 bg-[rgba(0,0,0,0.5)] duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
       <DialogPrimitive.Popup ref={caixa} tabIndex={-1} initialFocus={caixa} data-slot="seletor-mes" className="fixed top-1/2 left-1/2 z-50 w-[328px] max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl bg-white text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0">
         <div className="flex items-end gap-2 border-b border-[#E1E7F8] pt-4 pr-3 pb-3 pl-6">
           <div className="flex min-w-0 flex-1 flex-col gap-9"><DialogPrimitive.Title className="text-sm leading-4 !font-medium !text-[#444655]">Selecionar mês</DialogPrimitive.Title><p className="text-[32px] leading-10">{a}</p></div>
