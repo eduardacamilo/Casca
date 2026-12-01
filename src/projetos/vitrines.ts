@@ -14,6 +14,7 @@ import { VitrineDesempenho } from './espaco-do-estudante/design-system/component
 import { VitrineFinanceiro } from './espaco-do-estudante/design-system/componentes/vitrine-financeiro'
 import { VitrinePerfil } from './espaco-do-estudante/design-system/componentes/vitrine-perfil'
 import { VitrinePendencias } from './espaco-do-estudante/design-system/componentes/vitrine-pendencias'
+import { VitrineDocumentos } from './espaco-do-estudante/design-system/componentes/vitrine-documentos'
 
 export type SecaoVitrine = { id: string; titulo: string; nota?: string; Componente: ComponentType }
 
@@ -37,6 +38,7 @@ export const secoesVitrinePorProjeto: Record<string, SecaoVitrine[]> = {
     { id: 'financeiro-educaui', titulo: 'Financeiro', nota: 'Figma ↳ Estudante › Financeiro - NOVO: Card_Payment_Finance, Resumo, Alert_Action, Checkboxes, Tooltip', Componente: VitrineFinanceiro },
     { id: 'perfil-educaui', titulo: 'Perfil', nota: 'Figma ↳ Estudante › Perfil: cabeçalho, Container_Curso_Matricula, Button_Link_Profile, Switch, Modal sheet termos de uso', Componente: VitrinePerfil },
     { id: 'pendencias-educaui', titulo: 'Pendência de Documentação', nota: 'Figma ↳ Estudante › Pendência de Documentação - NOVO: Header_Destaque_Tela, Card_Course_Type_Status, List_UC_Item_Info', Componente: VitrinePendencias },
+    { id: 'documentos-educaui', titulo: 'Documentos', nota: 'Figma ↳ Estudante › Documentos: Card_File_Folder (Vertical Folder, File Container)', Componente: VitrineDocumentos },
     { id: 'carrossel-educaui', titulo: 'Carrossel', nota: 'Figma: Carousel e Dots_Slide', Componente: VitrineCarrossel },
     { id: 'horario-educaui', titulo: 'Seletor de horário', nota: 'Figma: Time pickers → Keyboard picker', Componente: VitrineHorario },
     { id: 'ilustracoes-educaui', titulo: 'Ilustrações', nota: 'Figma: Ilustrações → estados vazios, confirmação, feedback e apoio', Componente: VitrineIlustracoes },

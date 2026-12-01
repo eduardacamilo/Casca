@@ -140,6 +140,18 @@ export const espacoDoEstudante: DadosProjeto = {
       ],
     },
     {
+      id: 'documentos',
+      title: 'Documentos',
+      description: 'Documentos disponibilizados pela instituição (Figma ↳ Estudante › Documentos). Plano: docs/plano-documentos.md.',
+      profile: 'Estudante',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'Menu Mais opções', path: '/home-estudante-mobile', profile: 'Estudante', note: 'Item "Documentos" do menu Mais opções.', action: 'Toque em "Documentos".', result: 'Abre a lista de pastas.', availability: 'simulado' },
+        { title: 'Pastas', path: '/documentos', profile: 'Estudante', note: 'Manual do Estudante e Calendário Acadêmico.', action: 'Toque numa pasta.', result: 'Abre os arquivos da pasta (entra pela direita).', availability: 'simulado' },
+        { title: 'Arquivos da pasta', path: '/documentos/pasta?pasta=manual', profile: 'Estudante', note: 'Cartão do arquivo com data e tamanho.', action: 'Toque no arquivo e depois em baixar.', result: 'Abre o visualizador em tela cheia; baixar salva a imagem do documento.', availability: 'simulado' },
+      ],
+    },
+    {
       id: 'home-estudante-mobile',
       title: 'Home do Estudante',
       profile: 'Estudante',
@@ -156,6 +168,7 @@ export const espacoDoEstudante: DadosProjeto = {
       { entity: 'home do estudante', path: '/home-estudante-mobile', options: [{ value: 'com-notas', label: 'Com notas e destaques' }, { value: 'sem-notas', label: 'Estudante novo (sem notas, banner de curso)' }, { value: 'pos-teste', label: 'Depois do teste (oportunidades de aprendizado)' }] },
       { entity: 'notificações', path: '/notificacoes', options: [{ value: 'com-itens', label: 'Com notificações' }, { value: 'vazio', label: 'Sem notificações (estados vazios)' }] },
       { entity: 'pendência de documentação', path: '/pendencia-documentacao', options: [{ value: 'com-pendencias', label: 'Com documentos' }, { value: 'vazio', label: 'Nenhum documento pendente' }] },
+      { entity: 'documentos', path: '/documentos', options: [{ value: 'com-documentos', label: 'Com documentos' }, { value: 'vazio', label: 'Nenhum documento disponível' }] },
       { entity: 'contato', path: '/perfil/contato', options: [{ value: 'sem-edicao', label: 'Sem edição (fale com a secretaria)' }, { value: 'edicao', label: 'Com edição (adicionar e-mail e telefone)' }] },
       { entity: 'polo EaD', path: '/perfil/polo', options: [{ value: 'com-polo', label: 'Com polo cadastrado' }, { value: 'vazio', label: 'Nenhum polo cadastrado' }] },
       { entity: 'financeiro', path: '/financeiro', options: [{ value: 'com-cobrancas', label: 'Com cobranças' }, { value: 'vazio', label: 'Sem cobranças' }, { value: 'sem-contratos', label: 'Sem contrato vigente (sem rematrícula)' }] },
