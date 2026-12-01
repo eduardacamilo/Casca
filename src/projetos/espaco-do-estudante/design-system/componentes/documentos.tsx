@@ -52,8 +52,9 @@ export function VisualizadorArquivo({ arquivo, onFechar }: { arquivo?: ArquivoVi
       {/* No celular da casca, as posições do Figma contam a partir de baixo da barra de status (--safe-top). */}
       <DialogPrimitive.Popup ref={caixa} tabIndex={-1} initialFocus={caixa} data-slot="visualizador-arquivo" className="fixed inset-x-0 top-[var(--safe-top,0px)] bottom-0 z-50 text-white outline-none">
         {ultimo && <>
-          <FabFechar className="absolute top-0 right-0.5" onClick={onFechar} />
-          <div className="absolute inset-x-0 top-0 flex items-center justify-end gap-2 px-4 pt-16">
+          <FabFechar className="absolute top-0 right-0.5 z-10" onClick={onFechar} />
+          {/* a linha começa a 64px do topo (e não com padding a partir do 0) para não cobrir o botão fechar */}
+          <div className="absolute inset-x-0 top-16 flex items-center justify-end gap-2 px-4">
             <DialogPrimitive.Title className="min-w-0 flex-1 text-base leading-6 !font-normal tracking-[0.5px] !text-white">{ultimo.titulo}</DialogPrimitive.Title>
             <button type="button" onClick={baixar} aria-label={`Baixar ${ultimo.titulo}`} title="Baixar" className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-[var(--edu-p-600)] active:bg-[#EDEFF1]"><IconBaixar className="size-6" aria-hidden /></button>
           </div>
