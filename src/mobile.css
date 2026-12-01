@@ -14,7 +14,9 @@ html.ds-mobile :is(button, a[href], [role="button"], [role="tab"], [role="menuit
 html.ds-mobile :is(button, a[href], [role="button"], [role="tab"], [role="menuitem"], [role="option"]):not(:disabled):not([aria-disabled="true"]):not([data-disabled]) { transition-property: transform, translate, scale, background-color, color, border-color, box-shadow, opacity; transition-duration: 150ms; }
 html.ds-mobile :is(button, a[href], [role="button"], [role="tab"], [role="menuitem"], [role="option"]):not(:disabled):not([aria-disabled="true"]):not([data-disabled]):active { transform: scale(0.95); }
 /* Barra de status e indicador de início (cor conforme o fundo da tela) */
-html.ds-mobile [data-mobile-status-bar] { color: #000000; background-color: var(--cor-barra-status, var(--background)); transition: color 150ms, background-color 150ms; }
+/* box-shadow de 2px embaixo, na mesma cor: cobre a emenda com o fundo da tela quando o aparelho é desenhado em escala
+   (o quadro do celular reduzido deixa a borda em meio pixel e aparecia uma linha clara entre a barra e o topo da tela). */
+html.ds-mobile [data-mobile-status-bar] { color: #000000; background-color: var(--cor-barra-status, var(--background)); box-shadow: 0 2px 0 var(--cor-barra-status, var(--background)); transition: color 150ms, background-color 150ms, box-shadow 150ms; }
 html.ds-mobile[data-barra-status="clara"] [data-mobile-status-bar] { color: #FFFFFF; }
 html.ds-mobile [data-mobile-home-indicator] > span { background-color: rgb(21 22 31 / 0.85); }
 html.ds-mobile.dark [data-mobile-home-indicator] > span { background-color: rgb(248 250 252 / 0.85); }
