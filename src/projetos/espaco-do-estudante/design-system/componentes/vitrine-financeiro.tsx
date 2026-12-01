@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { Bloco } from '@/pages/vitrine-ui'
 import { Button } from '@/components/ui/button'
 import imagemQr from '../ilustracoes/img/financeiro/qr-code.png'
-import { AvisoInfo, CaixaSelecao, CartaoCobranca, DialogoQrCode, FolhaCartaoVinculado, LinhaCartao, ResumoCobrancas, type Cobranca } from './financeiro'
+import { AvisoInfo, CaixaSelecao, CartaoCobranca, DialogoExcluirCartao, DialogoQrCode, FolhaCartaoVinculado, FolhaNovoCartao, GrupoCartoes, LinhaCartao, ResumoCobrancas, type CartaoSalvo, type Cobranca } from './financeiro'
+import { Marca } from '../marca/marca'
 // Seção da vitrine: componentes do Financeiro (registrada em src/projetos/vitrines.ts).
 const exemplo: Cobranca = { id: 'v1', situacao: 'Aguardando', parcela: '2/5', linha: '894946189498465156489166548964631668', vencimento: '30/10/2024', valor: 'R$ 333,00', via: 'Cartão de Credito', curso: 'Técnico em Desenvolvimento de Sistemas - T TDES 2024/1 M1 - Presencial - Luis Fernando Schwartz', acoes: ['cartao', 'qrcode', 'boleto'] }
 export function VitrineFinanceiro() {
@@ -10,6 +11,8 @@ export function VitrineFinanceiro() {
   const [sel, setSel] = useState(false)
   const [qr, setQr] = useState(false)
   const [cartao, setCartao] = useState(false)
+  const [novo, setNovo] = useState(false)
+  const [excluir, setExcluir] = useState<CartaoSalvo | undefined>()
   return <div className="flex flex-col gap-6">
     <Bloco titulo="CartaoCobranca (Card_Payment_Finance)" nota="seleção, situação, parcela, linha digitável com copiar, (i) com a dica do curso, vencimento, valor, forma de pagamento e ações">
       <div className="w-[360px] space-y-3 rounded-xl bg-[#F2F4F6] p-4">
@@ -31,6 +34,13 @@ export function VitrineFinanceiro() {
       </div>
       <DialogoQrCode aberto={qr} onFechar={() => setQr(false)} imagem={imagemQr} codigo="894946189498465156489166548964631668" />
       <FolhaCartaoVinculado aberto={cartao} onFechar={() => setCartao(false)} vencimento="30/10/2024" parcela="R$ 333,00" cartao={{ apelido: 'Cartão pessoal', final: '123' }} />
+    </Bloco>
+    <Bloco titulo="GrupoCartoes, FolhaNovoCartao e DialogoExcluirCartao" nota="List_Card_SENAI_SESI (44863), ModalSheet - Credit_Card (44992, Escanear simula a leitura) e Modal - excluir cartão (44995)">
+      <div className="w-[360px] space-y-3 rounded-xl bg-[#F2F4F6] p-4">
+        <GrupoCartoes instituicao="SENAI" logo={<Marca nome="senai" altura={22} />} cartoes={[{ id: 'a', apelido: 'Cartão pessoal', final: '1234' }, { id: 'b', apelido: 'Cartão da empresa', final: '5678' }]} onExcluir={setExcluir} onNovo={() => setNovo(true)} />
+      </div>
+      <FolhaNovoCartao aberto={novo} onFechar={() => setNovo(false)} onSalvar={() => setNovo(false)} />
+      <DialogoExcluirCartao cartao={excluir} onFechar={() => setExcluir(undefined)} onExcluir={() => setExcluir(undefined)} />
     </Bloco>
   </div>
 }

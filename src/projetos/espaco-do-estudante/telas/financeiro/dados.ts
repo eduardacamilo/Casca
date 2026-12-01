@@ -1,4 +1,4 @@
-import type { Cobranca, SituacaoCobranca } from '../../design-system/componentes/financeiro'
+import type { CartaoSalvo, Cobranca, SituacaoCobranca } from '../../design-system/componentes/financeiro'
 // Dados fictícios do Financeiro (Figma ↳ Estudante › Financeiro - NOVO, nó 96862:44806). As 4 primeiras cobranças são
 // as do quadro "Financeiro" (44807); as vencidas de 06/09 e 02/09 completam o "Filtro aplicado" (44839) e as pagas
 // fecham o Resumo (10 pagos, 03 vencidos, 02 a vencer — "A vencer" soma as aguardando).
@@ -53,3 +53,8 @@ export const resumo = (lista: CobrancaFin[]) => ({
   vencidos: lista.filter((c) => c.situacao === 'Vencida').length,
   aVencer: lista.filter((c) => c.situacao === 'A vencer' || c.situacao === 'Aguardando').length,
 })
+// Meus cartões (Gestão de Cartões 44863): cartões salvos em serviços do SENAI e do SESI ({apelido} e 1234 no Figma)
+export const cartoesIniciais: { senai: CartaoSalvo[]; sesi: CartaoSalvo[] } = {
+  senai: [{ id: 's1', apelido: 'Cartão pessoal', final: '1234' }, { id: 's2', apelido: 'Cartão da empresa', final: '5678' }, { id: 's3', apelido: 'Cartão do responsável', final: '9012' }],
+  sesi: [{ id: 'e1', apelido: 'Cartão pessoal', final: '1234' }, { id: 'e2', apelido: 'Cartão da mãe', final: '3456' }, { id: 'e3', apelido: 'Cartão reserva', final: '7890' }],
+}

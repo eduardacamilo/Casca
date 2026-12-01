@@ -9,7 +9,8 @@ import { AbasPilula } from '../../design-system/componentes/abas'
 import { ChipFiltro } from '../../design-system/componentes/chips'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
 import { BarraAcoes, BotaoCheio, CampoSelecao, VisualizadorBoletim } from '../../design-system/componentes/desempenho-conteudo'
-import { AvisoInfo, CaixaSelecao, CartaoCobranca, DialogoQrCode, FolhaCartaoVinculado, ResumoCobrancas, type AcaoCobranca } from '../../design-system/componentes/financeiro'
+import { AvisoInfo, CaixaSelecao, CartaoCobranca, DialogoExcluirCartao, DialogoQrCode, FolhaCartaoVinculado, FolhaNovoCartao, GrupoCartoes, ResumoCobrancas, type AcaoCobranca, type CartaoSalvo } from '../../design-system/componentes/financeiro'
+import { Marca } from '../../design-system/marca/marca'
 import { DialogoConfirmacao } from '../../design-system/componentes/desempenho-regime'
 import imagemBoleto from '../../design-system/ilustracoes/img/financeiro/boleto.png'
 import imagemQr from '../../design-system/ilustracoes/img/financeiro/qr-code.png'
@@ -18,7 +19,7 @@ import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
 import { RodapeEstudante } from '../navegacao-estudante'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
-import { cartaoPadrao, cobrancas, codigoBoleto, filtrarCobrancas, filtroPadrao, opcoesAno, opcoesCursos, opcoesExibir, opcoesMetodo, qtdFiltros, resumo, type CobrancaFin, type FiltroFinanceiro } from './dados'
+import { cartaoPadrao, cartoesIniciais, cobrancas, codigoBoleto, filtrarCobrancas, filtroPadrao, opcoesAno, opcoesCursos, opcoesExibir, opcoesMetodo, qtdFiltros, resumo, type CobrancaFin, type FiltroFinanceiro } from './dados'
 // Financeiro (Figma ↳ Estudante › Financeiro - NOVO: Financeiro 44807, Filtro aplicado 44839, folhas Filtrar 45047 /
 // 45076, menu de cursos 45030, dica 45105). Topo branco com Voltar (sai pela direita para a Home), abas em pílula
 // Cobranças · Meus cartões · Contratos vigentes (trocam na hora), IRPF e Filtrar, seleção das cobranças, Resumo, aviso e
@@ -35,7 +36,8 @@ export default function Financeiro() {
       <BarraTopoApp titulo="Financeiro" cor="branca" onVoltar={() => navegar(rotasEstudante.inicio, 'sair')} />
       <div className="bg-white px-4 py-2"><AbasPilula abas={abas} valor={aba} onChange={setAba} rotulo="Seções do financeiro" className="-mx-4 px-4" /></div>
       {aba === 'cobrancas' ? <Cobrancas />
-        : <div className="p-4"><EmptyState semBorda ilustracao={<Ilustracao nome="vazio-registro" tamanho={88} />} title={`${abas.find((a) => a.id === aba)!.rotulo}: em construção`} description={aba === 'cartoes' ? 'Fase 3 do plano (Gestão de Cartões 44863).' : 'Fase 4 do plano (Contratos vigentes 44893).'} /></div>}
+        : aba === 'cartoes' ? <MeusCartoes />
+        : <div className="p-4"><EmptyState semBorda ilustracao={<Ilustracao nome="vazio-registro" tamanho={88} />} title={`${abas.find((a) => a.id === aba)!.rotulo}: em construção`} description="Fase 4 do plano (Contratos vigentes 44893)." /></div>}
     </TelaMobile>
   </>
 }
@@ -84,6 +86,25 @@ function Cobrancas() {
     <DialogoConfirmacao aberto={aviso !== undefined} onFechar={() => setAviso(undefined)} tipo={aviso ? 'positivo' : 'negativo'} titulo={aviso ? `Download de ${aviso} ${aviso === 1 ? 'cobrança iniciado' : 'cobranças iniciado'}` : 'Selecione ao menos uma cobrança para baixar'} />
     <FolhaFiltro key={String(folha)} aberto={folha} valor={filtro} onFechar={() => setFolha(false)} onAplicar={(f) => { setFiltro(f); setSelecionadas(new Set()); setFolha(false) }} />
   </>
+}
+
+// Meus cartões (Gestão de Cartões 44863 / 44878): grupos SENAI e SESI; "Excluir" confirma no diálogo 44995 e "Novo
+// cartão" abre a folha 44992 (o cartão salvo entra no grupo de onde a folha foi aberta). Os cartões ficam guardados
+// enquanto o protótipo está aberto.
+let cartoesGuardados = cartoesIniciais
+function MeusCartoes() {
+  const [cartoes, setCartoes] = useState(cartoesGuardados)
+  const [novo, setNovo] = useState<'senai' | 'sesi' | undefined>()
+  const [excluir, setExcluir] = useState<{ grupo: 'senai' | 'sesi'; cartao: CartaoSalvo } | undefined>()
+  const [vez, setVez] = useState(0) // recria a folha (campos limpos) a cada abertura
+  const abrirNovo = (g: 'senai' | 'sesi') => { setVez((v) => v + 1); setNovo(g) }
+  const atualizar = (c: typeof cartoes) => { cartoesGuardados = c; setCartoes(c) }
+  return <div className="flex flex-col gap-2 p-4">
+    <GrupoCartoes instituicao="SENAI" logo={<Marca nome="senai" altura={22} />} cartoes={cartoes.senai} onExcluir={(cartao) => setExcluir({ grupo: 'senai', cartao })} onNovo={() => abrirNovo('senai')} />
+    <GrupoCartoes instituicao="SESI" logo={<Marca nome="sesi" altura={24} />} cartoes={cartoes.sesi} onExcluir={(cartao) => setExcluir({ grupo: 'sesi', cartao })} onNovo={() => abrirNovo('sesi')} />
+    <FolhaNovoCartao key={vez} aberto={!!novo} onFechar={() => setNovo(undefined)} onSalvar={(c) => { if (novo) atualizar({ ...cartoes, [novo]: [...cartoes[novo], { id: `n${Date.now()}`, ...c }] }); setNovo(undefined) }} />
+    <DialogoExcluirCartao cartao={excluir?.cartao} onFechar={() => setExcluir(undefined)} onExcluir={() => { if (excluir) atualizar({ ...cartoes, [excluir.grupo]: cartoes[excluir.grupo].filter((c) => c.id !== excluir.cartao.id) }); setExcluir(undefined) }} />
+  </div>
 }
 
 /** ModalSheet - Filter (45047 / 45076): grupos de chips de escolha única, Cursos e Ano; "Limpar filtro" e "Aplicar". */

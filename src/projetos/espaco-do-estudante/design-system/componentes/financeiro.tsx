@@ -8,8 +8,11 @@ import IconBaixar from '~icons/material-symbols/download-rounded'
 import IconVer from '~icons/material-symbols/visibility-rounded'
 import IconMarcado from '~icons/material-symbols/check-small-rounded'
 import IconTraco from '~icons/material-symbols/remove-rounded'
+import IconAdicionar from '~icons/material-symbols/add-rounded'
+import IconEscanear from '~icons/material-symbols/fit-screen-rounded'
+import IconEscudo from '~icons/material-symbols/shield-lock-rounded'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
-import { BotaoContorno, Etiqueta, type EsquemaEtiqueta } from './desempenho-conteudo'
+import { BarraAcoes, BotaoCheio, BotaoContorno, Etiqueta, type EsquemaEtiqueta } from './desempenho-conteudo'
 import { FabFechar } from './acoes'
 import { FolhaModal } from './folha-modal'
 // Componentes do Financeiro (Figma ↳ Estudante › Financeiro - NOVO, nó 96862:44806):
@@ -156,4 +159,104 @@ export function FolhaCartaoVinculado({ aberto, onFechar, vencimento, parcela, ca
       <LinhaCartao cartao={cartao} />
     </div>
   </FolhaModal>
+}
+
+// ── Meus cartões (Gestão de Cartões 44863 / 44878, ModalSheet - Credit_Card 44992, Modal - excluir cartão 44995) ──
+export type CartaoSalvo = { id: string; apelido: string; final: string }
+/** List_Card_Line: bandeira, "apelido • **** **** final" 14/20 e "Excluir" 14/20 Medium #D41F1F. */
+function LinhaCartaoSalvo({ cartao, onExcluir }: { cartao: CartaoSalvo; onExcluir: () => void }) {
+  return <li className="flex items-center gap-3 py-2 pr-4 pl-2">
+    <BandeiraMastercard />
+    <span className="flex min-w-0 flex-1 items-center gap-2 text-sm leading-5 tracking-[0.25px] text-[#15161F]"><span className="truncate">{cartao.apelido}</span><span aria-hidden>•</span><span className="flex shrink-0 gap-1"><span>****</span><span>****</span><span>{cartao.final}</span></span></span>
+    <button type="button" onClick={onExcluir} aria-label={`Excluir ${cartao.apelido}`} className="shrink-0 text-sm leading-5 font-medium tracking-[0.1px] text-[#D41F1F]">Excluir</button>
+  </li>
+}
+/** List_Card_SENAI_SESI: "Meus cartões" 14/20 Bold na cor principal com o logo, aviso 12/16, lista com contorno e "Novo cartão". */
+export function GrupoCartoes({ instituicao, logo, cartoes, onExcluir, onNovo }: { instituicao: 'SENAI' | 'SESI'; logo: ReactNode; cartoes: CartaoSalvo[]; onExcluir: (c: CartaoSalvo) => void; onNovo: () => void }) {
+  return <section aria-label={`Cartões ${instituicao}`} className="flex flex-col gap-4 rounded-lg bg-white p-3">
+    <div className="flex flex-col gap-1">
+      <div className="flex items-center gap-3"><h2 className="text-sm leading-5 !font-bold tracking-[0.1px] !text-[var(--edu-p-600)]">Meus cartões </h2>{logo}</div>
+      <p className="text-xs leading-4 tracking-[0.4px] text-[#15161F]">Apenas cartões salvos em serviços do {instituicao} serão exibidos aqui.</p>
+    </div>
+    {cartoes.length > 0 && <ul className="overflow-hidden rounded-lg border border-[#E1E7F8] [&>*:not(:last-child)]:border-b [&>*:not(:last-child)]:border-[#E1E7F8]">{cartoes.map((c) => <LinhaCartaoSalvo key={c.id} cartao={c} onExcluir={() => onExcluir(c)} />)}</ul>}
+    <button type="button" onClick={onNovo} className="mx-auto flex h-5 items-center gap-1 text-sm leading-5 font-medium tracking-[0.1px] text-[var(--edu-p-600)]"><IconAdicionar className="size-[18px]" aria-hidden />Novo cartão</button>
+  </section>
+}
+
+/** Text_Field_Search Type=Fill (#F2F4F6, raio 8, 48px): rótulo 12/16 e valor 16/24; erro em #D41F1F abaixo. */
+function CampoCartao({ rotulo, valor, onChange, placeholder, erro, modo, className, soRotulo }: { rotulo: string; valor: string; onChange: (v: string) => void; placeholder?: string; erro?: string; modo?: 'numeric' | 'text'; className?: string; /** Rótulo 16/24 no lugar do valor enquanto vazio (campo opcional do Figma). */ soRotulo?: boolean }) {
+  return <label className={cn('flex flex-col gap-1', className)}>
+    <span className={cn('flex h-12 flex-col justify-center rounded-lg bg-[#F2F4F6] px-3', erro && 'ring-2 ring-[#D41F1F] ring-inset')}>
+      {!(soRotulo && !valor) && <span className="text-xs leading-4 tracking-[0.4px] text-[#15161F]">{rotulo}</span>}
+      <input value={valor} onChange={(e) => onChange(e.target.value)} placeholder={soRotulo ? rotulo : placeholder} aria-label={soRotulo ? rotulo : undefined} inputMode={modo} aria-invalid={!!erro} className={cn('w-full bg-transparent text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none', soRotulo ? 'placeholder:text-[#15161F]' : 'placeholder:text-[#8B8B97]')} />
+    </span>
+    {erro && <span className="px-4 text-xs leading-4 tracking-[0.4px] text-[#D41F1F]">{erro}</span>}
+  </label>
+}
+const soDigitos = (v: string, max: number) => v.replace(/\D/g, '').slice(0, max)
+const mascaraNumero = (v: string) => soDigitos(v, 16).replace(/(\d{4})(?=\d)/g, '$1 ')
+const mascaraValidade = (v: string) => { const d = soDigitos(v, 4); return d.length > 2 ? `${d.slice(0, 2)}/${d.slice(2)}` : d }
+/** ModalSheet - Credit_Card (44992): avisos de segurança e da cobrança de teste, campos com máscara, "Escanear cartão"
+ *  (simula a leitura: preenche número, validade e nome) e "Salvar" (valida e devolve o cartão). */
+export function FolhaNovoCartao({ aberto, onFechar, onSalvar }: { aberto: boolean; onFechar: () => void; onSalvar: (c: { apelido: string; final: string }) => void }) {
+  const [numero, setNumero] = useState('')
+  const [validade, setValidade] = useState('')
+  const [cvv, setCvv] = useState('')
+  const [nome, setNome] = useState('')
+  const [apelido, setApelido] = useState('')
+  const [lendo, setLendo] = useState(false)
+  const [erros, setErros] = useState<Record<string, string>>({})
+  const escanear = () => { setLendo(true); setTimeout(() => { setNumero('5234 8812 4410 7790'); setValidade('08/29'); setNome('Talya Fernandes'); setErros({}); setLendo(false) }, 900) }
+  const salvar = () => {
+    const e: Record<string, string> = {}
+    if (soDigitos(numero, 16).length < 16) e.numero = 'Informe os 16 números do cartão'
+    if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(validade)) e.validade = 'Validade inválida'
+    if (cvv.length < 3) e.cvv = 'CVV inválido'
+    if (!nome.trim()) e.nome = 'Informe o nome no cartão'
+    setErros(e)
+    if (!Object.keys(e).length) onSalvar({ apelido: apelido.trim() || 'Cartão de crédito', final: soDigitos(numero, 16).slice(-4) })
+  }
+  return <FolhaModal aberto={aberto} onFechar={onFechar} titulo="Novo cartão de crédito" divisoria className="rounded-t-2xl"
+    rodape={<BarraAcoes>
+      <BotaoContorno icone={<IconEscanear aria-hidden />} onClick={escanear} disabled={lendo}>{lendo ? 'Lendo cartão…' : 'Escanear cartão'}</BotaoContorno>
+      <BotaoCheio onClick={salvar}>Salvar</BotaoCheio>
+    </BarraAcoes>}>
+    <div className="flex flex-col gap-4 p-4">
+      <div role="note" className="flex gap-3 rounded-lg bg-[#D0FFD2] px-3 py-2">
+        <IconEscudo className="size-6 shrink-0 text-[#27862C]" aria-hidden />
+        <div className="flex flex-col gap-1 text-xs leading-4 tracking-[0.4px] text-[#15161F]"><p className="font-bold">As informações do seu cartão estão protegidos</p><p>Estabelecemos parcerias com plataforma de pagamentos para garantir que os detalhes do seu cartão sejam bem protegidos. Não teremos acesso as informações do seu cartão.</p></div>
+      </div>
+      <div className="flex flex-col gap-4">
+        <p className="flex items-center gap-3 text-xs leading-4 tracking-[0.4px] text-[#107CD1]"><IconInfo className="size-6 shrink-0" aria-hidden />Faremos uma pequena cobrança com devolução automática no cartão selecionado.</p>
+        <CampoCartao rotulo="Número do cartão" valor={numero} onChange={(v) => setNumero(mascaraNumero(v))} placeholder="1234 5678 9123 1234" modo="numeric" erro={erros.numero} />
+        <div className="flex gap-2">
+          <CampoCartao className="flex-1" rotulo="Validade" valor={validade} onChange={(v) => setValidade(mascaraValidade(v))} placeholder="11/25" modo="numeric" erro={erros.validade} />
+          <CampoCartao className="flex-1" rotulo="CVV" valor={cvv} onChange={(v) => setCvv(soDigitos(v, 3))} placeholder="123" modo="numeric" erro={erros.cvv} />
+        </div>
+        <CampoCartao rotulo="Nome no cartão" valor={nome} onChange={setNome} placeholder="Luiz André Amaro" erro={erros.nome} />
+        <CampoCartao rotulo="Apelido do cartão (opcional)" valor={apelido} onChange={setApelido} soRotulo />
+      </div>
+    </div>
+  </FolhaModal>
+}
+
+/** Modal - excluir cartão (44995): título 22/28 Bold, o cartão, "Excluir" (#D41F1F) e "Cancelar". */
+export function DialogoExcluirCartao({ cartao, onFechar, onExcluir }: { cartao?: CartaoSalvo; onFechar: () => void; onExcluir: () => void }) {
+  const caixa = useRef<HTMLDivElement>(null)
+  const [ultimo, setUltimo] = useState(cartao)
+  if (cartao && cartao !== ultimo) setUltimo(cartao)
+  return <DialogPrimitive.Root open={!!cartao} onOpenChange={(v) => !v && onFechar()}>
+    <DialogPrimitive.Portal>
+      <DialogPrimitive.Backdrop data-slot="dialogo-excluir-cartao-overlay" className="fixed inset-0 z-50 bg-black/50 duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
+      <DialogPrimitive.Popup ref={caixa} tabIndex={-1} initialFocus={caixa} data-slot="dialogo-excluir-cartao"
+        className="fixed top-1/2 left-1/2 z-50 flex w-[328px] max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col gap-6 rounded-[18px] bg-white p-6 text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
+        <DialogPrimitive.Title className="text-[22px] leading-7 !font-bold !text-[#15161F]">Você está preste a excluir um cartão</DialogPrimitive.Title>
+        {ultimo && <p className="flex items-center gap-3 text-sm leading-5 tracking-[0.25px]"><BandeiraMastercard /><span className="flex min-w-0 items-center gap-1"><span className="truncate">{ultimo.apelido}</span><span aria-hidden>•</span><span>****</span><span>{ultimo.final}</span></span></p>}
+        <div className="flex flex-col gap-2">
+          <button type="button" onClick={onExcluir} className="h-10 rounded-full bg-[#D41F1F] px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[#F2F4F6] active:opacity-90">Excluir</button>
+          <BotaoContorno className="w-full" onClick={onFechar}>Cancelar</BotaoContorno>
+        </div>
+      </DialogPrimitive.Popup>
+    </DialogPrimitive.Portal>
+  </DialogPrimitive.Root>
 }
