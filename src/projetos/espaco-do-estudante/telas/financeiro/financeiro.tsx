@@ -9,7 +9,7 @@ import { AbasPilula } from '../../design-system/componentes/abas'
 import { ChipFiltro } from '../../design-system/componentes/chips'
 import { BarraTopoApp } from '../../design-system/componentes/desempenho'
 import { BarraAcoes, BotaoCheio, CampoSelecao, VisualizadorBoletim } from '../../design-system/componentes/desempenho-conteudo'
-import { AvisoInfo, CaixaSelecao, CartaoCobranca, DialogoExcluirCartao, DialogoQrCode, FolhaCartaoVinculado, FolhaNovoCartao, GrupoCartoes, ResumoCobrancas, type AcaoCobranca, type CartaoSalvo } from '../../design-system/componentes/financeiro'
+import { AvisoInfo, CaixaSelecao, CartaoCobranca, CartaoContrato, DialogoExcluirCartao, DialogoQrCode, FolhaCartaoVinculado, FolhaNovoCartao, GrupoCartoes, ResumoCobrancas, type AcaoCobranca, type CartaoSalvo } from '../../design-system/componentes/financeiro'
 import { Marca } from '../../design-system/marca/marca'
 import { DialogoConfirmacao } from '../../design-system/componentes/desempenho-regime'
 import imagemBoleto from '../../design-system/ilustracoes/img/financeiro/boleto.png'
@@ -19,7 +19,7 @@ import { Ilustracao } from '../../design-system/ilustracoes/ilustracao'
 import { RodapeEstudante } from '../navegacao-estudante'
 import { rotasEstudante } from '../rotas-estudante'
 import { useNavegarComTransicao } from '../transicao'
-import { cartaoPadrao, cartoesIniciais, cobrancas, codigoBoleto, filtrarCobrancas, filtroPadrao, opcoesAno, opcoesCursos, opcoesExibir, opcoesMetodo, qtdFiltros, resumo, type CobrancaFin, type FiltroFinanceiro } from './dados'
+import { cartaoPadrao, cartoesIniciais, cobrancas, contratos, codigoBoleto, filtrarCobrancas, filtroPadrao, opcoesAno, opcoesCursos, opcoesExibir, opcoesMetodo, qtdFiltros, resumo, type CobrancaFin, type FiltroFinanceiro } from './dados'
 // Financeiro (Figma ↳ Estudante › Financeiro - NOVO: Financeiro 44807, Filtro aplicado 44839, folhas Filtrar 45047 /
 // 45076, menu de cursos 45030, dica 45105). Topo branco com Voltar (sai pela direita para a Home), abas em pílula
 // Cobranças · Meus cartões · Contratos vigentes (trocam na hora), IRPF e Filtrar, seleção das cobranças, Resumo, aviso e
@@ -37,7 +37,7 @@ export default function Financeiro() {
       <div className="bg-white px-4 py-2"><AbasPilula abas={abas} valor={aba} onChange={setAba} rotulo="Seções do financeiro" className="-mx-4 px-4" /></div>
       {aba === 'cobrancas' ? <Cobrancas />
         : aba === 'cartoes' ? <MeusCartoes />
-        : <div className="p-4"><EmptyState semBorda ilustracao={<Ilustracao nome="vazio-registro" tamanho={88} />} title={`${abas.find((a) => a.id === aba)!.rotulo}: em construção`} description="Fase 4 do plano (Contratos vigentes 44893)." /></div>}
+        : <Contratos />}
     </TelaMobile>
   </>
 }
@@ -86,6 +86,14 @@ function Cobrancas() {
     <DialogoConfirmacao aberto={aviso !== undefined} onFechar={() => setAviso(undefined)} tipo={aviso ? 'positivo' : 'negativo'} titulo={aviso ? `Download de ${aviso} ${aviso === 1 ? 'cobrança iniciado' : 'cobranças iniciado'}` : 'Selecione ao menos uma cobrança para baixar'} />
     <FolhaFiltro key={String(folha)} aberto={folha} valor={filtro} onFechar={() => setFolha(false)} onAplicar={(f) => { setFiltro(f); setSelecionadas(new Set()); setFolha(false) }} />
   </>
+}
+
+// Contratos vigentes (44893): um cartão por contrato, que entra pela direita no detalhe; estado de preview
+// "sem-contratos" mostra o vazio do quadro Sem Rematrícula (44908).
+function Contratos() {
+  const navegar = useNavegarComTransicao()
+  if (useScreenStatus() === 'sem-contratos') return <div className="flex flex-col items-center gap-4 p-8"><Ilustracao nome="vazio-registro" tamanho={106} /><p className="text-sm leading-5 tracking-[0.25px] text-[#8B8B97]">Nenhum contrato vigente disponível</p></div>
+  return <div className="flex flex-col gap-2 p-4">{contratos.map((c) => <CartaoContrato key={c.id} instituicao={c.instituicao} turma={`${c.curso} - ${c.turma}`} matricula={c.matricula} onClick={() => navegar(`${rotasEstudante.financeiroContrato}?id=${c.id}`, 'entrar')} />)}</div>
 }
 
 // Meus cartões (Gestão de Cartões 44863 / 44878): grupos SENAI e SESI; "Excluir" confirma no diálogo 44995 e "Novo

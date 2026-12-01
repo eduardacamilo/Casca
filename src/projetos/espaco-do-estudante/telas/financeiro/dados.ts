@@ -58,3 +58,9 @@ export const cartoesIniciais: { senai: CartaoSalvo[]; sesi: CartaoSalvo[] } = {
   senai: [{ id: 's1', apelido: 'Cartão pessoal', final: '1234' }, { id: 's2', apelido: 'Cartão da empresa', final: '5678' }, { id: 's3', apelido: 'Cartão do responsável', final: '9012' }],
   sesi: [{ id: 'e1', apelido: 'Cartão pessoal', final: '1234' }, { id: 'e2', apelido: 'Cartão da mãe', final: '3456' }, { id: 'e3', apelido: 'Cartão reserva', final: '7890' }],
 }
+// Contratos vigentes (44893) e o detalhe (Detalhes de contratos 44929; {apelido ou nome} e xx/xx/xxxx trocados por dados)
+export type Contrato = { id: string; instituicao: 'SENAI' | 'SESI'; curso: string; turma: string; tipoCurso: string; matricula: string; aluno: string; tipo: string; numero: string; data: string; vencimento: string; parcelas: string; politica: string; cartao: { apelido: string; final: string }; porcentagem: string; total: string; pagar: string }
+export const contratos: Contrato[] = [
+  { id: 'senai', instituicao: 'SENAI', curso: 'Ensino Médio', turma: 'EM EM 2023/1 M6', tipoCurso: 'Ensino Técnico Integrado', matricula: '1809590', aluno: 'Ruan Alves Petriz Junior', tipo: 'Rematrícula', numero: '10649771507585/2024', data: '15/01/2024', vencimento: 'Dia 15', parcelas: '5x de R$ 59,40', politica: 'Dependente legais de Trabalhadores ou Trabalhadores da Indústria', cartao: { apelido: 'Cartão pessoal', final: '1234' }, porcentagem: '-50%', total: 'R$ 594,00', pagar: 'R$ 297,00' },
+  { id: 'sesi', instituicao: 'SESI', curso: 'Ensino Fundamental', turma: 'EF EF 2013/1 M6', tipoCurso: 'Ensino Fundamental', matricula: '1809590', aluno: 'Ruan Alves Petriz Junior', tipo: 'Matrícula', numero: '10649771503321/2024', data: '10/01/2024', vencimento: 'Dia 10', parcelas: '10x de R$ 120,00', politica: 'Dependente legais de Trabalhadores ou Trabalhadores da Indústria', cartao: { apelido: 'Cartão da mãe', final: '3456' }, porcentagem: '-50%', total: 'R$ 2.400,00', pagar: 'R$ 1.200,00' },
+]

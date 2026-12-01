@@ -80,15 +80,15 @@ export function AbasPrimarias({ abas, valor, onChange, rotulo, cor = 'inversa', 
 
 export type CursoCabecalho = { situacao: string; curso: string; turma: string; tipo: string; matricula: string }
 /** Cabeçalho das telas de Desempenho com os dados do curso e as abas (Header_Course_Performance). */
-export function CabecalhoDesempenho({ curso, abas, aba, onAba, abasCompactas }: { curso: CursoCabecalho; abas: AbaPrimaria[]; aba: string; onAba: (id: string) => void; abasCompactas?: boolean }) {
+export function CabecalhoDesempenho({ curso, abas = [], aba = '', onAba = () => undefined, abasCompactas, etiqueta }: { curso: CursoCabecalho; /** Etiqueta no lugar da situação (ex.: instituição SENAI/SESI no contrato). */ etiqueta?: ReactNode; /** Sem abas (ex.: detalhe do contrato no Financeiro), o cabeçalho fecha com 16px embaixo. */ abas?: AbaPrimaria[]; aba?: string; onAba?: (id: string) => void; abasCompactas?: boolean }) {
   const linha = (icone: typeof IconInfo, texto: string) => <span className="flex h-6 items-center gap-2"><IconeCirculo icone={icone} estilo="brand" tamanho="sm" /><span className="text-xs leading-4 font-medium tracking-[0.5px] text-white">{texto}</span></span>
   return <div data-cabecalho-desempenho className="flex flex-col gap-2 bg-[var(--edu-p-600)] px-4 pt-[21px] text-white">
     <div className="flex flex-col gap-2">
-      <TagSituacao situacao={curso.situacao} />
+      {etiqueta ?? <TagSituacao situacao={curso.situacao} />}
       <p className="text-[22px] leading-7 font-bold">{curso.curso}</p>
       <div className="flex flex-col gap-1.5">{linha(IconInfo, curso.turma)}{linha(IconEscola, curso.tipo)}{linha(IconPessoa, curso.matricula)}</div>
     </div>
-    <AbasPrimarias abas={abas} valor={aba} onChange={onAba} rotulo="Seções do desempenho" compacta={abasCompactas} className="-mx-4 px-4" />
+    {abas.length > 0 ? <AbasPrimarias abas={abas} valor={aba} onChange={onAba} rotulo="Seções do desempenho" compacta={abasCompactas} className="-mx-4 px-4" /> : <span aria-hidden className="block h-2" />}
   </div>
 }
 

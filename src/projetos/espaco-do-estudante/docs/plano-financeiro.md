@@ -61,7 +61,7 @@ Novos em `design-system/componentes/financeiro.tsx` (com vitrine e `docs/design-
 2. **Ações da cobrança** (feita): boleto (visualizar, baixar, enviar por e-mail), QR-code, cartão vinculado, IRPF e "Baixar
    selecionados".
 3. **Meus cartões** (feita): grupos SENAI/SESI, novo cartão (folha com campos), excluir cartão (diálogo).
-4. **Contratos vigentes**: lista, detalhe do contrato, anexo e estado sem contrato.
+4. **Contratos vigentes** (feita): lista, detalhe do contrato, anexo e estado sem contrato.
 
 Em cada fase: ler a árvore de cada quadro, exportar imagens (QR, boleto), montar com os componentes, ligar as
 interações, comparar com capturas do Figma e registrar no `fluxo.md`.

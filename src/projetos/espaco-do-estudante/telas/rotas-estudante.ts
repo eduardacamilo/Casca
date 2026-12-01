@@ -13,6 +13,7 @@ export const rotasEstudante = {
   desempenhoAcompanhamento: '/desempenho/acompanhamento',
   desempenhoNiveis: '/desempenho/niveis',
   financeiro: '/financeiro',
+  financeiroContrato: '/financeiro/contrato',
   perfil: '/perfil',
   requerimentos: '/requerimentos',
   certificados: '/certificados',

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Bloco } from '@/pages/vitrine-ui'
 import { Button } from '@/components/ui/button'
 import imagemQr from '../ilustracoes/img/financeiro/qr-code.png'
-import { AvisoInfo, CaixaSelecao, CartaoCobranca, DialogoExcluirCartao, DialogoQrCode, FolhaCartaoVinculado, FolhaNovoCartao, GrupoCartoes, LinhaCartao, ResumoCobrancas, type CartaoSalvo, type Cobranca } from './financeiro'
+import { AvisoInfo, CaixaSelecao, CartaoCobranca, CartaoContrato, CartaoFormaPagamento, DialogoAviso, ResumoValores, DialogoExcluirCartao, DialogoQrCode, FolhaCartaoVinculado, FolhaNovoCartao, GrupoCartoes, LinhaCartao, ResumoCobrancas, type CartaoSalvo, type Cobranca } from './financeiro'
 import { Marca } from '../marca/marca'
 // Seção da vitrine: componentes do Financeiro (registrada em src/projetos/vitrines.ts).
 const exemplo: Cobranca = { id: 'v1', situacao: 'Aguardando', parcela: '2/5', linha: '894946189498465156489166548964631668', vencimento: '30/10/2024', valor: 'R$ 333,00', via: 'Cartão de Credito', curso: 'Técnico em Desenvolvimento de Sistemas - T TDES 2024/1 M1 - Presencial - Luis Fernando Schwartz', acoes: ['cartao', 'qrcode', 'boleto'] }
@@ -12,6 +12,7 @@ export function VitrineFinanceiro() {
   const [qr, setQr] = useState(false)
   const [cartao, setCartao] = useState(false)
   const [novo, setNovo] = useState(false)
+  const [aviso, setAviso] = useState(false)
   const [excluir, setExcluir] = useState<CartaoSalvo | undefined>()
   return <div className="flex flex-col gap-6">
     <Bloco titulo="CartaoCobranca (Card_Payment_Finance)" nota="seleção, situação, parcela, linha digitável com copiar, (i) com a dica do curso, vencimento, valor, forma de pagamento e ações">
@@ -41,6 +42,14 @@ export function VitrineFinanceiro() {
       </div>
       <FolhaNovoCartao aberto={novo} onFechar={() => setNovo(false)} onSalvar={() => setNovo(false)} />
       <DialogoExcluirCartao cartao={excluir} onFechar={() => setExcluir(undefined)} onExcluir={() => setExcluir(undefined)} />
+    </Bloco>
+    <Bloco titulo="Contratos: CartaoContrato, CartaoFormaPagamento, ResumoValores e DialogoAviso" nota="Contratos vigentes (44893) e Detalhes de contratos (44929)">
+      <div className="w-[360px] space-y-3 rounded-xl bg-[#F2F4F6] p-4">
+        <CartaoContrato instituicao="SENAI" turma="Ensino Médio - EM EM 2023/1 M6" matricula="1809590" onClick={() => undefined} />
+        <div className="space-y-3 rounded-xl bg-white p-4"><CartaoFormaPagamento cartao={{ apelido: 'Cartão pessoal', final: '1234' }} /><ResumoValores porcentagem="-50%" total="R$ 594,00" pagar="R$ 297,00" /></div>
+        <Button variant="outline" onClick={() => setAviso(true)}>Diálogo de aviso</Button>
+      </div>
+      <DialogoAviso aberto={aviso} onFechar={() => setAviso(false)} titulo="Alterações na forma de pagamento apenas na versão web." texto="Acesse pelo navegador para continuar." />
     </Bloco>
   </div>
 }

@@ -9,6 +9,7 @@ import IconVer from '~icons/material-symbols/visibility-rounded'
 import IconMarcado from '~icons/material-symbols/check-small-rounded'
 import IconTraco from '~icons/material-symbols/remove-rounded'
 import IconAdicionar from '~icons/material-symbols/add-rounded'
+import IconAvancar from '~icons/material-symbols/arrow-forward-ios-rounded'
 import IconEscanear from '~icons/material-symbols/fit-screen-rounded'
 import IconEscudo from '~icons/material-symbols/shield-lock-rounded'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
@@ -256,6 +257,47 @@ export function DialogoExcluirCartao({ cartao, onFechar, onExcluir }: { cartao?:
           <button type="button" onClick={onExcluir} className="h-10 rounded-full bg-[#D41F1F] px-4 text-sm leading-5 font-medium tracking-[0.1px] text-[#F2F4F6] active:opacity-90">Excluir</button>
           <BotaoContorno className="w-full" onClick={onFechar}>Cancelar</BotaoContorno>
         </div>
+      </DialogPrimitive.Popup>
+    </DialogPrimitive.Portal>
+  </DialogPrimitive.Root>
+}
+
+// ── Contratos vigentes (44893, detalhe 44929, vazio 44908) ──
+/** Card_UC_Action_Status_Title-Sub: instituição (Tag sm marca), turma 14/20 Medium, matrícula 12/16 e seta. */
+export function CartaoContrato({ instituicao, turma, matricula, onClick }: { instituicao: string; turma: string; matricula: string; onClick?: () => void }) {
+  return <button type="button" onClick={onClick} className="flex w-full flex-col gap-1 rounded-xl bg-white px-4 py-3 text-left active:bg-[#F8FAFC]">
+    <Etiqueta esquema="marca">{instituicao}</Etiqueta>
+    <span className="flex items-center gap-2"><span className="flex min-w-0 flex-1 flex-col gap-1"><span className="text-sm leading-5 font-medium tracking-[0.1px] text-[#15161F]">{turma}</span><span className="text-xs leading-4 tracking-[0.4px] text-[#15161F]">Matrícula: {matricula}</span></span>
+      <span aria-hidden className="grid size-[30px] shrink-0 place-items-center text-[#444655]"><IconAvancar className="size-[18px]" /></span></span>
+  </button>
+}
+/** Cartão da forma de pagamento do contrato: bandeira 40×30, apelido 12/16 e "**** **** **** final" 14/20. */
+export function CartaoFormaPagamento({ cartao }: { cartao: CartaoPagamento }) {
+  return <div className="flex items-center gap-4 rounded-lg border border-[#E1E7F8] bg-white px-3 py-2">
+    <span aria-label="Mastercard" role="img" className="grid h-[30px] w-10 shrink-0 place-items-center rounded border border-[#EAECF0] bg-white"><svg width="26" height="16" viewBox="0 0 20 12" aria-hidden><circle cx="6" cy="6" r="6" fill="#EB001B" /><circle cx="14" cy="6" r="6" fill="#F79E1B" /><path d="M10 1.53a6 6 0 0 1 0 8.94 6 6 0 0 1 0-8.94Z" fill="#FF5F00" /></svg></span>
+    <span className="flex min-w-0 flex-col gap-1"><span className="truncate text-xs leading-4 tracking-[0.4px] text-[#15161F]">{cartao.apelido}</span><span className="flex gap-2 text-sm leading-5 tracking-[0.25px]"><span>****</span><span>****</span><span>****</span><span className="text-[#444655]">{cartao.final}</span></span></span>
+  </div>
+}
+/** Card_Summary_Details (#F2F4F6, raio 8): porcentagem, total, divisória e "Você ira pagar" 16/24 Medium. */
+export function ResumoValores({ porcentagem, total, pagar }: { porcentagem: string; total: string; pagar: string }) {
+  return <dl className="flex flex-col gap-2 rounded-lg bg-[#F2F4F6] px-4 py-3 text-[#15161F]">
+    <div className="flex items-center justify-between text-xs leading-4"><dt className="tracking-[0.4px]">Porcentagem</dt><dd className="font-medium tracking-[0.5px]">{porcentagem}</dd></div>
+    <div className="flex items-center justify-between border-b border-[#E1E7F8] pb-2 text-xs leading-4"><dt className="tracking-[0.4px]">Total</dt><dd className="font-medium tracking-[0.5px]">{total}</dd></div>
+    <div className="flex items-center justify-between"><dt className="text-sm leading-5 font-medium tracking-[0.1px]">Você ira pagar</dt><dd className="text-base leading-6 font-medium tracking-[0.15px]">{pagar}</dd></div>
+  </dl>
+}
+/** Diálogo de aviso (base do Modal - confirmação): título 22/28 Bold, texto 14/20 e OK. */
+export function DialogoAviso({ aberto, onFechar, titulo, texto }: { aberto: boolean; onFechar: () => void; titulo: string; texto?: string }) {
+  const caixa = useRef<HTMLDivElement>(null)
+  return <DialogPrimitive.Root open={aberto} onOpenChange={(v) => !v && onFechar()}>
+    <DialogPrimitive.Portal>
+      <DialogPrimitive.Backdrop data-slot="dialogo-aviso-overlay" className="fixed inset-0 z-50 bg-black/50 duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
+      <DialogPrimitive.Popup ref={caixa} tabIndex={-1} initialFocus={caixa} data-slot="dialogo-aviso"
+        className="fixed top-1/2 left-1/2 z-50 flex w-[328px] max-w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-4 rounded-xl bg-white p-6 text-center text-[#15161F] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
+        <IconInfo className="size-[72px] text-[#107CD1]" aria-hidden />
+        <DialogPrimitive.Title className="w-full text-[22px] leading-7 !font-bold !text-[#15161F]">{titulo}</DialogPrimitive.Title>
+        {texto && <DialogPrimitive.Description className="text-sm leading-5 tracking-[0.25px] text-[#15161F]">{texto}</DialogPrimitive.Description>}
+        <BotaoContorno className="w-full" onClick={onFechar}>OK</BotaoContorno>
       </DialogPrimitive.Popup>
     </DialogPrimitive.Portal>
   </DialogPrimitive.Root>
