@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { Settings } from '@/components/icons'
 import { FolhaModal } from '../design-system/componentes/folha-modal'
 import fotoNoticia from '../design-system/ilustracoes/img/blog-clube-leitura.png'
@@ -8,7 +7,7 @@ import { useScreenStatus } from '@/hooks/use-screen-status'
 import { modoMobile } from '@/hooks/use-mobile'
 import { cn } from '@/lib/utils'
 import IconCampaign from '~icons/material-symbols/campaign'
-import IconReceipt from '~icons/material-symbols/receipt-long-outline'
+import IconReceipt from '~icons/material-symbols/receipt-long'
 import { AbasPilula } from '../design-system/componentes/abas'
 import { IconeCabecalho } from '../design-system/componentes/cabecalhos'
 import { Ilustracao } from '../design-system/ilustracoes/ilustracao'
@@ -16,6 +15,7 @@ import type { NomeIlustracao } from '../design-system/ilustracoes/catalogo'
 import { RodapeEstudante } from './navegacao-estudante'
 import { FolhaNoticia } from './folha-noticia'
 import { rotasEstudante } from './rotas-estudante'
+import { useNavegarComTransicao } from './transicao'
 
 // Notificações do Estudante (Figma Espaço do Estudante - EducaUI, ↳ Estudante, seção Notificações):
 // abas Pendências, Avisos e Notícias; aviso abre em folha, notícia abre em folha com imagem. Dados fictícios.
@@ -38,7 +38,7 @@ const vazio: Record<Aba, { ilustracao: NomeIlustracao; texto: string }> = {
 }
 
 export default function NotificacoesEstudante() {
-  const navigate = useNavigate()
+  const navegar = useNavegarComTransicao()
   const semDados = useScreenStatus() === 'vazio'
   const [aba, setAba] = useState<Aba>('avisos')
   const [avisos, setAvisos] = useState(avisosIniciais)
@@ -54,9 +54,9 @@ export default function NotificacoesEstudante() {
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" rodape={<RodapeEstudante ativo="notificacoes" />}>
       <div className="flex items-center justify-between px-4 pt-2">
         <h1 className="text-[22px] leading-7 font-semibold !text-[#15161F]">Notificações</h1>
-        <IconeCabecalho rotulo="Configurar notificações" onClick={() => navigate(rotasEstudante.configNotificacoes)}><Settings /></IconeCabecalho>
+        <IconeCabecalho rotulo="Configurar notificações" onClick={() => navegar(rotasEstudante.configNotificacoes, 'entrar')}><Settings /></IconeCabecalho>
       </div>
-      <AbasPilula className="px-4 py-3" rotulo="Tipos de notificação" valor={aba} onChange={(id) => setAba(id as Aba)} abas={[
+      <AbasPilula className="px-4 py-3 [&>button]:flex-1 [&>button]:justify-center" rotulo="Tipos de notificação" valor={aba} onChange={(id) => setAba(id as Aba)} abas={[
         { id: 'pendencias', rotulo: 'Pendências', aviso: listaPendencias.length > 0 },
         { id: 'avisos', rotulo: 'Avisos', aviso: listaAvisos.some((a) => !a.lido) },
         { id: 'noticias', rotulo: 'Notícias' },

@@ -4,6 +4,7 @@ import type { Screen } from '../tipos'
 import HomeEstudanteMobile from './telas/home-estudante-mobile'
 import Inicio from './telas/inicio'
 import Notificacoes from './telas/notificacoes'
+import ConfigNotificacoes, { ConfigNotificacoesEmail, ConfigNotificacoesWhatsapp } from './telas/config-notificacoes'
 import DescubraSeuFuturo from './telas/descubra-seu-futuro'
 import DesempenhoLista from './telas/desempenho/lista'
 import DesempenhoCurso from './telas/desempenho/curso'
@@ -23,6 +24,9 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: '/', title: 'Início', group: 'Sistema', icon: Home, component: Inicio },
   { path: '/home-estudante-mobile', title: 'Home do Estudante', group: 'Telas', icon: Smartphone, component: HomeEstudanteMobile, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true },
   { path: '/notificacoes', title: 'Notificações', group: 'Telas', icon: Bell, component: Notificacoes, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true },
+  { path: rotasEstudante.configNotificacoes, title: 'Notificações: configurações', group: 'Telas', icon: Bell, component: ConfigNotificacoes, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.configNotificacoesEmail, title: 'Notificações via e-mail', group: 'Telas', icon: Bell, component: ConfigNotificacoesEmail, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.configNotificacoesWhatsapp, title: 'Notificações via WhatsApp', group: 'Telas', icon: Bell, component: ConfigNotificacoesWhatsapp, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.desempenho, title: 'Desempenho', group: 'Telas', icon: ChartColumn, component: DesempenhoLista, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true },
   { path: rotasEstudante.desempenhoCurso, title: 'Desempenho do curso', group: 'Telas', icon: ChartColumn, component: DesempenhoCurso, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.desempenhoDetalhe, title: 'Desempenho: detalhe', group: 'Telas', icon: ChartColumn, component: DesempenhoDetalhe, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },

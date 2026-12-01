@@ -51,6 +51,7 @@ Registro das regras de negócio do Espaço do Estudante e do percurso decidido. 
 | Perfil › Contato (`/perfil/contato`) e Alterar senha (`/perfil/senha`) | radio / tipo do telefone / Adicionar e-mail ou telefone (estado "Com edição") / Salvar | e-mail preferencial / menu com 8 tipos / campo vazio editável / ativo só com alteração: "Contato atualizado" · senha: regras verdes ao cumprir, aviso se a repetição for diferente; Salvar ativo com tudo válido: "Senha alterada" e volta ao Perfil |
 | Perfil › Responsáveis (`/perfil/responsaveis`, perfil Responsável) | aba do responsável / Voltar | troca na hora os Dados Pessoais e os Contatos (somente leitura, telefones com o ícone do tipo) / Perfil (sai pela direita) |
 | Perfil Responsável (casca) | todas as telas do app | iguais ao Estudante Padrão (Home com o logo SESI, os 4 cursos do Desempenho, Financeiro), no tema verde; só o Perfil muda (Responsáveis e Aviso legal) |
+| Notificações › configurações (`/notificacoes/configuracoes`) | engrenagem / Manter todas as notificações / interruptor / Notificações via e-mail ou Whatsapp | Notificações Push (entra pela direita) / liga ou desliga todas as push / liga ou desliga o item / telas de e-mail (6 itens) e WhatsApp (3 itens), entrando pela direita; as escolhas ficam guardadas enquanto o protótipo está aberto |
 | Menu de serviços | cada item | tela do serviço |
 | Notificações | engrenagem | configurações de notificações |
 Destinos ainda não prototipados abrem uma tela "em construção" com o nome do quadro do Figma.

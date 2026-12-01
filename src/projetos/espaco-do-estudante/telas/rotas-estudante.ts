@@ -4,6 +4,8 @@ export const rotasEstudante = {
   inicio: '/home-estudante-mobile',
   notificacoes: '/notificacoes',
   configNotificacoes: '/notificacoes/configuracoes',
+  configNotificacoesEmail: '/notificacoes/configuracoes/email',
+  configNotificacoesWhatsapp: '/notificacoes/configuracoes/whatsapp',
   desempenho: '/desempenho',
   desempenhoCurso: '/desempenho/curso',
   desempenhoDetalhe: '/desempenho/detalhe',
@@ -49,7 +51,6 @@ export const telasEmConstrucao: { id: DestinoEstudante; titulo: string; figma: s
   { id: 'pesquisas', titulo: 'Pesquisa de satisfação', figma: 'Pesquisas de satisfação › Pesquisas e Feedback' },
   { id: 'quadro', titulo: 'Quadro de horários', figma: 'Quadro de horários › Quadro de horarios' },
   { id: 'rematricula', titulo: 'Rematrícula', figma: 'Rematricula - NOVO › Rematricula em andamento' },
-  { id: 'configNotificacoes', titulo: 'Configurar notificações', figma: 'Notificações › Notificações (configurações)' },
   { id: 'ajuda', titulo: 'Central de ajuda', figma: 'Central de Ajuda - Novo › Central de ajuda - Tópicos' },
   { id: 'atendimento', titulo: 'Atendimento', figma: 'Central de Ajuda - Novo › Central de ajuda - Atendimento' },
 ]
