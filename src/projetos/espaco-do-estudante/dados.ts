@@ -163,6 +163,18 @@ export const espacoDoEstudante: DadosProjeto = {
       ],
     },
     {
+      id: 'assinaturas',
+      title: 'Assinatura de documentos',
+      description: 'Termos para assinar eletronicamente (Figma ↳ Estudante › Assinatura de documentos). Plano: docs/plano-assinaturas.md.',
+      profile: 'Estudante',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'Aguardando', path: '/assinatura-documentos', profile: 'Estudante', note: 'Rematrícula 2026 aguardando assinatura; a aba Assinado está vazia.', action: 'Toque no termo.', result: 'Abre o documento (entra pela direita).', availability: 'simulado' },
+        { title: 'Visualizar documento', path: '/assinatura-documentos/documento?doc=rematricula-2026', profile: 'Estudante', note: 'Páginas do termo com rolagem, barra de páginas e as ações baixar, Enviar via e-mail e Assinar.', action: 'Toque em baixar e depois em Assinar.', result: '"Baixando documento" → "Arquivo baixado!"; o diálogo "Assinar documento" pede confirmação.', availability: 'simulado' },
+        { title: 'Assinado', path: '/assinatura-documentos', profile: 'Estudante', note: 'Depois de assinar, a lista volta na aba Aguardando (vazia).', action: 'Abra a aba Assinado.', result: 'O termo aparece como Assinado, com a data e hora da assinatura.', availability: 'simulado' },
+      ],
+    },
+    {
       id: 'home-estudante-mobile',
       title: 'Home do Estudante',
       profile: 'Estudante',
@@ -179,6 +191,7 @@ export const espacoDoEstudante: DadosProjeto = {
       { entity: 'home do estudante', path: '/home-estudante-mobile', options: [{ value: 'com-notas', label: 'Com notas e destaques' }, { value: 'sem-notas', label: 'Estudante novo (sem notas, banner de curso)' }, { value: 'pos-teste', label: 'Depois do teste (oportunidades de aprendizado)' }] },
       { entity: 'notificações', path: '/notificacoes', options: [{ value: 'com-itens', label: 'Com notificações' }, { value: 'vazio', label: 'Sem notificações (estados vazios)' }] },
       { entity: 'pendência de documentação', path: '/pendencia-documentacao', options: [{ value: 'com-pendencias', label: 'Com documentos' }, { value: 'vazio', label: 'Nenhum documento pendente' }] },
+      { entity: 'assinatura de documentos', path: '/assinatura-documentos', options: [{ value: 'aguardando', label: 'Antes de assinar' }, { value: 'assinado', label: 'Depois de assinar' }, { value: 'vazio', label: 'Nenhum documento disponível' }] },
       { entity: 'certificados', path: '/certificados', options: [{ value: 'com-certificados', label: 'Com certificados' }, { value: 'vazio', label: 'Nenhum certificado' }] },
       { entity: 'documentos', path: '/documentos', options: [{ value: 'com-documentos', label: 'Com documentos' }, { value: 'vazio', label: 'Nenhum documento disponível' }] },
       { entity: 'contato', path: '/perfil/contato', options: [{ value: 'sem-edicao', label: 'Sem edição (fale com a secretaria)' }, { value: 'edicao', label: 'Com edição (adicionar e-mail e telefone)' }] },
