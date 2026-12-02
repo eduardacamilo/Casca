@@ -1,0 +1,30 @@
+<svg width="720" height="960" viewBox="0 0 720 960" fill="none" xmlns="http://www.w3.org/2000/svg" font-family="Roboto, Arial, sans-serif">
+  <rect width="720" height="960" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="720" height="120" fill="#1932D4"/>
+  <text x="48" y="58" fill="#FFFFFF" font-size="30" font-weight="700">Pesquisa de satisfação SESI</text>
+  <text x="48" y="96" fill="#E1E7F8" font-size="22">Resultados · fevereiro de 2025</text>
+  <text x="48" y="186" fill="#15161F" font-size="24" font-weight="700">Satisfação geral</text>
+  <text x="48" y="218" fill="#8B8B97" font-size="18">1.284 respostas</text>
+  <g font-size="20" fill="#15161F">
+    <text x="48" y="290">Atendimento da recepção</text>
+    <rect x="48" y="306" width="624" height="24" rx="12" fill="#F9E0F1"/><rect x="48" y="306" width="530" height="24" rx="12" fill="#F86EAB"/>
+    <text x="672" y="290" text-anchor="end" font-weight="700">85%</text>
+    <text x="48" y="384">Secretaria escolar</text>
+    <rect x="48" y="400" width="624" height="24" rx="12" fill="#F9E0F1"/><rect x="48" y="400" width="487" height="24" rx="12" fill="#F86EAB"/>
+    <text x="672" y="384" text-anchor="end" font-weight="700">78%</text>
+    <text x="48" y="478">Biblioteca</text>
+    <rect x="48" y="494" width="624" height="24" rx="12" fill="#F9E0F1"/><rect x="48" y="494" width="568" height="24" rx="12" fill="#F86EAB"/>
+    <text x="672" y="478" text-anchor="end" font-weight="700">91%</text>
+    <text x="48" y="572">Infraestrutura</text>
+    <rect x="48" y="588" width="624" height="24" rx="12" fill="#F9E0F1"/><rect x="48" y="588" width="449" height="24" rx="12" fill="#F86EAB"/>
+    <text x="672" y="572" text-anchor="end" font-weight="700">72%</text>
+  </g>
+  <rect x="48" y="664" width="624" height="1" fill="#E1E7F8"/>
+  <text x="48" y="716" fill="#15161F" font-size="24" font-weight="700">Ações planejadas</text>
+  <g font-size="19" fill="#444655">
+    <text x="48" y="764">• Novo horário de atendimento da secretaria (7h às 20h)</text>
+    <text x="48" y="804">• Ampliação do acervo digital da biblioteca</text>
+    <text x="48" y="844">• Reforma dos laboratórios no 2º semestre</text>
+  </g>
+  <text x="48" y="920" fill="#8B8B97" font-size="16">SESI · Pesquisas e Feedback</text>
+</svg>

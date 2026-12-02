@@ -17,6 +17,7 @@ import { VitrinePendencias } from './espaco-do-estudante/design-system/component
 import { VitrineDocumentos } from './espaco-do-estudante/design-system/componentes/vitrine-documentos'
 import { VitrineAssinaturas } from './espaco-do-estudante/design-system/componentes/vitrine-assinaturas'
 import { VitrineCarteiraTransporte } from './espaco-do-estudante/design-system/componentes/vitrine-carteira-transporte'
+import { VitrinePesquisas } from './espaco-do-estudante/design-system/componentes/vitrine-pesquisas'
 
 export type SecaoVitrine = { id: string; titulo: string; nota?: string; Componente: ComponentType }
 
@@ -43,6 +44,7 @@ export const secoesVitrinePorProjeto: Record<string, SecaoVitrine[]> = {
     { id: 'documentos-educaui', titulo: 'Documentos e Certificados', nota: 'Figma ↳ Estudante › Documentos e Certificados: Card_File_Folder, Card_Arquivo_Date_Size, seletor do curso, ModalView_Image_File_Types', Componente: VitrineDocumentos },
     { id: 'assinaturas-educaui', titulo: 'Assinatura de documentos', nota: 'Figma ↳ Estudante › Assinatura de documentos: Card_Doc_Image_Title_Local, Empty_File, [template] Modal_Signature', Componente: VitrineAssinaturas },
     { id: 'carteira-transporte-educaui', titulo: 'Carteira de transporte público', nota: 'Figma ↳ Estudante › Carteira de transporte púbico: Card_Transport_Sharing, diálogos de compartilhar/remover, Histórico de aceite', Componente: VitrineCarteiraTransporte },
+    { id: 'pesquisas-educaui', titulo: 'Pesquisas e Feedback', nota: 'Figma ↳ Estudante › Pesquisas de satisfação: Card_Action_Date_Status, Dropdown matricula, grupo sem pesquisa', Componente: VitrinePesquisas },
     { id: 'carrossel-educaui', titulo: 'Carrossel', nota: 'Figma: Carousel e Dots_Slide', Componente: VitrineCarrossel },
     { id: 'horario-educaui', titulo: 'Seletor de horário', nota: 'Figma: Time pickers → Keyboard picker', Componente: VitrineHorario },
     { id: 'ilustracoes-educaui', titulo: 'Ilustrações', nota: 'Figma: Ilustrações → estados vazios, confirmação, feedback e apoio', Componente: VitrineIlustracoes },

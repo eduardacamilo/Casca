@@ -187,6 +187,19 @@ export const espacoDoEstudante: DadosProjeto = {
       ],
     },
     {
+      id: 'pesquisas',
+      title: 'Pesquisas e Feedback',
+      description: 'Pesquisas de entrada, saída e de satisfação dos serviços (Figma ↳ Estudante › Pesquisas de satisfação). Plano: docs/plano-pesquisas.md.',
+      profile: 'Estudante',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'Pesquisas', path: '/pesquisas-satisfacao', profile: 'Estudante', note: 'Pesquisa de Entrada, Pesquisa de Saída e Feedback sobre Serviços.', action: 'Escolha uma matrícula em "Todas matrículas".', result: 'Só as pesquisas daquele curso aparecem; o grupo sem pesquisa mostra "Sem pesquisas disponíveis".', availability: 'simulado' },
+        { title: 'Responder', path: '/pesquisas-satisfacao/responder?pesquisa=satisfacao-senai', profile: 'Estudante', note: 'Passo 1 com os emojis, passo 2 com rádios e textos; o topo mostra "Salvando..." a cada resposta.', action: 'Responda tudo e toque em próximo até "Enviar feedback".', result: 'Enviar abre "Obrigado(a) pelo feedback!" e a pesquisa passa a Concluído na lista.', availability: 'simulado' },
+        { title: 'Respostas ao feedback', path: '/pesquisas-satisfacao/respostas?pesquisa=satisfacao-sesi', profile: 'Estudante', note: 'Respostas da equipe à pesquisa SESI.', action: 'Abra o cartão e toque em "Resultados".', result: 'O anexo abre em tela cheia.', availability: 'simulado' },
+        { title: 'Pesquisas do responsável', path: '/pesquisas-satisfacao', profile: 'Responsável', note: 'Aviso: a pesquisa do responsável é diferente da do dependente.', availability: 'simulado' },
+      ],
+    },
+    {
       id: 'home-estudante-mobile',
       title: 'Home do Estudante',
       profile: 'Estudante',
@@ -203,6 +216,7 @@ export const espacoDoEstudante: DadosProjeto = {
       { entity: 'home do estudante', path: '/home-estudante-mobile', options: [{ value: 'com-notas', label: 'Com notas e destaques' }, { value: 'sem-notas', label: 'Estudante novo (sem notas, banner de curso)' }, { value: 'pos-teste', label: 'Depois do teste (oportunidades de aprendizado)' }] },
       { entity: 'notificações', path: '/notificacoes', options: [{ value: 'com-itens', label: 'Com notificações' }, { value: 'vazio', label: 'Sem notificações (estados vazios)' }] },
       { entity: 'pendência de documentação', path: '/pendencia-documentacao', options: [{ value: 'com-pendencias', label: 'Com documentos' }, { value: 'vazio', label: 'Nenhum documento pendente' }] },
+      { entity: 'pesquisas e feedback', path: '/pesquisas-satisfacao', options: [{ value: 'com-pesquisas', label: 'Com pesquisas' }, { value: 'grupo-vazio', label: 'Pesquisa de Entrada sem pesquisa' }, { value: 'vazio', label: 'Nenhuma pesquisa disponível' }] },
       { entity: 'carteira de transporte', path: '/carteira-transporte', options: [{ value: 'nao-compartilhado', label: 'Não compartilhado' }, { value: 'compartilhado', label: 'Compartilhado' }, { value: 'vazio', label: 'Nenhuma empresa de transporte' }] },
       { entity: 'assinatura de documentos', path: '/assinatura-documentos', options: [{ value: 'aguardando', label: 'Antes de assinar' }, { value: 'assinado', label: 'Depois de assinar' }, { value: 'vazio', label: 'Nenhum documento disponível' }] },
       { entity: 'certificados', path: '/certificados', options: [{ value: 'com-certificados', label: 'Com certificados' }, { value: 'vazio', label: 'Nenhum certificado' }] },

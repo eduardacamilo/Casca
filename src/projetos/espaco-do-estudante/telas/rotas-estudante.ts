@@ -36,6 +36,9 @@ export const rotasEstudante = {
   pendenciasCurso: '/pendencia-documentacao/curso',
   pendenciasDocumento: '/pendencia-documentacao/documento',
   pesquisas: '/pesquisas-satisfacao',
+  pesquisasResponder: '/pesquisas-satisfacao/responder',
+  pesquisasConcluida: '/pesquisas-satisfacao/concluida',
+  pesquisasRespostas: '/pesquisas-satisfacao/respostas',
   quadro: '/quadro-horarios',
   rematricula: '/rematricula',
   ajuda: '/central-ajuda',
@@ -48,7 +51,6 @@ export type DestinoEstudante = keyof typeof rotasEstudante
 export const telasEmConstrucao: { id: DestinoEstudante; titulo: string; figma: string; aba?: string }[] = [
   { id: 'requerimentos', titulo: 'Requerimentos', figma: 'Requerimento - NOVO › Requerimento' },
   { id: 'identificacao', titulo: 'Identificação Estudantil', figma: 'Identificação estudantil' },
-  { id: 'pesquisas', titulo: 'Pesquisa de satisfação', figma: 'Pesquisas de satisfação › Pesquisas e Feedback' },
   { id: 'quadro', titulo: 'Quadro de horários', figma: 'Quadro de horários › Quadro de horarios' },
   { id: 'rematricula', titulo: 'Rematrícula', figma: 'Rematricula - NOVO › Rematricula em andamento' },
   { id: 'ajuda', titulo: 'Central de ajuda', figma: 'Central de Ajuda - Novo › Central de ajuda - Tópicos' },
