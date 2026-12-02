@@ -224,6 +224,17 @@ export const espacoDoEstudante: DadosProjeto = {
       ],
     },
     {
+      id: 'quadro-de-horarios',
+      title: 'Quadro de horários',
+      description: 'Quadro do dia, calendário do mês, cursos e download do A4 (Figma ↳ Estudante › Quadro de horários). Plano: docs/plano-quadro-horarios.md.',
+      profile: 'Estudante',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'Quadro do dia', path: '/quadro-horarios', profile: 'Estudante', note: 'Aulas do dia com a linha da hora atual.', action: 'Toque numa aula e depois noutro dia da faixa.', result: 'Os detalhes abrem em folha e o dia troca (ou mostra Sem aula).', availability: 'simulado' },
+        { title: 'Baixar o quadro', path: '/quadro-horarios', profile: 'Estudante', note: 'Ícone de baixar na barra.', action: 'Escolha Curso e Visualização e toque em Salvar.', result: 'O A4 abre no visualizador, com baixar e Enviar por e-mail.', availability: 'simulado' },
+      ],
+    },
+    {
       id: 'home-estudante-mobile',
       title: 'Home do Estudante',
       profile: 'Estudante',
@@ -239,6 +250,7 @@ export const espacoDoEstudante: DadosProjeto = {
     query: [
       { entity: 'home do estudante', path: '/home-estudante-mobile', options: [{ value: 'com-notas', label: 'Com notas e destaques' }, { value: 'sem-notas', label: 'Estudante novo (sem notas, banner de curso)' }, { value: 'pos-teste', label: 'Depois do teste (oportunidades de aprendizado)' }] },
       { entity: 'notificações', path: '/notificacoes', options: [{ value: 'com-itens', label: 'Com notificações' }, { value: 'vazio', label: 'Sem notificações (estados vazios)' }] },
+      { entity: 'quadro de horários', path: '/quadro-horarios', options: [{ value: 'com-aulas', label: 'Com matrícula' }, { value: 'sem-matricula', label: 'Sem matrícula (Matriculado/Regular)' }] },
       { entity: 'pendência de documentação', path: '/pendencia-documentacao', options: [{ value: 'com-pendencias', label: 'Com documentos' }, { value: 'vazio', label: 'Nenhum documento pendente' }] },
       { entity: 'entrar em contato', path: '/central-ajuda/contato', options: [{ value: 'matricula', label: 'Estudante com matrícula' }, { value: 'inscricao', label: 'Inscrição (sem matrícula)' }] },
       { entity: 'identificação estudantil', path: '/identificacao-estudantil', options: [{ value: 'com-carteirinha', label: 'Com carteirinha' }, { value: 'vazio', label: 'Nenhuma identificação estudantil' }] },

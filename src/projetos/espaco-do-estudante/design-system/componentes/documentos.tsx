@@ -62,7 +62,7 @@ export type ArquivoVisualizado = { titulo: string; imagem: string; nomeDownload:
  *  imagem 360×544 a 130px do topo (Tipo=Default: cover; certificados: `ajuste="contain"`, FIT no Figma). Variante
  *  "Botão de ação": `acao` mostra a barra inferior de 80px com o botão branco em pílula (340×40, 14 Medium na cor
  *  principal), ex.: "Enviar por e-mail". Baixar simula o download salvando a imagem do documento. */
-export function VisualizadorArquivo({ arquivo, onFechar, ajuste = 'cover', acao }: { arquivo?: ArquivoVisualizado; onFechar: () => void; ajuste?: 'cover' | 'contain'; acao?: { rotulo: string; onClick?: () => void } }) {
+export function VisualizadorArquivo({ arquivo, onFechar, ajuste = 'cover', acao, aoBaixar }: { arquivo?: ArquivoVisualizado; onFechar: () => void; ajuste?: 'cover' | 'contain'; acao?: { rotulo: string; onClick?: () => void }; /** Chamado depois de iniciar o download (ex.: confirmação de sucesso). */ aoBaixar?: () => void }) {
   const [ultimo, setUltimo] = useState(arquivo)
   const caixa = useRef<HTMLDivElement>(null)
   if (arquivo && arquivo !== ultimo) setUltimo(arquivo)
@@ -74,6 +74,7 @@ export function VisualizadorArquivo({ arquivo, onFechar, ajuste = 'cover', acao 
     document.body.appendChild(a)
     a.click()
     a.remove()
+    aoBaixar?.()
   }
   return <DialogPrimitive.Root open={!!arquivo} onOpenChange={(v) => !v && onFechar()}>
     <DialogPrimitive.Portal>

@@ -27,6 +27,7 @@ import ResponderPesquisa, { PesquisaConcluida } from './telas/pesquisas/responde
 import RespostasFeedback from './telas/pesquisas/respostas'
 import CentralAjuda, { CentralAjudaTopico } from './telas/central-ajuda/central-ajuda'
 import ContatoAjuda, { ContatoConcluido } from './telas/central-ajuda/contato'
+import QuadroHorarios from './telas/quadro-horarios/quadro-horarios'
 import AtendimentoAjuda from './telas/central-ajuda/atendimento'
 import ConversaAjuda, { DetalhesConversa } from './telas/central-ajuda/conversa'
 import { PerfilContato, PerfilDados, PerfilEndereco, PerfilPolo, PerfilResponsaveis, PerfilSenha } from './telas/perfil/cadastro'
@@ -75,6 +76,7 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.ajudaTopico, title: 'Central de ajuda: tópico', group: 'Telas', icon: Smartphone, component: CentralAjudaTopico, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.ajudaContato, title: 'Central de ajuda: entrar em contato', group: 'Telas', icon: Smartphone, component: ContatoAjuda, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.ajudaContatoConcluido, title: 'Central de ajuda: mensagem enviada', group: 'Telas', icon: Smartphone, component: ContatoConcluido, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.quadro, title: 'Quadro de horários', group: 'Telas', icon: Smartphone, component: QuadroHorarios, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.atendimento, title: 'Central de ajuda: atendimento', group: 'Telas', icon: Smartphone, component: AtendimentoAjuda, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.atendimentoConversa, title: 'Central de ajuda: conversa', group: 'Telas', icon: Smartphone, component: ConversaAjuda, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.atendimentoDetalhes, title: 'Central de ajuda: detalhes do atendimento', group: 'Telas', icon: Smartphone, component: DetalhesConversa, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
