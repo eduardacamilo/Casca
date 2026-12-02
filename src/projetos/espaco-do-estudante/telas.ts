@@ -28,6 +28,17 @@ import RespostasFeedback from './telas/pesquisas/respostas'
 import CentralAjuda, { CentralAjudaTopico } from './telas/central-ajuda/central-ajuda'
 import ContatoAjuda, { ContatoConcluido } from './telas/central-ajuda/contato'
 import QuadroHorarios from './telas/quadro-horarios/quadro-horarios'
+import EditaisRematricula from './telas/rematricula/editais'
+import EditalRematricula from './telas/rematricula/edital'
+import UcsRematricula from './telas/rematricula/ucs'
+import ListaUcsRematricula from './telas/rematricula/lista-ucs'
+import RegimeRematricula from './telas/rematricula/regime'
+import ResponsavelRematricula from './telas/rematricula/responsavel'
+import RematriculaConcluida from './telas/rematricula/concluida'
+import ContratoRematricula from './telas/rematricula/contrato'
+import MetodoRematricula from './telas/rematricula/metodo'
+import ParcelasRematricula from './telas/rematricula/parcelas'
+import AssinaturaRematricula from './telas/rematricula/assinatura'
 import AtendimentoAjuda from './telas/central-ajuda/atendimento'
 import ConversaAjuda, { DetalhesConversa } from './telas/central-ajuda/conversa'
 import { PerfilContato, PerfilDados, PerfilEndereco, PerfilPolo, PerfilResponsaveis, PerfilSenha } from './telas/perfil/cadastro'
@@ -76,6 +87,17 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.ajudaTopico, title: 'Central de ajuda: tópico', group: 'Telas', icon: Smartphone, component: CentralAjudaTopico, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.ajudaContato, title: 'Central de ajuda: entrar em contato', group: 'Telas', icon: Smartphone, component: ContatoAjuda, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.ajudaContatoConcluido, title: 'Central de ajuda: mensagem enviada', group: 'Telas', icon: Smartphone, component: ContatoConcluido, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.rematricula, title: 'Rematrícula', group: 'Telas', icon: Smartphone, component: EditaisRematricula, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.rematriculaEdital, title: 'Rematrícula: detalhe do edital', group: 'Telas', icon: Smartphone, component: EditalRematricula, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.rematriculaUcs, title: 'Rematrícula: unidades curriculares', group: 'Telas', icon: Smartphone, component: UcsRematricula, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.rematriculaRegime, title: 'Rematrícula: regime de permanência', group: 'Telas', icon: Smartphone, component: RegimeRematricula, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.rematriculaUcsLista, title: 'Rematrícula: lista de unidades curriculares', group: 'Telas', icon: Smartphone, component: ListaUcsRematricula, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.rematriculaResponsavel, title: 'Rematrícula: responsável financeiro', group: 'Telas', icon: Smartphone, component: ResponsavelRematricula, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.rematriculaConcluida, title: 'Rematrícula: conclusão', group: 'Telas', icon: Smartphone, component: RematriculaConcluida, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.rematriculaContrato, title: 'Rematrícula: informações de contrato', group: 'Telas', icon: Smartphone, component: ContratoRematricula, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.rematriculaMetodo, title: 'Rematrícula: método de pagamento', group: 'Telas', icon: Smartphone, component: MetodoRematricula, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.rematriculaParcelas, title: 'Rematrícula: visualizar parcelas', group: 'Telas', icon: Smartphone, component: ParcelasRematricula, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.rematriculaAssinatura, title: 'Rematrícula: assinatura do contrato', group: 'Telas', icon: Smartphone, component: AssinaturaRematricula, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.quadro, title: 'Quadro de horários', group: 'Telas', icon: Smartphone, component: QuadroHorarios, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.atendimento, title: 'Central de ajuda: atendimento', group: 'Telas', icon: Smartphone, component: AtendimentoAjuda, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.atendimentoConversa, title: 'Central de ajuda: conversa', group: 'Telas', icon: Smartphone, component: ConversaAjuda, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },

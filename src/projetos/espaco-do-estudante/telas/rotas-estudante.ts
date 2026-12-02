@@ -41,6 +41,16 @@ export const rotasEstudante = {
   pesquisasRespostas: '/pesquisas-satisfacao/respostas',
   quadro: '/quadro-horarios',
   rematricula: '/rematricula',
+  rematriculaEdital: '/rematricula/edital',
+  rematriculaUcs: '/rematricula/ucs',
+  rematriculaUcsLista: '/rematricula/ucs/lista',
+  rematriculaRegime: '/rematricula/regime',
+  rematriculaResponsavel: '/rematricula/responsavel',
+  rematriculaContrato: '/rematricula/contrato',
+  rematriculaMetodo: '/rematricula/contrato/metodo',
+  rematriculaParcelas: '/rematricula/contrato/parcelas',
+  rematriculaAssinatura: '/rematricula/assinatura',
+  rematriculaConcluida: '/rematricula/concluida',
   ajuda: '/central-ajuda',
   ajudaTopico: '/central-ajuda/topico',
   ajudaContato: '/central-ajuda/contato',
@@ -55,5 +65,4 @@ export type DestinoEstudante = keyof typeof rotasEstudante
 // Telas ainda não prototipadas: título, quadro correspondente no Figma (↳ Estudante) e aba ativa da barra inferior.
 export const telasEmConstrucao: { id: DestinoEstudante; titulo: string; figma: string; aba?: string }[] = [
   { id: 'requerimentos', titulo: 'Requerimentos', figma: 'Requerimento - NOVO › Requerimento' },
-  { id: 'rematricula', titulo: 'Rematrícula', figma: 'Rematricula - NOVO › Rematricula em andamento' },
 ]

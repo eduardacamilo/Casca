@@ -132,7 +132,7 @@ export function CartaoResolvido({ resposta, onSim, onNao }: { resposta?: 'sim' |
   </>
 }
 /** Feedback Modal (49772): "Queremos saber sua opinião!", nota de 1 (Muito Difícil) a 7 (Muito Fácil), comentário (0/500) e Enviar. */
-export function FeedbackAtendimento({ aberto, onFechar, onEnviar }: { aberto: boolean; onFechar: () => void; onEnviar: (nota: number, comentario: string) => void }) {
+export function FeedbackAtendimento({ aberto, onFechar, onEnviar, pergunta = 'Como você avalia sua experiência com a central de ajuda?', maximo = 7, rotuloMin = 'Muito Difícil', rotuloMax = 'Muito Fácil', placeholder = 'Conte como foi a sua experiência' }: { aberto: boolean; onFechar: () => void; onEnviar: (nota: number, comentario: string) => void; pergunta?: string; maximo?: number; rotuloMin?: string; rotuloMax?: string; placeholder?: string }) {
   const [nota, setNota] = useState<number>()
   const [comentario, setComentario] = useState('')
   useEffect(() => { if (aberto) { setNota(undefined); setComentario('') } }, [aberto])
@@ -140,14 +140,14 @@ export function FeedbackAtendimento({ aberto, onFechar, onEnviar }: { aberto: bo
     rodape={<div className="bg-white px-4 py-2"><button type="button" disabled={nota === undefined} onClick={() => nota !== undefined && onEnviar(nota, comentario)} className="h-10 w-full rounded-full bg-[var(--edu-p-600)] text-sm leading-5 font-medium tracking-[0.1px] text-white active:opacity-90 disabled:bg-[#1A1B23]/[0.12] disabled:text-[#15161F]/40">Enviar</button></div>}>
     <div className="flex flex-col gap-4 px-4 pt-6 pb-4">
       <h2 className="text-center text-[22px] leading-7 !font-bold !text-[#15161F]">Queremos saber sua opinião!</h2>
-      <p className="text-center text-base leading-6 font-medium tracking-[0.15px] text-[#15161F]">Como você avalia sua experiência com a central de ajuda?</p>
+      <p className="text-center text-base leading-6 font-medium tracking-[0.15px] text-[#15161F]">{pergunta}</p>
       <div>
-        <div role="radiogroup" aria-label="Nota de 1 a 7" className="flex justify-between gap-2">
-          {[1, 2, 3, 4, 5, 6, 7].map((n) => <button key={n} type="button" role="radio" aria-checked={nota === n} onClick={() => setNota(n)} className={cn('h-11 min-w-0 flex-1 rounded-full border text-base leading-6 tracking-[0.5px]', nota === n ? 'border-transparent bg-[var(--edu-p-600)] text-white' : 'border-[#E1E7F8] bg-white text-[#15161F]')}>{n}</button>)}
+        <div role="radiogroup" aria-label={`Nota de 1 a ${maximo}`} className="flex justify-between gap-2">
+          {Array.from({ length: maximo }, (_, i) => i + 1).map((n) => <button key={n} type="button" role="radio" aria-checked={nota === n} onClick={() => setNota(n)} className={cn('h-11 min-w-0 flex-1 rounded-full border text-base leading-6 tracking-[0.5px]', nota === n ? 'border-transparent bg-[var(--edu-p-600)] text-white' : 'border-[#E1E7F8] bg-white text-[#15161F]')}>{n}</button>)}
         </div>
-        <div className="flex justify-between pt-2 text-xs leading-4 tracking-[0.4px] text-[#444655]"><span>Muito Difícil</span><span>Muito Fácil</span></div>
+        <div className="flex justify-between pt-2 text-xs leading-4 tracking-[0.4px] text-[#444655]"><span>{rotuloMin}</span><span>{rotuloMax}</span></div>
       </div>
-      <CampoTextoPesquisa rotulo="Comentário" placeholder="Conte como foi a sua experiência" valor={comentario} onChange={setComentario} limite={500} altura={104} />
+      <CampoTextoPesquisa rotulo="Comentário" placeholder={placeholder} valor={comentario} onChange={setComentario} limite={500} altura={104} />
     </div>
   </FolhaModal>
 }export function LinhaTempoAtendimento({ etapas }: { etapas: { titulo: string; data: string }[] }) {
