@@ -24,6 +24,9 @@ import { avisoLegal, politicaDePrivacidade, termosDeUso } from './textos'
 // enquanto; Sair fica sem ação até a tela de login. O perfil Responsável da casca troca Polo EaD por Responsáveis.
 const cor = 'text-[#15161F]'
 let temaEscuro = false
+/** Interruptor "Tema escuro" do Perfil (guardado enquanto o protótipo está aberto). Por enquanto só a Identificação
+ *  Estudantil usa (decisão do plano-identificacao); o tema escuro do app inteiro fica para depois. */
+export const temaEscuroLigado = () => temaEscuro
 export default function Perfil() {
   const navegar = useNavegarComTransicao()
   const responsavel = useProfile() === 'Responsável'

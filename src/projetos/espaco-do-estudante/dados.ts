@@ -200,6 +200,18 @@ export const espacoDoEstudante: DadosProjeto = {
       ],
     },
     {
+      id: 'identificacao',
+      title: 'Identificação Estudantil',
+      description: 'Carteirinha digital por instituição, com a animação de abertura (Figma ↳ Estudante › Identificação estudantil). Plano: docs/plano-identificacao.md.',
+      profile: 'Estudante',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'Home', path: '/home-estudante-mobile', profile: 'Estudante', note: 'Cartão "Identificação Estudantil" no Quadro de horário.', action: 'Toque no cartão.', result: 'A carteirinha abre com a animação (SESI no Padrão).', availability: 'simulado' },
+        { title: 'Carteirinha SENAI', path: '/identificacao-estudantil', profile: 'Estudante: Técnico', note: 'Fundo e logos do SENAI.', availability: 'simulado' },
+        { title: 'Carteirinha UNI SENAI', path: '/identificacao-estudantil', profile: 'Estudante: Uni Senai', note: 'Ligue o "Tema escuro" no Perfil para ver a versão escura.', availability: 'simulado' },
+      ],
+    },
+    {
       id: 'home-estudante-mobile',
       title: 'Home do Estudante',
       profile: 'Estudante',
@@ -216,6 +228,7 @@ export const espacoDoEstudante: DadosProjeto = {
       { entity: 'home do estudante', path: '/home-estudante-mobile', options: [{ value: 'com-notas', label: 'Com notas e destaques' }, { value: 'sem-notas', label: 'Estudante novo (sem notas, banner de curso)' }, { value: 'pos-teste', label: 'Depois do teste (oportunidades de aprendizado)' }] },
       { entity: 'notificações', path: '/notificacoes', options: [{ value: 'com-itens', label: 'Com notificações' }, { value: 'vazio', label: 'Sem notificações (estados vazios)' }] },
       { entity: 'pendência de documentação', path: '/pendencia-documentacao', options: [{ value: 'com-pendencias', label: 'Com documentos' }, { value: 'vazio', label: 'Nenhum documento pendente' }] },
+      { entity: 'identificação estudantil', path: '/identificacao-estudantil', options: [{ value: 'com-carteirinha', label: 'Com carteirinha' }, { value: 'vazio', label: 'Nenhuma identificação estudantil' }] },
       { entity: 'pesquisas e feedback', path: '/pesquisas-satisfacao', options: [{ value: 'com-pesquisas', label: 'Com pesquisas' }, { value: 'grupo-vazio', label: 'Pesquisa de Entrada sem pesquisa' }, { value: 'vazio', label: 'Nenhuma pesquisa disponível' }] },
       { entity: 'carteira de transporte', path: '/carteira-transporte', options: [{ value: 'nao-compartilhado', label: 'Não compartilhado' }, { value: 'compartilhado', label: 'Compartilhado' }, { value: 'vazio', label: 'Nenhuma empresa de transporte' }] },
       { entity: 'assinatura de documentos', path: '/assinatura-documentos', options: [{ value: 'aguardando', label: 'Antes de assinar' }, { value: 'assinado', label: 'Depois de assinar' }, { value: 'vazio', label: 'Nenhum documento disponível' }] },

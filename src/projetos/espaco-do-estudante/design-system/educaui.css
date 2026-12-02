@@ -496,3 +496,6 @@ html.ds-educaui table[data-linhas] tbody tr:hover > :is(td, th):not([rowspan]) {
 html.ds-educaui [data-slot="table-body"] [data-slot="table-row"][data-novo],
 html.ds-educaui [data-slot="table-body"] [data-slot="table-row"][data-novo] [data-slot="table-cell"] { background-color: var(--edu-p-100); animation: linha-nova 1.4s ease-in-out 4; }
 html.ds-educaui [data-slot="table-body"] [data-slot="table-row"][data-novo] [data-slot="table-cell"]:first-child { box-shadow: inset 4px 0 0 var(--edu-p-600); }
+
+/* Identificação Estudantil: o anel da carteirinha gira sem parar (Figma: 4 variantes, 90° a cada 5 s, linear). */
+@keyframes girar-anel { to { rotate: 360deg; } }

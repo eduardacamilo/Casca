@@ -22,6 +22,7 @@ import Certificados from './telas/certificados/certificados'
 import AssinaturaDocumentos, { AssinaturaDocumento } from './telas/assinaturas/assinaturas'
 import CarteiraTransporte, { CarteiraTermo } from './telas/carteira-transporte/carteira-transporte'
 import PesquisasFeedback from './telas/pesquisas/pesquisas'
+import IdentificacaoEstudantil from './telas/identificacao/identificacao'
 import ResponderPesquisa, { PesquisaConcluida } from './telas/pesquisas/responder'
 import RespostasFeedback from './telas/pesquisas/respostas'
 import { PerfilContato, PerfilDados, PerfilEndereco, PerfilPolo, PerfilResponsaveis, PerfilSenha } from './telas/perfil/cadastro'
@@ -63,6 +64,7 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.assinaturasDocumento, title: 'Assinatura de documentos: documento', group: 'Telas', icon: Smartphone, component: AssinaturaDocumento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.carteira, title: 'Carteira de transporte público', group: 'Telas', icon: Smartphone, component: CarteiraTransporte, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.carteiraTermo, title: 'Carteira de transporte: termo de aceite', group: 'Telas', icon: Smartphone, component: CarteiraTermo, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.identificacao, title: 'Identificação Estudantil', group: 'Telas', icon: Smartphone, component: IdentificacaoEstudantil, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.pesquisas, title: 'Pesquisas e Feedback', group: 'Telas', icon: Smartphone, component: PesquisasFeedback, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.pesquisasResponder, title: 'Pesquisas e Feedback: responder', group: 'Telas', icon: Smartphone, component: ResponderPesquisa, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.pesquisasConcluida, title: 'Pesquisas e Feedback: concluída', group: 'Telas', icon: Smartphone, component: PesquisaConcluida, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
