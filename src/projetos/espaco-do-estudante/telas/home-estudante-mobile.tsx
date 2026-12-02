@@ -24,6 +24,7 @@ import { FolhaNoticia, type Noticia } from './folha-noticia'
 import { FolhaCurso, MenuMaisOpcoes } from './home-extras'
 import { Carrossel } from '../design-system/componentes/carrossel'
 import { BotaoSuporte } from '../design-system/componentes/flutuantes'
+import { totalNaoLidas, useConversas } from './central-ajuda/conversas'
 import { GrupoQuadroHorario } from '../design-system/componentes/quadro-horario'
 import { instituicaoDoTema } from '../design-system/componentes/instituicao'
 import { profileOf } from '@/journey/profiles'
@@ -107,6 +108,7 @@ export default function HomeEstudanteMobile() {
   const navigate = useNavigate()
   // Cartão de identificação da instituição do curso escolhido na casca (Padrão = SESI)
   const instituicao = instituicaoDoTema(profileOf(useProfile()).tema)
+  const naoLidasSuporte = totalNaoLidas(useConversas())
   const ir = (destino: DestinoEstudante) => navigate(rotasEstudante[destino])
   // Menu de serviços: aberto pelo atalho "Mais opções" ou pela busca (no Figma, a busca abre o mesmo menu)
   const [menu, setMenu] = useState<false | 'menu' | 'busca'>(false)
@@ -119,7 +121,7 @@ export default function HomeEstudanteMobile() {
         <p className="mb-6 rounded-xl border border-dashed p-4 text-sm text-muted-foreground"><strong className="text-foreground">Home do app</strong> do Figma (Espaço do Estudante - EducaUI, seção Home, quadro <code>Home</code>), com os componentes do EducaUI. Troque o curso no subperfil do Estudante para ver o tema. Dados fictícios.</p>
       </>}
       <TelaMobile barraSuperior={false} classeTopo="bg-[var(--edu-p-600)]" semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]" rodape={<RodapeEstudante ativo="inicio" />}
-        flutuante={!semNotas && <BotaoSuporte contador={5} onClick={() => ir('atendimento')} className="top-[7px] -left-0.5" />}>
+        flutuante={!semNotas && <BotaoSuporte contador={naoLidasSuporte || undefined} onClick={() => ir('atendimento')} className="top-[7px] -left-0.5" />}>
         {/* Cabeçalho (Figma "User=Estudante"): Schemes/Primary, raio 16 embaixo, 16px de margem e 16px entre blocos */}
         <header className="space-y-4 rounded-b-2xl bg-[var(--edu-p-600)] px-4 pt-1 pb-4 text-white">
           <div className="flex items-center gap-4">

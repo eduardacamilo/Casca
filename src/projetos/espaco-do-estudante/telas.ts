@@ -25,6 +25,10 @@ import PesquisasFeedback from './telas/pesquisas/pesquisas'
 import IdentificacaoEstudantil from './telas/identificacao/identificacao'
 import ResponderPesquisa, { PesquisaConcluida } from './telas/pesquisas/responder'
 import RespostasFeedback from './telas/pesquisas/respostas'
+import CentralAjuda, { CentralAjudaTopico } from './telas/central-ajuda/central-ajuda'
+import ContatoAjuda, { ContatoConcluido } from './telas/central-ajuda/contato'
+import AtendimentoAjuda from './telas/central-ajuda/atendimento'
+import ConversaAjuda, { DetalhesConversa } from './telas/central-ajuda/conversa'
 import { PerfilContato, PerfilDados, PerfilEndereco, PerfilPolo, PerfilResponsaveis, PerfilSenha } from './telas/perfil/cadastro'
 import { criarTelaEmConstrucao } from './telas/em-construcao'
 import { rotasEstudante, telasEmConstrucao } from './telas/rotas-estudante'
@@ -67,6 +71,13 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.identificacao, title: 'Identificação Estudantil', group: 'Telas', icon: Smartphone, component: IdentificacaoEstudantil, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.pesquisas, title: 'Pesquisas e Feedback', group: 'Telas', icon: Smartphone, component: PesquisasFeedback, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.pesquisasResponder, title: 'Pesquisas e Feedback: responder', group: 'Telas', icon: Smartphone, component: ResponderPesquisa, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.ajuda, title: 'Central de ajuda', group: 'Telas', icon: Smartphone, component: CentralAjuda, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.ajudaTopico, title: 'Central de ajuda: tópico', group: 'Telas', icon: Smartphone, component: CentralAjudaTopico, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.ajudaContato, title: 'Central de ajuda: entrar em contato', group: 'Telas', icon: Smartphone, component: ContatoAjuda, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.ajudaContatoConcluido, title: 'Central de ajuda: mensagem enviada', group: 'Telas', icon: Smartphone, component: ContatoConcluido, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.atendimento, title: 'Central de ajuda: atendimento', group: 'Telas', icon: Smartphone, component: AtendimentoAjuda, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.atendimentoConversa, title: 'Central de ajuda: conversa', group: 'Telas', icon: Smartphone, component: ConversaAjuda, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.atendimentoDetalhes, title: 'Central de ajuda: detalhes do atendimento', group: 'Telas', icon: Smartphone, component: DetalhesConversa, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.pesquisasConcluida, title: 'Pesquisas e Feedback: concluída', group: 'Telas', icon: Smartphone, component: PesquisaConcluida, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.pesquisasRespostas, title: 'Pesquisas e Feedback: respostas', group: 'Telas', icon: Smartphone, component: RespostasFeedback, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.descubra, title: 'Descubra seu futuro', group: 'Telas', icon: Smartphone, component: DescubraSeuFuturo, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },

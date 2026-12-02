@@ -42,7 +42,12 @@ export const rotasEstudante = {
   quadro: '/quadro-horarios',
   rematricula: '/rematricula',
   ajuda: '/central-ajuda',
+  ajudaTopico: '/central-ajuda/topico',
+  ajudaContato: '/central-ajuda/contato',
+  ajudaContatoConcluido: '/central-ajuda/contato/concluido',
   atendimento: '/central-ajuda/atendimento',
+  atendimentoConversa: '/central-ajuda/conversa',
+  atendimentoDetalhes: '/central-ajuda/conversa/detalhes',
   descubra: '/descubra-seu-futuro',
 } as const
 export type DestinoEstudante = keyof typeof rotasEstudante
@@ -52,6 +57,4 @@ export const telasEmConstrucao: { id: DestinoEstudante; titulo: string; figma: s
   { id: 'requerimentos', titulo: 'Requerimentos', figma: 'Requerimento - NOVO › Requerimento' },
   { id: 'quadro', titulo: 'Quadro de horários', figma: 'Quadro de horários › Quadro de horarios' },
   { id: 'rematricula', titulo: 'Rematrícula', figma: 'Rematricula - NOVO › Rematricula em andamento' },
-  { id: 'ajuda', titulo: 'Central de ajuda', figma: 'Central de Ajuda - Novo › Central de ajuda - Tópicos' },
-  { id: 'atendimento', titulo: 'Atendimento', figma: 'Central de Ajuda - Novo › Central de ajuda - Atendimento' },
 ]

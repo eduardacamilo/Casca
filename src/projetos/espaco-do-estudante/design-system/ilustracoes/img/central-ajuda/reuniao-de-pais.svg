@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="196" viewBox="0 0 480 196">
+  <rect width="480" height="196" fill="#FBEF7E"/>
+  <g stroke="#9DB7E6" stroke-width="1.5" opacity="0.8">
+    <line x1="0" y1="24" x2="480" y2="24"/><line x1="0" y1="52" x2="480" y2="52"/><line x1="0" y1="80" x2="480" y2="80"/>
+    <line x1="0" y1="108" x2="480" y2="108"/><line x1="0" y1="136" x2="480" y2="136"/><line x1="0" y1="164" x2="480" y2="164"/>
+  </g>
+  <line x1="40" y1="0" x2="40" y2="196" stroke="#E87A7A" stroke-width="1.5" opacity="0.7"/>
+  <text x="240" y="92" text-anchor="middle" font-family="'Segoe Print','Bradley Hand','Comic Sans MS',cursive" font-size="58" font-weight="700" fill="#0B2D6B" transform="rotate(-4 240 98)">REUNIÃO</text>
+  <text x="240" y="156" text-anchor="middle" font-family="'Segoe Print','Bradley Hand','Comic Sans MS',cursive" font-size="58" font-weight="700" fill="#0B2D6B" transform="rotate(-4 240 98)">DE PAIS</text>
+  <path d="M418 -6 C 446 -4 452 26 436 44 C 424 56 408 40 420 28 L 440 8" fill="none" stroke="#C0392B" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -139,10 +139,10 @@ export function PerguntaEmojis({ pergunta, valor, onChange }: { pergunta: string
   </div>
 }
 
-export function CampoTextoPesquisa({ valor, onChange, placeholder, limite = 300, rotulo }: { valor: string; onChange: (v: string) => void; placeholder?: string; limite?: number; rotulo: string }) {
+export function CampoTextoPesquisa({ valor, onChange, placeholder, limite = 300, rotulo, altura = 180 }: { valor: string; onChange: (v: string) => void; placeholder?: string; limite?: number; rotulo: string; altura?: number }) {
   return <div className="flex flex-col">
     <textarea aria-label={rotulo} value={valor} maxLength={limite} placeholder={placeholder} onChange={(e) => onChange(e.target.value)}
-      className="h-[180px] resize-none rounded-lg bg-[#F2F4F6] px-3 py-2 text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#15161F] focus:ring-2 focus:ring-[var(--edu-p-600)]" />
+      style={{ height: altura }} className="resize-none rounded-lg bg-[#F2F4F6] px-3 py-2 text-base leading-6 tracking-[0.5px] text-[#15161F] outline-none placeholder:text-[#15161F] focus:ring-2 focus:ring-[var(--edu-p-600)]" />
     <p className="pt-1 pr-3 pl-4 text-right text-xs leading-4 tracking-[0.4px] text-[#8B8B97]">{valor.length}/{limite}</p>
   </div>
 }
@@ -183,9 +183,9 @@ export function BarraPesquisa({ progresso, onAnterior, onProximo, proximoDesativ
 
 /** Conclusão (7457): Ilustra_Ok 240px, título 22/28 e texto 16/24 centralizados, Card_Summary_Details (#F2F4F6, raio 8,
  *  padding 12 16: título 14/20 Medium, divisória e as linhas Data/Hora 12/16) e o botão Sair (contorno). */
-export function ConclusaoPesquisa({ titulo, texto, resumo, linhas, onSair }: { titulo: string; texto: string; resumo: string; linhas: [string, string][]; onSair: () => void }) {
+export function ConclusaoPesquisa({ titulo, texto, resumo, linhas, onSair, ilustracao = 'confirmacao', tamanhoIlustracao = 256 }: { titulo: string; texto: string; resumo: string; linhas: [string, string][]; onSair: () => void; ilustracao?: 'confirmacao' | 'email'; tamanhoIlustracao?: number }) {
   return <div className="flex min-h-full flex-col justify-center gap-6 p-4">
-    <Ilustracao nome="confirmacao" tamanho={256} className="mx-auto" />
+    <Ilustracao nome={ilustracao} tamanho={tamanhoIlustracao} className="mx-auto" />
     <div className="flex flex-col gap-3 text-center text-[#15161F]">
       <h1 className="text-[22px] leading-7 !font-normal !text-[#15161F]">{titulo}</h1>
       <p className="text-base leading-6 tracking-[0.5px]">{texto}</p>

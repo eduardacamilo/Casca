@@ -212,6 +212,18 @@ export const espacoDoEstudante: DadosProjeto = {
       ],
     },
     {
+      id: 'central-ajuda',
+      title: 'Central de ajuda',
+      description: 'FAQ, atendimento e contato (Figma ↳ Estudante › Central de Ajuda - Novo). Plano: docs/plano-central-ajuda.md.',
+      profile: 'Estudante',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'FAQ', path: '/central-ajuda', profile: 'Estudante', note: 'Tópicos do FAQ com busca.', action: 'Toque em "Conta" e depois numa pergunta.', result: 'A resposta sobe numa folha, com 👍 e 👎.', availability: 'simulado' },
+        { title: 'Entrar em contato', path: '/central-ajuda/contato', profile: 'Estudante', note: 'Formulário com matrícula, setor, assunto, mensagem e anexo.', action: 'Escolha matrícula, setor e assunto, escreva a mensagem e toque em Enviar.', result: 'Aparece "Mensagem enviada com sucesso!" e a conversa nova fica guardada para o Atendimento.', availability: 'simulado' },
+        { title: 'Atendimento', path: '/central-ajuda/atendimento', profile: 'Estudante', note: 'Lista de conversas com filtros e busca.', action: 'Toque em Acesso a conta e escreva uma mensagem.', result: 'A conversa abre, as novas zeram e a mensagem recebe uma resposta automática.', availability: 'simulado' },
+      ],
+    },
+    {
       id: 'home-estudante-mobile',
       title: 'Home do Estudante',
       profile: 'Estudante',
@@ -228,6 +240,7 @@ export const espacoDoEstudante: DadosProjeto = {
       { entity: 'home do estudante', path: '/home-estudante-mobile', options: [{ value: 'com-notas', label: 'Com notas e destaques' }, { value: 'sem-notas', label: 'Estudante novo (sem notas, banner de curso)' }, { value: 'pos-teste', label: 'Depois do teste (oportunidades de aprendizado)' }] },
       { entity: 'notificações', path: '/notificacoes', options: [{ value: 'com-itens', label: 'Com notificações' }, { value: 'vazio', label: 'Sem notificações (estados vazios)' }] },
       { entity: 'pendência de documentação', path: '/pendencia-documentacao', options: [{ value: 'com-pendencias', label: 'Com documentos' }, { value: 'vazio', label: 'Nenhum documento pendente' }] },
+      { entity: 'entrar em contato', path: '/central-ajuda/contato', options: [{ value: 'matricula', label: 'Estudante com matrícula' }, { value: 'inscricao', label: 'Inscrição (sem matrícula)' }] },
       { entity: 'identificação estudantil', path: '/identificacao-estudantil', options: [{ value: 'com-carteirinha', label: 'Com carteirinha' }, { value: 'vazio', label: 'Nenhuma identificação estudantil' }] },
       { entity: 'pesquisas e feedback', path: '/pesquisas-satisfacao', options: [{ value: 'com-pesquisas', label: 'Com pesquisas' }, { value: 'grupo-vazio', label: 'Pesquisa de Entrada sem pesquisa' }, { value: 'vazio', label: 'Nenhuma pesquisa disponível' }] },
       { entity: 'carteira de transporte', path: '/carteira-transporte', options: [{ value: 'nao-compartilhado', label: 'Não compartilhado' }, { value: 'compartilhado', label: 'Compartilhado' }, { value: 'vazio', label: 'Nenhuma empresa de transporte' }] },
