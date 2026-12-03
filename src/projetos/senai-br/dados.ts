@@ -1,6 +1,7 @@
 // SENAI BR: identidade, perfis, jornadas, estados de preview e rastreabilidade do projeto.
 // As telas ficam em ./telas.ts (registradas em src/projetos/telas.ts).
 import type { DadosProjeto } from '../tipos'
+import { designSystemSenaiBr } from './design-system'
 
 export const senaiBr: DadosProjeto = {
   id: 'senai-br',
@@ -13,10 +14,9 @@ export const senaiBr: DadosProjeto = {
     rotaInicialCelular: '/',
     apresentacao: { versao: '0.1', situacao: 'Em desenvolvimento' },
   },
-  // Sem designSystem: usa o tema neutro da casca (shadcn/ui padrão).
-  // Adicione perfis, jornadas e estados conforme o projeto evoluir.
+  designSystem: designSystemSenaiBr,
   perfis: [
-    { name: 'Usuário Padrão', color: '#E30613', user: { nome: 'Usuário Exemplo', email: 'usuario@senai.br', cargo: 'Visitante' } },
+    { name: 'Usuário Padrão', color: '#E84910', user: { nome: 'Usuário Exemplo', email: 'usuario@senai.br', cargo: 'Visitante' } },
   ],
   jornadas: [],
   estados: { query: [], routes: [] },

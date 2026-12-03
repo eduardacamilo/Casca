@@ -1,0 +1,275 @@
+{
+  "Family": {
+    "Brand": {
+      "$type": "string",
+      "$value": "Open Sans",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3747:26",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.family.brand"
+        },
+        "com.figma.type": "string"
+      }
+    },
+    "Plain": {
+      "$type": "string",
+      "$value": "Open Sans",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3747:27",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.family.plain"
+        },
+        "com.figma.type": "string"
+      }
+    }
+  },
+  "Weight": {
+    "Regular": {
+      "$type": "number",
+      "$value": 400,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3825:10",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.weight.regular"
+        }
+      }
+    },
+    "Medium": {
+      "$type": "number",
+      "$value": 600,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3825:13",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.weight.medium"
+        }
+      }
+    },
+    "Semibold": {
+      "$type": "number",
+      "$value": 600,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3825:15",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.weight.semiBold"
+        }
+      }
+    },
+    "Bold": {
+      "$type": "number",
+      "$value": 700,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3825:14",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.weight.bold"
+        }
+      }
+    }
+  },
+  "Line": {
+    "XXXS": {
+      "$type": "number",
+      "$value": 14,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3802:381",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.line.xxxs"
+        }
+      }
+    },
+    "XXS": {
+      "$type": "number",
+      "$value": 18,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3802:380",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.line.xxs"
+        }
+      }
+    },
+    "XS": {
+      "$type": "number",
+      "$value": 20,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3802:379",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.line.xs"
+        }
+      }
+    },
+    "S": {
+      "$type": "number",
+      "$value": 24,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3802:378",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.line.s"
+        }
+      }
+    },
+    "M": {
+      "$type": "number",
+      "$value": 28,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3802:377",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.line.m"
+        }
+      }
+    },
+    "L": {
+      "$type": "number",
+      "$value": 30,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3802:376",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.line.l"
+        }
+      }
+    },
+    "XL": {
+      "$type": "number",
+      "$value": 34,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3802:375",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.line.xl"
+        }
+      }
+    },
+    "XXL": {
+      "$type": "number",
+      "$value": 48,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3802:374",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.line.xxl"
+        }
+      }
+    },
+    "XXXL": {
+      "$type": "number",
+      "$value": 64,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3802:383",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.line.xxxl"
+        }
+      }
+    },
+    "4XL": {
+      "$type": "number",
+      "$value": 78,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3802:382",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.line[\"4xl\"]"
+        }
+      }
+    }
+  },
+  "Size": {
+    "XXXS": {
+      "$type": "number",
+      "$value": 10,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3802:373",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.size.xxxs"
+        }
+      }
+    },
+    "XXS": {
+      "$type": "number",
+      "$value": 12,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3802:372",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.size.xxs"
+        }
+      }
+    },
+    "XS": {
+      "$type": "number",
+      "$value": 14,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3802:371",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.size.xs"
+        }
+      }
+    },
+    "S": {
+      "$type": "number",
+      "$value": 16,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3802:370",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.size.s"
+        }
+      }
+    },
+    "M": {
+      "$type": "number",
+      "$value": 18,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3802:369",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.size.m"
+        }
+      }
+    },
+    "L": {
+      "$type": "number",
+      "$value": 20,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3802:368",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.size.l"
+        }
+      }
+    },
+    "XL": {
+      "$type": "number",
+      "$value": 24,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3802:367",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.size.xl"
+        }
+      }
+    },
+    "XXL": {
+      "$type": "number",
+      "$value": 34,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3802:366",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.size.xxl"
+        }
+      }
+    },
+    "XXXL": {
+      "$type": "number",
+      "$value": 48,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3802:365",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.size.xxxl"
+        }
+      }
+    },
+    "4XL": {
+      "$type": "number",
+      "$value": 60,
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3802:298",
+        "com.figma.codeSyntax": {
+          "WEB": "theme.typography.size[\"4xs\"]"
+        }
+      }
+    }
+  },
+  "$extensions": {
+    "com.figma.modeName": "Desktop"
+  }
+}

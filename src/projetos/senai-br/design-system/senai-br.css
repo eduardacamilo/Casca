@@ -1,0 +1,404 @@
+/* Design System SENAI BR
+ * Gerado a partir das variáveis do Figma
+ * Fonte: Open Sans | Cores: Primary (laranja), Secondary (azul)
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+
+/* ========================================
+   TEMA LIGHT (padrão)
+   ======================================== */
+html.ds-senai-br {
+  /* Fonte */
+  --font-family-brand: 'Open Sans', sans-serif;
+  --font-family-plain: 'Open Sans', sans-serif;
+
+  /* ---- COLOR PRIMITIVES ---- */
+  
+  /* Primary (Laranja SENAI) */
+  --color-primary-50: #FFF6ED;
+  --color-primary-100: #FEEAD6;
+  --color-primary-200: #FDD1AB;
+  --color-primary-300: #FBB076;
+  --color-primary-400: #F8833F;
+  --color-primary-500: #F5631A;
+  --color-primary-600: #E84910; /* Principal */
+  --color-primary-700: #BF340F;
+  --color-primary-800: #982B14;
+  --color-primary-900: #7A2614;
+  --color-primary-950: #421008;
+
+  /* Secondary (Azul) */
+  --color-secondary-50: #EEF7FF;
+  --color-secondary-100: #D8EDFF;
+  --color-secondary-200: #BAE0FF;
+  --color-secondary-300: #8BCFFF;
+  --color-secondary-400: #54B2FF;
+  --color-secondary-500: #2D90FF;
+  --color-secondary-600: #1670FA;
+  --color-secondary-700: #0F59E6;
+  --color-secondary-800: #1348BA;
+  --color-secondary-900: #164194; /* Brand Text */
+  --color-secondary-950: #122859;
+
+  /* Neutral */
+  --color-neutral-50: #FFFFFF;
+  --color-neutral-100: #F5F5F5;
+  --color-neutral-150: #E4E8E9;
+  --color-neutral-200: #D4D7D9;
+  --color-neutral-300: #B0B5B9;
+  --color-neutral-400: #8A9095;
+  --color-neutral-500: #6D7378;
+  --color-neutral-600: #565B5F;
+  --color-neutral-700: #464A4D;
+  --color-neutral-800: #3D4448;
+  --color-neutral-900: #383E41;
+  --color-neutral-950: #22272A;
+
+  /* Danger */
+  --color-danger-50: #FEF2F2;
+  --color-danger-100: #FEE2E2;
+  --color-danger-200: #FECACA;
+  --color-danger-300: #FCA5A5;
+  --color-danger-400: #F87171;
+  --color-danger-500: #EF4444;
+  --color-danger-600: #E31A1A; /* Principal */
+  --color-danger-700: #B91C1C;
+  --color-danger-800: #991B1B;
+  --color-danger-900: #7F1D1D;
+
+  /* Success */
+  --color-success-50: #ECFDF5;
+  --color-success-100: #D1FAE5;
+  --color-success-200: #A7F3D0;
+  --color-success-300: #6EE7B7;
+  --color-success-400: #34D399;
+  --color-success-500: #10B981;
+  --color-success-600: #059669;
+  --color-success-700: #008257; /* Principal */
+  --color-success-800: #065F46;
+  --color-success-900: #064E3B;
+
+  /* Warning */
+  --color-warning-50: #FFFBEB;
+  --color-warning-100: #FEF3C7;
+  --color-warning-200: #FDE68A;
+  --color-warning-300: #FCD34D;
+  --color-warning-400: #FBBF24;
+  --color-warning-500: #F59E0B;
+  --color-warning-600: #D97706;
+  --color-warning-700: #B45309;
+  --color-warning-800: #92400E;
+  --color-warning-900: #78350F;
+
+  /* ---- TOKENS SEMÂNTICOS (Light Mode) ---- */
+  
+  /* Background */
+  --background: var(--color-neutral-50);
+  --background-subtle: var(--color-neutral-100);
+  --background-muted: var(--color-neutral-150);
+  --background-primary: var(--color-primary-600);
+  --background-secondary: var(--color-secondary-500);
+  --background-danger: var(--color-danger-600);
+  --background-success: var(--color-success-700);
+  --background-warning: var(--color-warning-500);
+
+  /* Foreground (texto) */
+  --foreground: var(--color-neutral-950);
+  --foreground-muted: var(--color-neutral-500);
+  --foreground-subtle: var(--color-neutral-400);
+  --foreground-on-primary: var(--color-neutral-50);
+  --foreground-on-secondary: var(--color-neutral-50);
+  --foreground-on-danger: var(--color-neutral-50);
+  --foreground-on-success: var(--color-neutral-50);
+
+  /* Brand */
+  --brand-text: var(--color-secondary-900);
+  --brand-accent: var(--color-primary-600);
+
+  /* Border */
+  --border: var(--color-neutral-200);
+  --border-muted: var(--color-neutral-150);
+  --border-strong: var(--color-neutral-300);
+  --border-primary: var(--color-primary-600);
+  --border-danger: var(--color-danger-600);
+
+  /* Ring (foco) */
+  --ring: var(--color-primary-500);
+  --ring-offset: var(--color-neutral-50);
+
+  /* ---- SHADCN/UI TOKENS ---- */
+  --primary: var(--color-primary-600);
+  --primary-foreground: var(--color-neutral-50);
+  --secondary: var(--color-secondary-100);
+  --secondary-foreground: var(--color-secondary-900);
+  --accent: var(--color-primary-100);
+  --accent-foreground: var(--color-primary-900);
+  --destructive: var(--color-danger-600);
+  --destructive-foreground: var(--color-neutral-50);
+  --muted: var(--color-neutral-100);
+  --muted-foreground: var(--color-neutral-500);
+  --card: var(--color-neutral-50);
+  --card-foreground: var(--color-neutral-950);
+  --popover: var(--color-neutral-50);
+  --popover-foreground: var(--color-neutral-950);
+  --input: var(--color-neutral-200);
+
+  /* ---- SPACING ---- */
+  --spacing-none: 0px;
+  --spacing-4xs: 2px;
+  --spacing-xxxs: 4px;
+  --spacing-xxs: 8px;
+  --spacing-xs: 12px;
+  --spacing-s: 16px;
+  --spacing-m: 24px;
+  --spacing-l: 32px;
+  --spacing-xl: 48px;
+  --spacing-xxl: 64px;
+  --spacing-xxxl: 80px;
+  --spacing-4xl: 96px;
+
+  /* ---- CORNER RADIUS ---- */
+  --radius-none: 0px;
+  --radius-4xs: 2px;
+  --radius-xxxs: 4px;
+  --radius-xxs: 8px;
+  --radius-xs: 12px;
+  --radius-s: 16px;
+  --radius-m: 24px;
+  --radius-full: 9999px;
+  
+  /* Shadcn radius */
+  --radius: 8px;
+
+  /* ---- TYPOGRAPHY ---- */
+  
+  /* Font Weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 600;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Font Sizes */
+  --font-size-xxxs: 10px;
+  --font-size-xxs: 12px;
+  --font-size-xs: 14px;
+  --font-size-s: 16px;
+  --font-size-m: 18px;
+  --font-size-l: 20px;
+  --font-size-xl: 24px;
+  --font-size-xxl: 34px;
+  --font-size-xxxl: 48px;
+  --font-size-4xl: 60px;
+
+  /* Line Heights */
+  --line-height-xxxs: 14px;
+  --line-height-xxs: 18px;
+  --line-height-xs: 20px;
+  --line-height-s: 24px;
+  --line-height-m: 28px;
+  --line-height-l: 30px;
+  --line-height-xl: 34px;
+  --line-height-xxl: 48px;
+  --line-height-xxxl: 64px;
+  --line-height-4xl: 78px;
+}
+
+/* ========================================
+   TEMA DARK
+   ======================================== */
+html.ds-senai-br.dark {
+  /* Background */
+  --background: var(--color-neutral-950);
+  --background-subtle: var(--color-neutral-900);
+  --background-muted: var(--color-neutral-800);
+
+  /* Foreground */
+  --foreground: var(--color-neutral-50);
+  --foreground-muted: var(--color-neutral-400);
+  --foreground-subtle: var(--color-neutral-500);
+
+  /* Brand */
+  --brand-text: var(--color-neutral-50);
+  --brand-accent: var(--color-neutral-50);
+
+  /* Border */
+  --border: var(--color-neutral-700);
+  --border-muted: var(--color-neutral-800);
+  --border-strong: var(--color-neutral-600);
+
+  /* Ring */
+  --ring-offset: var(--color-neutral-950);
+
+  /* Shadcn tokens */
+  --secondary: var(--color-neutral-800);
+  --secondary-foreground: var(--color-neutral-50);
+  --muted: var(--color-neutral-800);
+  --muted-foreground: var(--color-neutral-400);
+  --card: var(--color-neutral-900);
+  --card-foreground: var(--color-neutral-50);
+  --popover: var(--color-neutral-900);
+  --popover-foreground: var(--color-neutral-50);
+  --input: var(--color-neutral-700);
+}
+
+/* ========================================
+   ESTILOS BASE
+   ======================================== */
+html.ds-senai-br {
+  font-family: var(--font-family-plain);
+}
+
+html.ds-senai-br body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* ========================================
+   CLASSES UTILITÁRIAS DE TIPOGRAFIA
+   ======================================== */
+
+/* Headlines */
+html.ds-senai-br .headline-4xl {
+  font-family: var(--font-family-brand);
+  font-size: var(--font-size-4xl);
+  line-height: var(--line-height-4xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+html.ds-senai-br .headline-xxxl {
+  font-family: var(--font-family-brand);
+  font-size: var(--font-size-xxxl);
+  line-height: var(--line-height-xxxl);
+  font-weight: var(--font-weight-semibold);
+}
+
+html.ds-senai-br .headline-xxl {
+  font-family: var(--font-family-brand);
+  font-size: var(--font-size-xxl);
+  line-height: var(--line-height-xxl);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Titles */
+html.ds-senai-br .title-xl {
+  font-family: var(--font-family-brand);
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+html.ds-senai-br .title-l {
+  font-family: var(--font-family-brand);
+  font-size: var(--font-size-l);
+  line-height: var(--line-height-l);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Body */
+html.ds-senai-br .body-m {
+  font-family: var(--font-family-plain);
+  font-size: var(--font-size-m);
+  line-height: var(--line-height-m);
+  font-weight: var(--font-weight-regular);
+}
+
+html.ds-senai-br .body-s {
+  font-family: var(--font-family-plain);
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-s);
+  font-weight: var(--font-weight-regular);
+}
+
+html.ds-senai-br .body-xs {
+  font-family: var(--font-family-plain);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+  font-weight: var(--font-weight-regular);
+}
+
+/* Labels */
+html.ds-senai-br .label-m {
+  font-family: var(--font-family-plain);
+  font-size: var(--font-size-xxs);
+  line-height: var(--line-height-xxs);
+  font-weight: var(--font-weight-medium);
+}
+
+html.ds-senai-br .label-s {
+  font-family: var(--font-family-plain);
+  font-size: var(--font-size-xxxs);
+  line-height: var(--line-height-xxxs);
+  font-weight: var(--font-weight-medium);
+}
+
+/* ========================================
+   AJUSTES DE COMPONENTES SHADCN/UI
+   ======================================== */
+
+/* Botões */
+html.ds-senai-br button,
+html.ds-senai-br [role="button"] {
+  font-family: var(--font-family-plain);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-xxs);
+}
+
+/* Inputs */
+html.ds-senai-br input,
+html.ds-senai-br textarea,
+html.ds-senai-br select {
+  font-family: var(--font-family-plain);
+  border-radius: var(--radius-xxs);
+}
+
+/* Cards */
+html.ds-senai-br [data-slot="card"],
+html.ds-senai-br .card {
+  border-radius: var(--radius-xs);
+}
+
+/* ========================================
+   CORES DAS ÁREAS (Eixos do Figma)
+   ======================================== */
+html.ds-senai-br {
+  --color-area-01-300: #EF7E60;
+  --color-area-01-500: #E73E11;
+  --color-area-01-700: #A42C0C;
+
+  --color-area-02-300: #54CDAC;
+  --color-area-02-500: #00B583;
+  --color-area-02-700: #00815D;
+
+  --color-area-03-300: #BCB2D6;
+  --color-area-03-500: #9B8CC2;
+  --color-area-03-700: #6E638A;
+
+  --color-area-04-300: #EFC7DE;
+  --color-area-04-500: #E7ACCE;
+  --color-area-04-700: #A47A92;
+
+  --color-area-05-300: #B5E4F2;
+  --color-area-05-500: #91D7EB;
+  --color-area-05-700: #6799A7;
+
+  --color-area-06-300: #F29BC2;
+  --color-area-06-500: #EC69A4;
+  --color-area-06-700: #A84B74;
+
+  --color-area-07-400: #EEDB45;
+  --color-area-07-500: #EAD217;
+  --color-area-07-700: #A69510;
+
+  --color-area-08-400: #F25F66;
+  --color-area-08-500: #D43A3A;
+  --color-area-08-700: #AA272D;
+
+  --color-area-09-400: #B1DBAE;
+  --color-area-09-500: #9DD29A;
+  --color-area-09-700: #6F956D;
+
+  --color-area-10-300: #C3CDD1;
+  --color-area-10-500: #A6B5BA;
+  --color-area-10-700: #768184;
+}
