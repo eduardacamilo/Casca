@@ -1,6 +1,7 @@
 // Seções que cada projeto acrescenta à vitrine do Design System (menu Design System), por id do projeto.
 // Separado de registro.ts porque importa componentes React.
 import type { ComponentType } from 'react'
+// Espaço do Estudante (EducaUI)
 import { VitrineIconesEducaUI } from './espaco-do-estudante/design-system/icones/vitrine-icones'
 import { VitrineCabecalhos } from './espaco-do-estudante/design-system/componentes/vitrine-cabecalhos'
 import { VitrineAbas, VitrineEtapas, VitrineListas } from './espaco-do-estudante/design-system/componentes/vitrine-navegacao'
@@ -21,8 +22,32 @@ import { VitrinePesquisas } from './espaco-do-estudante/design-system/componente
 import { VitrineIdentificacao } from './espaco-do-estudante/design-system/componentes/vitrine-identificacao'
 import { VitrineCentralAjuda } from './espaco-do-estudante/design-system/componentes/vitrine-central-ajuda'
 import { VitrineQuadroHorarios } from './espaco-do-estudante/design-system/componentes/vitrine-quadro-horarios'
+// SENAI BR
+import {
+  VitrineTipografia,
+  VitrineCores,
+  VitrineGrids as VitrineGridsSenaiBr,
+  VitrineEspacamento,
+  VitrineElevacao,
+  VitrineRaios,
+  VitrineLogoSenai,
+  VitrineIcones as VitrineIconesSenaiBr,
+  VitrineGradientesHolograficos,
+  VitrineGlassmorphism,
+} from './senai-br/design-system/fundamentos/vitrine-fundamentos'
+import {
+  VitrineAlertBox,
+  VitrineAvatar,
+  VitrineBadges,
+  VitrineBotoes as VitrineBotoesSenaiBr,
+  VitrineCards,
+  VitrineModal,
+  VitrineTable,
+  VitrineInputs,
+  VitrineCheckboxRadio,
+} from './senai-br/design-system/componentes/vitrine-componentes'
 
-export type SecaoVitrine = { id: string; titulo: string; nota?: string; Componente: ComponentType }
+export type SecaoVitrine = { id: string; titulo: string; nota?: string; Componente: ComponentType; grupo?: string }
 
 export const secoesVitrinePorProjeto: Record<string, SecaoVitrine[]> = {
   'espaco-do-estudante': [
@@ -55,5 +80,29 @@ export const secoesVitrinePorProjeto: Record<string, SecaoVitrine[]> = {
     { id: 'horario-educaui', titulo: 'Seletor de horário', nota: 'Figma: Time pickers → Keyboard picker', Componente: VitrineHorario },
     { id: 'ilustracoes-educaui', titulo: 'Ilustrações', nota: 'Figma: Ilustrações → estados vazios, confirmação, feedback e apoio', Componente: VitrineIlustracoes },
     { id: 'icones-educaui', titulo: 'Ícones próprios do EducaUI', nota: 'Figma EducaUI, página Ícones: arquivos, redes, emojis, Highlight Page, Menu, Agenda Digital e ícones com fundo', Componente: VitrineIconesEducaUI },
+  ],
+  // SENAI BR - Design System organizado em Fundamentos e Componentes
+  'senai-br': [
+    // ═══════════════ FUNDAMENTOS ═══════════════
+    { id: 'tipografia-senai-br', titulo: 'Tipografia', nota: 'Open Sans · Escala tipográfica do Design System', Componente: VitrineTipografia, grupo: 'Fundamentos' },
+    { id: 'cores-senai-br', titulo: 'Paleta de Cores', nota: 'Escalas cromáticas: Primary, Secondary, Neutral, Danger, Success', Componente: VitrineCores, grupo: 'Fundamentos' },
+    { id: 'grids-senai-br', titulo: 'Grids de Layout', nota: 'Breakpoints e sistema de colunas responsivo', Componente: VitrineGridsSenaiBr, grupo: 'Fundamentos' },
+    { id: 'espacamento-senai-br', titulo: 'Espaçamento', nota: 'Escala de spacing para padding e margin', Componente: VitrineEspacamento, grupo: 'Fundamentos' },
+    { id: 'elevacao-senai-br', titulo: 'Elevação (Sombras)', nota: 'Níveis de elevação para camadas de interface', Componente: VitrineElevacao, grupo: 'Fundamentos' },
+    { id: 'raios-senai-br', titulo: 'Raios de Borda', nota: 'Escala de border-radius', Componente: VitrineRaios, grupo: 'Fundamentos' },
+    { id: 'logo-senai-br', titulo: 'Logo SENAI', nota: 'Versões da marca para fundos claros e escuros', Componente: VitrineLogoSenai, grupo: 'Fundamentos' },
+    { id: 'icones-senai-br', titulo: 'Ícones', nota: 'Biblioteca de ícones do Design System', Componente: VitrineIconesSenaiBr, grupo: 'Fundamentos' },
+    { id: 'gradientes-senai-br', titulo: 'Gradientes Holográficos', nota: 'Gradientes especiais para elementos de destaque', Componente: VitrineGradientesHolograficos, grupo: 'Fundamentos' },
+    { id: 'glassmorphism-senai-br', titulo: 'Glassmorphism', nota: 'Efeitos de vidro fosco para overlays', Componente: VitrineGlassmorphism, grupo: 'Fundamentos' },
+    // ═══════════════ COMPONENTES ═══════════════
+    { id: 'alert-box-senai-br', titulo: 'Alert Box', nota: 'Caixas de alerta para feedback ao usuário', Componente: VitrineAlertBox, grupo: 'Componentes' },
+    { id: 'avatar-senai-br', titulo: 'Avatar', nota: 'Componentes de avatar para perfis de usuário', Componente: VitrineAvatar, grupo: 'Componentes' },
+    { id: 'badges-senai-br', titulo: 'Badges', nota: 'Etiquetas e indicadores de status', Componente: VitrineBadges, grupo: 'Componentes' },
+    { id: 'botoes-senai-br', titulo: 'Buttons', nota: 'Botões e ações interativas', Componente: VitrineBotoesSenaiBr, grupo: 'Componentes' },
+    { id: 'cards-senai-br', titulo: 'Cards', nota: 'Containers para agrupamento de conteúdo', Componente: VitrineCards, grupo: 'Componentes' },
+    { id: 'modal-senai-br', titulo: 'Modal', nota: 'Janelas modais para ações e confirmações', Componente: VitrineModal, grupo: 'Componentes' },
+    { id: 'table-senai-br', titulo: 'Table', nota: 'Tabelas para exibição de dados', Componente: VitrineTable, grupo: 'Componentes' },
+    { id: 'inputs-senai-br', titulo: 'Inputs', nota: 'Campos de entrada de dados', Componente: VitrineInputs, grupo: 'Componentes' },
+    { id: 'checkbox-radio-senai-br', titulo: 'Checkbox e Radio', nota: 'Controles de seleção', Componente: VitrineCheckboxRadio, grupo: 'Componentes' },
   ],
 }
