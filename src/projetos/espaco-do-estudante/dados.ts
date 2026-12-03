@@ -248,6 +248,21 @@ export const espacoDoEstudante: DadosProjeto = {
       ],
     },
     {
+      id: 'requerimentos',
+      title: 'Requerimentos',
+      description: 'Lista, detalhes e mensagens dos requerimentos (Figma ↳ Estudante › Requerimento - NOVO). Plano: docs/plano-requerimentos.md.',
+      profile: 'Estudante',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'Lista', path: '/requerimentos', profile: 'Estudante', note: 'Busca por ID ou título, filtros e cartões com a situação.', action: 'Filtre por Concluídos e toque no botão de código de barras.', result: 'O boleto abre em tela cheia, com baixar e Enviar por e-mail.', availability: 'simulado' },
+        { title: 'Detalhes', path: '/requerimentos/detalhe?id=382456', profile: 'Estudante', note: 'Status, detalhes da solicitação, unidades curriculares, observação e anexos.', action: 'Toque em Cancelar, escreva o motivo e confirme.', result: 'O requerimento vira Cancelado e a lista reflete a mudança.', availability: 'simulado' },
+        { title: 'Novo requerimento', path: '/requerimentos/novo', profile: 'Estudante', note: 'Informações Gerais: matrícula, tipo, e-mail e formato liberam em sequência.', action: 'Escolha a matrícula, o tipo Atestado de Frequência, um e-mail e o formato, e toque em Próximo.', result: 'Abre os Termos; aceitar e Concluir cria o requerimento no topo da lista.', availability: 'simulado' },
+        { title: 'Aproveitamento de Estudos', path: '/requerimentos/novo/informacoes?p=1', profile: 'Estudante', note: 'Serviço com cobrança: responsável financeiro, unidades curriculares, histórico e ementa, observação.', action: 'Escolha o responsável, marque 2 unidades curriculares e preencha os passos seguintes.', result: 'O valor total acompanha as UCs marcadas e o requerimento criado mostra valor, UCs, observação e anexos.', availability: 'simulado' },
+        { title: '2ª via do Certificado Final', path: '/requerimentos/novo', profile: 'Estudante', note: 'Matrícula Concluinte: Certificado Final e Diploma viram 2ª via, com cobrança (R$ 39,00 e R$ 100,00).', action: 'Escolha a matrícula Superior (Concluinte) e o tipo Certificado Final; depois tente pedir outro no mesmo mês.', result: 'O fluxo vira "Certificado final - 2ª via"; o segundo pedido mostra "Limite mensal atingido".', availability: 'simulado' },
+        { title: 'Mensagens', path: '/requerimentos/detalhe?id=382456&aba=mensagens', profile: 'Estudante', note: 'Chat "Atendimento de Trâmites" com a secretaria.', action: 'Escreva uma mensagem ou toque no + para anexar.', result: 'A mensagem aparece e a secretaria responde em seguida.', availability: 'simulado' },
+      ],
+    },
+    {
       id: 'home-estudante-mobile',
       title: 'Home do Estudante',
       profile: 'Estudante',

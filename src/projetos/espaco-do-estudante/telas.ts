@@ -32,6 +32,14 @@ import EditaisRematricula from './telas/rematricula/editais'
 import EditalRematricula from './telas/rematricula/edital'
 import UcsRematricula from './telas/rematricula/ucs'
 import ListaUcsRematricula from './telas/rematricula/lista-ucs'
+import ListaRequerimentos from './telas/requerimentos/lista'
+import DetalheRequerimento from './telas/requerimentos/detalhe'
+import NovoRequerimento from './telas/requerimentos/informacoes-gerais'
+import TermosRequerimento from './telas/requerimentos/termos'
+import InformacoesRequerimento from './telas/requerimentos/informacoes'
+import UcsRequerimento from './telas/requerimentos/ucs'
+import DadosCadastraisRequerimento from './telas/requerimentos/dados-cadastrais'
+import ConclusaoRequerimento from './telas/requerimentos/concluido'
 import RegimeRematricula from './telas/rematricula/regime'
 import ResponsavelRematricula from './telas/rematricula/responsavel'
 import RematriculaConcluida from './telas/rematricula/concluida'
@@ -90,6 +98,14 @@ export const telasEspacoDoEstudante: Screen[] = [
   { path: rotasEstudante.rematricula, title: 'Rematrícula', group: 'Telas', icon: Smartphone, component: EditaisRematricula, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.rematriculaEdital, title: 'Rematrícula: detalhe do edital', group: 'Telas', icon: Smartphone, component: EditalRematricula, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.rematriculaUcs, title: 'Rematrícula: unidades curriculares', group: 'Telas', icon: Smartphone, component: UcsRematricula, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.requerimentos, title: 'Requerimentos', group: 'Telas', icon: Smartphone, component: ListaRequerimentos, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true },
+  { path: rotasEstudante.requerimentoDetalhe, title: 'Requerimentos: detalhes', group: 'Telas', icon: Smartphone, component: DetalheRequerimento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.requerimentoNovo, title: 'Novo requerimento', group: 'Telas', icon: Smartphone, component: NovoRequerimento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.requerimentoInformacoes, title: 'Novo requerimento: informações', group: 'Telas', icon: Smartphone, component: InformacoesRequerimento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.requerimentoDados, title: 'Novo requerimento: dados cadastrais', group: 'Telas', icon: Smartphone, component: DadosCadastraisRequerimento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.requerimentoUcs, title: 'Novo requerimento: unidades curriculares', group: 'Telas', icon: Smartphone, component: UcsRequerimento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.requerimentoTermos, title: 'Novo requerimento: termos', group: 'Telas', icon: Smartphone, component: TermosRequerimento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
+  { path: rotasEstudante.requerimentoConcluido, title: 'Novo requerimento: conclusão', group: 'Telas', icon: Smartphone, component: ConclusaoRequerimento, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.rematriculaRegime, title: 'Rematrícula: regime de permanência', group: 'Telas', icon: Smartphone, component: RegimeRematricula, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.rematriculaUcsLista, title: 'Rematrícula: lista de unidades curriculares', group: 'Telas', icon: Smartphone, component: ListaUcsRematricula, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },
   { path: rotasEstudante.rematriculaResponsavel, title: 'Rematrícula: responsável financeiro', group: 'Telas', icon: Smartphone, component: ResponsavelRematricula, profiles: ['Estudante', 'Responsável'], telaCheiaMobile: true, hidden: true },

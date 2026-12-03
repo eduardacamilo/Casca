@@ -103,11 +103,11 @@ export function BolhaMensagem({ de, nome, setor, avatar = 'pessoa', hora, childr
 export function MarcaConversa({ cor, children }: { cor: 'dia' | 'azul' | 'laranja'; children: ReactNode }) {
   return <div className="flex justify-center"><span className={cn('rounded-full px-3 py-0.5 text-xs leading-4 tracking-[0.4px]', cor === 'dia' && 'border border-[#E1E7F8] bg-white text-[#444655]', cor === 'azul' && 'bg-[#D6EDFF] text-[#003C6B]', cor === 'laranja' && 'bg-[#FFE0C2] text-[#7A3B00]')}>{children}</span></div>
 }
-export function CampoMensagem({ onEnviar }: { onEnviar: (texto: string) => void }) {
+export function CampoMensagem({ onEnviar, onAnexar }: { onEnviar: (texto: string) => void; /** Com o "+" ligado (Requerimentos), abre a folha "Tipo do arquivo". */ onAnexar?: () => void }) {
   const [texto, setTexto] = useState('')
   const enviar = () => { if (texto.trim()) { onEnviar(texto); setTexto('') } }
   return <form className="flex items-center gap-2 bg-white px-4 py-2" onSubmit={(e) => { e.preventDefault(); enviar() }}>
-    <button type="button" aria-label="Anexar" className="grid size-10 shrink-0 place-items-center text-[var(--edu-p-600)]"><IconMais className="size-6" aria-hidden /></button>
+    <button type="button" aria-label="Anexar" onClick={onAnexar} className="grid size-10 shrink-0 place-items-center text-[var(--edu-p-600)]"><IconMais className="size-6" aria-hidden /></button>
     <input value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Escrever mensagem" aria-label="Escrever mensagem" enterKeyHint="send"
       className="h-9 min-w-0 flex-1 rounded-full border border-[#E1E7F8] bg-white px-4 text-sm leading-5 tracking-[0.25px] text-[#15161F] outline-none placeholder:text-[#8B8B97] focus:border-[var(--edu-p-600)]" />
   </form>
