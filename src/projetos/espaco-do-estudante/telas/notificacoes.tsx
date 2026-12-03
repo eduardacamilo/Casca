@@ -19,7 +19,7 @@ import { rotasEstudante } from './rotas-estudante'
 import { useNavegarComTransicao } from './transicao'
 
 // Notificações do Estudante (Figma Espaço do Estudante - EducaUI, ↳ Estudante, seção Notificações):
-// abas Pendências, Avisos e Notícias; aviso abre em folha, notícia abre em folha com imagem. Dados fictícios.
+// abas Pendências, Avisos e Notícias (abre sempre em Pendências); aviso abre em folha, notícia abre em folha com imagem. Dados fictícios.
 // Estado de preview "vazio" (seletor da casca) mostra os estados vazios com as ilustrações do EducaUI.
 type Aba = 'pendencias' | 'avisos' | 'noticias'
 // Pendências (6761 e Especificações 77569): documentação da matrícula (abre a Pendência de Documentação) e o boleto
@@ -46,7 +46,7 @@ const vazio: Record<Aba, { ilustracao: NomeIlustracao; texto: string }> = {
 export default function NotificacoesEstudante() {
   const navegar = useNavegarComTransicao()
   const semDados = useScreenStatus() === 'vazio'
-  const [aba, setAba] = useState<Aba>('avisos')
+  const [aba, setAba] = useState<Aba>('pendencias')
   const [avisos, setAvisos] = useState(avisosIniciais)
   const [aviso, setAviso] = useState<(typeof avisosIniciais)[number] | null>(null)
   const [noticia, setNoticia] = useState<(typeof noticias)[number] | null>(null)
