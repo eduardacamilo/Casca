@@ -5,7 +5,7 @@ import { CartaoCalendarioDia, CartaoCalendarioDiaDesktop, CartaoIdentificacao, G
 const aulas: Aula[] = [
   { titulo: 'Ciências Humanas e Sociais Aplicadas I', horario: '07:10', sala: 'TJ - LABINFO - 01 OK', cor: '#C73F9E' },
   { titulo: 'Matemática e suas Tecnologias I', horario: '08:10', sala: 'TJ - LABINFO - 01 OK', cor: '#58A04A' },
-  { titulo: 'Mundo do Trabalho', horario: '09:10', sala: 'TJ - LABINFO - 01 OK', cor: '#1932D4' },
+  { titulo: 'Mundo do Trabalho', horario: '09:10', sala: 'TJ - LABINFO - 01 OK', cor: 'var(--edu-realce)' },
 ]
 
 export function VitrineQuadro() {
