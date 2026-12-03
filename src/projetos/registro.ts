@@ -4,8 +4,10 @@
 // telas em src/projetos/telas.ts. Ver src/projetos/README.md.
 import type { DadosProjeto } from './tipos'
 import { espacoDoEstudante } from './espaco-do-estudante/dados'
+import { senaiBr } from './senai-br/dados'
+import { plataformaHabilita } from './plataforma-habilita/dados'
 
-export const projetos: DadosProjeto[] = [espacoDoEstudante]
+export const projetos: DadosProjeto[] = [espacoDoEstudante, senaiBr, plataformaHabilita]
 
 // Só a casca, com as telas de exemplo (modelo para começar um projeto novo).
 export const somenteCasca: DadosProjeto = {
