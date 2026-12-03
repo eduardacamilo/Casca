@@ -339,7 +339,7 @@ A cor principal do EducaUI muda com o tipo de curso do estudante e com o perfil 
 |---|---|---|---|
 | Padrão | (nenhum) | `#1932D4` | M3 Light_Mode / md1_padrão |
 | Aprendizagem Industrial | `aprendizagem` | `#D7641D` | M3 Light_Aprendizagem |
-| Cursos Profissionais | `profissionais` | `#6F3FCF` | M3 Light_Profissionais |
+| Cursos Profissionais | `profissionais` | `#5F4F9C` | Cores - Perfis (frame Cursos Profissionais; antes `#6F3FCF` do M3 Light_Profissionais) |
 | Uni Senai | `unisenai` | `#005CA9` | M3 Light_Unisenai |
 | Técnico | `tecnico` | `#3A9A87` | md6_tecnico |
 | Educação Cooperativa | `cooperativa` | `#107CD1` | md7_corporativa |
@@ -347,6 +347,7 @@ A cor principal do EducaUI muda com o tipo de curso do estudante e com o perfil 
 
 - **No código:** a cor principal vem das variáveis `--edu-p-100` a `--edu-p-1000` em `design-system/educaui.css`. Cada posição corresponde a um papel do M3: 600 Primary, 700 Primary Container, 500 Surface Primary Tint, 200 Inverse Primary, 100 Primary Fixed, 1000 On Primary Fixed, 300 Primary Fixed Dim, 800 On Primary Fixed Variant; 400 e 900 são tons da paleta. Cada tema redefine as dez posições.
 - **Na casca:** o tema vem do perfil (`ProfileDef.tema` em `dados.ts`). O perfil Estudante tem um subperfil por curso; ao trocar o subperfil, o protótipo troca o tema (`data-tema` no `<html>`, aplicado por `src/journey/profile.ts`).
+- **Realce e cartão AVA (Home):** no frame "Cores - Perfis" o Técnico e a Educação Cooperativa usam uma cor de destaque diferente do cabeçalho: a categoria do Blog e o cartão do Ambiente Virtual (AVA) ficam em `#29AD91` (Técnico, cabeçalho `#3A9A87`) e `#2196F3` (Cooperativa, cabeçalho `#107CD1`). Por isso há `--edu-realce` (padrão = `--edu-p-600`) e `--edu-ava` (Padrão = `--edu-p-500`, `#3449E6`; nos demais temas = `--edu-realce`). Os outros temas têm cabeçalho, AVA e destaque na mesma cor. Conferido por amostragem de pixels dos 7 frames e do protótipo.
 - **Na vitrine:** botões "Temas por perfil de curso" para pré-visualizar.
 - Cor nova no CSS do EducaUI: use `var(--edu-p-600)` (e demais posições) em vez do hex do azul, para acompanhar o tema.
 - SCTEC (verde, `md8_SCTEC`) existe no Figma só para Login e Recuperar conta; não entrou como tema.

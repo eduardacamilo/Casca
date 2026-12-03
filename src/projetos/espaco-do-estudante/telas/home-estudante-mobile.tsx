@@ -167,7 +167,7 @@ export default function HomeEstudanteMobile() {
           {/* Group_Home_Links_Interactive_Mobile: destaque de 177px (Surface Primary Tint) e dois cartões de 143x80 */}
           <Secao titulo="Acessar">
             <div className="grid grid-cols-[177fr_143fr] gap-2 px-4">
-              <button type="button" className="relative flex h-[168px] flex-col justify-between gap-3 overflow-hidden rounded-xl bg-[var(--edu-p-500)] p-4 text-left text-white active:scale-[0.98]">
+              <button type="button" className="relative flex h-[168px] flex-col justify-between gap-3 overflow-hidden rounded-xl bg-[var(--edu-ava)] p-4 text-left text-white active:scale-[0.98]">
                 <img src={grafismoAva} alt="" aria-hidden className="pointer-events-none absolute top-0 right-0 h-[108px] w-[92px] mix-blend-overlay" />
                 <IconeDestaque icone={IconSchool} hierarquia="neutra" tamanho="md" className="relative self-start" />
                 <span className="relative flex flex-col gap-1">
@@ -229,7 +229,7 @@ export default function HomeEstudanteMobile() {
             <ul className="space-y-4 px-4">
               {posts.map((p) => <li key={p.id}><button type="button" onClick={() => setPost(p)} className="flex w-full items-center gap-4 text-left active:opacity-80">
                 <span className="flex min-w-0 flex-1 flex-col gap-1">
-                  <span className="flex justify-between gap-1 text-xs leading-4 tracking-[0.4px]"><span className="font-bold text-[var(--edu-p-600)]">{p.categoria}</span><span className="text-[#8B8B97]">{p.quando}</span></span>
+                  <span className="flex justify-between gap-1 text-xs leading-4 tracking-[0.4px]"><span className="font-bold text-[var(--edu-realce)]">{p.categoria}</span><span className="text-[#8B8B97]">{p.quando}</span></span>
                   <span className="line-clamp-4 text-sm leading-5 tracking-[0.3px] text-[#15161F]">{p.titulo}</span>
                 </span>
                 <img src={p.imagem} alt="" className="size-[76px] shrink-0 rounded-lg object-cover" />

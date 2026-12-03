@@ -6,19 +6,19 @@
 /* ══ Temas por perfil de curso (Figma "Cores - Perfis"; coleções M3 e md*) ══
    A cor principal vem de --edu-p-100…1000. Padrão = azul. A casca põe data-tema no <html> do protótipo conforme o
    perfil/curso escolhido (ProfileDef.tema). As bordas (Outline Variant) não mudam com o tema. */
-html.ds-educaui { --edu-p-100: #E1E7F8; --edu-p-200: #C0C6FE; --edu-p-300: #98A4FF; --edu-p-400: #5166FF; --edu-p-500: #3449E6; --edu-p-600: #1932D4; --edu-p-700: #0D2ACF; --edu-p-800: #001EB8; --edu-p-900: #00117D; --edu-p-1000: #000533; }
+html.ds-educaui { --edu-p-100: #E1E7F8; --edu-p-200: #C0C6FE; --edu-p-300: #98A4FF; --edu-p-400: #5166FF; --edu-p-500: #3449E6; --edu-p-600: #1932D4; --edu-p-700: #0D2ACF; --edu-p-800: #001EB8; --edu-p-900: #00117D; --edu-p-1000: #000533; --edu-realce: var(--edu-p-600); --edu-ava: var(--edu-p-500); }
 /* Aprendizagem Industrial (M3 Light_Aprendizagem, Amber) */
-html.ds-educaui[data-tema="aprendizagem"] { --edu-p-100: #FFEDE0; --edu-p-200: #FFD4B9; --edu-p-300: #FFB689; --edu-p-400: #FF9959; --edu-p-500: #EE7326; --edu-p-600: #D7641D; --edu-p-700: #883400; --edu-p-800: #562201; --edu-p-900: #562201; --edu-p-1000: #401901; }
+html.ds-educaui[data-tema="aprendizagem"] { --edu-p-100: #FFEDE0; --edu-p-200: #FFD4B9; --edu-p-300: #FFB689; --edu-p-400: #FF9959; --edu-p-500: #EE7326; --edu-p-600: #D7641D; --edu-p-700: #883400; --edu-p-800: #562201; --edu-p-900: #562201; --edu-p-1000: #401901; --edu-ava: var(--edu-realce); }
 /* Cursos Profissionais (M3 Light_Profissionais, Lavender) */
-html.ds-educaui[data-tema="profissionais"] { --edu-p-100: #EEE4FF; --edu-p-200: #DEC6FF; --edu-p-300: #C79FFF; --edu-p-400: #B078FF; --edu-p-500: #944EF6; --edu-p-600: #6F3FCF; --edu-p-700: #5F4F9C; --edu-p-800: #532692; --edu-p-900: #320B67; --edu-p-1000: #23064C; }
+html.ds-educaui[data-tema="profissionais"] { --edu-p-100: #EEE4FF; --edu-p-200: #DEC6FF; --edu-p-300: #C79FFF; --edu-p-400: #B078FF; --edu-p-500: #6F5CAD; --edu-p-600: #5F4F9C; --edu-p-700: #4C3F7D; --edu-p-800: #532692; --edu-p-900: #320B67; --edu-p-1000: #23064C; --edu-ava: var(--edu-realce); }
 /* Uni Senai (M3 Light_Unisenai, Blue Baby) */
-html.ds-educaui[data-tema="unisenai"] { --edu-p-100: #E1EBF5; --edu-p-200: #E9F5FF; --edu-p-300: #D6EDFF; --edu-p-400: #86C9FF; --edu-p-500: #54B3FF; --edu-p-600: #005CA9; --edu-p-700: #003C6B; --edu-p-800: #107CD1; --edu-p-900: #003C6B; --edu-p-1000: #002949; }
+html.ds-educaui[data-tema="unisenai"] { --edu-p-100: #E1EBF5; --edu-p-200: #E9F5FF; --edu-p-300: #D6EDFF; --edu-p-400: #86C9FF; --edu-p-500: #54B3FF; --edu-p-600: #005CA9; --edu-p-700: #003C6B; --edu-p-800: #107CD1; --edu-p-900: #003C6B; --edu-p-1000: #002949; --edu-ava: var(--edu-realce); }
 /* Técnico (md6_tecnico, Aqua) */
-html.ds-educaui[data-tema="tecnico"] { --edu-p-100: #EFFFFB; --edu-p-200: #CEF5ED; --edu-p-300: #7CF2D8; --edu-p-400: #60E6CA; --edu-p-500: #3FCAAC; --edu-p-600: #3A9A87; --edu-p-700: #0A6954; --edu-p-800: #1A9278; --edu-p-900: #0A6954; --edu-p-1000: #01382C; }
+html.ds-educaui[data-tema="tecnico"] { --edu-p-100: #EFFFFB; --edu-p-200: #CEF5ED; --edu-p-300: #7CF2D8; --edu-p-400: #60E6CA; --edu-p-500: #3FCAAC; --edu-p-600: #3A9A87; --edu-p-700: #0A6954; --edu-p-800: #1A9278; --edu-p-900: #0A6954; --edu-p-1000: #01382C; --edu-realce: #29AD91; --edu-ava: var(--edu-realce); }
 /* Educação Cooperativa (md7_corporativa, Blue Baby) */
-html.ds-educaui[data-tema="cooperativa"] { --edu-p-100: #E1EBF5; --edu-p-200: #E9F5FF; --edu-p-300: #D6EDFF; --edu-p-400: #86C9FF; --edu-p-500: #54B3FF; --edu-p-600: #107CD1; --edu-p-700: #003C6B; --edu-p-800: #005CA9; --edu-p-900: #003C6B; --edu-p-1000: #002949; }
+html.ds-educaui[data-tema="cooperativa"] { --edu-p-100: #E1EBF5; --edu-p-200: #E9F5FF; --edu-p-300: #D6EDFF; --edu-p-400: #86C9FF; --edu-p-500: #54B3FF; --edu-p-600: #107CD1; --edu-p-700: #003C6B; --edu-p-800: #005CA9; --edu-p-900: #003C6B; --edu-p-1000: #002949; --edu-realce: #2196F3; --edu-ava: var(--edu-realce); }
 /* Responsável (M3 Light_Responsável, Aqua) */
-html.ds-educaui[data-tema="responsavel"] { --edu-p-100: #CEF5ED; --edu-p-200: #EFFFFB; --edu-p-300: #7CF2D8; --edu-p-400: #60E6CA; --edu-p-500: #3FCAAC; --edu-p-600: #1A9278; --edu-p-700: #3A9A87; --edu-p-800: #0A6954; --edu-p-900: #0A6954; --edu-p-1000: #01382C; }
+html.ds-educaui[data-tema="responsavel"] { --edu-p-100: #CEF5ED; --edu-p-200: #EFFFFB; --edu-p-300: #7CF2D8; --edu-p-400: #60E6CA; --edu-p-500: #3FCAAC; --edu-p-600: #1A9278; --edu-p-700: #3A9A87; --edu-p-800: #0A6954; --edu-p-900: #0A6954; --edu-p-1000: #01382C; --edu-ava: var(--edu-realce); }
 
 
 /* Design System EducaUI (Figma "EducaUI - Design System", coleção M3, modo Light_Mode; docs/design-system.md) — só no protótipo (iframe ?frame=1, classe posta em main.tsx).

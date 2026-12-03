@@ -52,7 +52,7 @@ export const educaUI: DesignSystemProjeto = {
   temas: [
     { nome: 'Padrão', cor: '#1932D4' },
     { id: 'aprendizagem', nome: 'Aprendizagem Industrial', cor: '#D7641D' },
-    { id: 'profissionais', nome: 'Cursos Profissionais', cor: '#6F3FCF' },
+    { id: 'profissionais', nome: 'Cursos Profissionais', cor: '#5F4F9C' },
     { id: 'unisenai', nome: 'Uni Senai', cor: '#005CA9' },
     { id: 'tecnico', nome: 'Técnico', cor: '#3A9A87' },
     { id: 'cooperativa', nome: 'Educação Cooperativa', cor: '#107CD1' },
