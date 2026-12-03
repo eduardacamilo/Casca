@@ -62,9 +62,8 @@ export const espacoDoEstudante: DadosProjeto = {
       profile: 'Estudante: Técnico',
       dispositivo: 'mobile',
       steps: [
-        { title: 'Lista de cursos', path: '/desempenho', profile: 'Estudante: Técnico', note: 'Desenvolvimento de Sistemas (notas), Eletromecânica (conceito) e Automação Industrial (competência).', action: 'Toque em "Técnico em Eletromecânica".', result: 'Abre o curso na aba Notas.', availability: 'simulado' },
+        { title: 'Lista de cursos', path: '/desempenho', profile: 'Estudante: Técnico', note: 'Desenvolvimento de Sistemas (notas) e Eletromecânica (conceito).', action: 'Toque em "Técnico em Eletromecânica".', result: 'Abre o curso na aba Notas.', availability: 'simulado' },
         { title: 'Aluno conceito', path: '/desempenho/curso?curso=tecnico-conceito&aba=notas', profile: 'Estudante: Técnico', note: 'A folha de notas lista as avaliações com seta.', action: 'Abra Mundo do Trabalho e toque numa avaliação.', result: 'Avaliação e habilidades: conceito e capacidades socioemocionais.', availability: 'simulado' },
-        { title: 'Avaliação por competência', path: '/desempenho/curso?curso=competencia&aba=niveis', profile: 'Estudante: Técnico', note: 'Nível de desempenho por UC e "Baixar Relatório".', action: 'Abra Mundo do Trabalho e toque em Visualizar num instrumento.', result: 'Folha Níveis de desempenho com as capacidades avaliadas.', availability: 'simulado' },
         { title: 'Plano de Ensino', path: '/desempenho/curso?curso=tecnico&aba=plano', profile: 'Estudante: Técnico', note: 'Competências, funções e objetivos da UC.', action: 'Abra uma UC e um item do plano.', result: 'O item abre entrando pela direita.', availability: 'simulado' },
       ],
     },
@@ -87,8 +86,9 @@ export const espacoDoEstudante: DadosProjeto = {
       profile: 'Estudante: Aprendizagem Industrial',
       dispositivo: 'mobile',
       steps: [
-        { title: 'Lista de cursos', path: '/desempenho', profile: 'Estudante: Aprendizagem Industrial', note: 'Um curso (Figma 10424).', action: 'Toque no curso.', result: 'Abre o desempenho do curso no Boletim.', availability: 'simulado' },
+        { title: 'Lista de cursos', path: '/desempenho', profile: 'Estudante: Aprendizagem Industrial', note: 'Um curso (Figma 10424), com Boletim, Níveis de desempenho (no lugar das Notas), Frequência, Registros Pedagógicos e Jovem Aprendiz.', action: 'Toque no curso.', result: 'Abre o desempenho do curso no Boletim.', availability: 'simulado' },
         { title: 'Jovem Aprendiz', path: '/desempenho/curso?curso=jovem-aprendiz&aba=jovem-aprendiz', profile: 'Estudante: Aprendizagem Industrial', note: 'Empresa, Fichas Avaliativas e Ocorrências.', action: 'Abra Fichas Avaliativas.', result: 'Lista de fichas, entrando pela direita.', availability: 'simulado' },
+        { title: 'Avaliação por competência', path: '/desempenho/curso?curso=jovem-aprendiz&aba=niveis', profile: 'Estudante: Aprendizagem Industrial', note: 'Níveis de desempenho por UC (Introdução à Logística, Armazenagem, Controle de Inventário e ERP) e "Baixar Relatório".', action: 'Abra Introdução à Logística e Gestão de Estoques e toque em Visualizar num instrumento.', result: 'Folha Níveis de desempenho com as capacidades avaliadas.', availability: 'simulado' },
       ],
     },
     {

@@ -18,9 +18,9 @@ import { cenarios, type IdCenario } from './dados'
 // topo fica fixa na cor principal; Voltar sai pela direita para a lista. As abas trocam na hora (como no Figma).
 // Barra "Cards Desempenho": seletor de período (abre a folha Período) e, no Boletim, "Baixar boletim do período" (abre o
 // diálogo "Selecione o período"). O conteúdo de cada aba entra nas próximas fases do plano (docs/plano-desempenho.md).
-// Endereço: /desempenho/curso?curso=tecnico|tecnico-conceito|competencia|ensino-medio|jovem-aprendiz|graduacao|indice&aba=…
+// Endereço: /desempenho/curso?curso=tecnico|tecnico-conceito|ensino-medio|jovem-aprendiz|graduacao|indice&aba=…
 // Os cursos vêm da lista (cursosDoPerfil, conforme o perfil na casca); o estado de preview só traz variações de tela.
-const rotuloBaixar: Partial<Record<IdCenario, string>> = { tecnico: 'Baixar boletim do período', 'jovem-aprendiz': 'Baixar boletim', graduacao: 'Baixar boletim', competencia: 'Baixar Boletim do Período' }
+const rotuloBaixar: Partial<Record<IdCenario, string>> = { tecnico: 'Baixar boletim do período', 'jovem-aprendiz': 'Baixar Boletim do Período', graduacao: 'Baixar boletim' }
 // Recria a tela quando o endereço ou o estado de preview mudam (abre na aba pedida, com o curso certo)
 export default function DesempenhoCurso() {
   const [params] = useSearchParams()
@@ -43,7 +43,7 @@ function DesempenhoCursoTela() {
   const voltar = () => navegar(rotasEstudante.desempenho, 'sair')
   const textoBaixar = aba === 'boletim' ? rotuloBaixar[id] : undefined
   // Abas já prototipadas (fase 2: Técnico). Boletim, Notas e Frequência do Técnico servem também ao ensino médio.
-  const tecnico = id === 'tecnico' || id === 'tecnico-conceito' || id === 'ensino-medio' || id === 'indice' || id === 'competencia'
+  const tecnico = id === 'tecnico' || id === 'tecnico-conceito' || id === 'ensino-medio' || id === 'indice'
   const propsAba = { periodo: periodo.periodo, periodos: cenario.periodos.itens, onPeriodo: periodo.abrir }
   const frequencia = useFiltroFrequencia()
   const graduacao = id === 'graduacao'
@@ -53,11 +53,10 @@ function DesempenhoCursoTela() {
     : medio && aba === 'pei' ? <AbaPei periodo={periodo.periodo} onPeriodo={periodo.abrir} />
     : medio && aba === 'regime' ? <AbaRegime periodo={periodo.periodo} onPeriodo={periodo.abrir} />
     : id === 'indice' && aba === 'indice' ? <AbaIndice />
-    : id === 'competencia' && aba === 'niveis' ? <AbaNiveis {...propsAba} />
-    : id === 'competencia' && aba === 'registros' ? <AbaRegistros />
+    : aprendiz && aba === 'niveis' ? <AbaNiveis {...propsAba} />
+    : aprendiz && aba === 'registros' ? <AbaRegistros />
     : medio && aba === 'acompanhamento' ? <AbaAcompanhamento periodo={periodo.periodo} onPeriodo={periodo.abrir} />
     : aprendiz && aba === 'boletim' ? <AbaBoletim {...propsAba} rotuloBaixar={textoBaixar} ucs={ucsAprendiz} />
-    : aprendiz && aba === 'notas' ? <AbaNotas {...propsAba} />
     : aprendiz && aba === 'frequencia' ? <AbaFrequencia {...propsAba} filtro={frequencia.filtro} />
     : aprendiz && aba === 'jovem-aprendiz' ? <AbaJovemAprendiz />
     : graduacao && aba === 'boletim' ? <AbaBoletim {...propsAba} rotuloBaixar={textoBaixar} ucs={ucsGraduacao} criteriosUc={criteriosGraduacao} />
@@ -74,7 +73,7 @@ function DesempenhoCursoTela() {
     {!modoMobile && <PageHeader title={`Desempenho · ${cenario.cabecalho.curso}`} />}
     <TelaMobile key={id} barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]" rodape={barraFiltrar}>
       <BarraTopoApp titulo="Desempenho" cor="inversa" onVoltar={voltar} />
-      <CabecalhoDesempenho curso={cenario.cabecalho} abas={abas} aba={aba} onAba={setAba} abasCompactas={id === 'competencia'} />
+      <CabecalhoDesempenho curso={cenario.cabecalho} abas={abas} aba={aba} onAba={setAba} abasCompactas={aprendiz} />
       <div className="flex flex-col gap-4 p-4">
         {conteudo ?? <>
           <div className="flex h-8 items-center justify-between gap-4">

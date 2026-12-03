@@ -12,10 +12,10 @@ import { FolhaModal } from '../../design-system/componentes/folha-modal'
 import imagemBoletim from '../../design-system/ilustracoes/img/desempenho/boletim.png'
 import { rotasEstudante } from '../rotas-estudante'
 import { comTransicao, useNavegarComTransicao } from '../transicao'
-import { complementares, descricaoCapacidade, instrumentos, lorem, niveisDesempenho, registrosPedagogicos, ucsCompetencia, type Instrumento } from './dados-tecnico'
-// Avaliação por competência (Figma ↳ Estudante › Desempenho, seções "Avaliação por competência (AI)", "Níveis de
-// desempenho" e "Registros Pedagógicos"):
-//   AbaNiveis    = Nível de desempenho (96807): período, "Baixar Relatório" (Modal - Período 93015 e o relatório) e as UCs
+import { complementares, descricaoCapacidade, instrumentos, niveisDesempenho, registrosPedagogicos, ucsCompetencia, type Instrumento } from './dados-tecnico'
+// Avaliação por competência (Figma ↳ Estudante › Desempenho › seção "Avaliação por competência AI" 98487:131570, perfil
+// Aprendizagem Industrial; antes eram as seções "Avaliação por competência (AI)", "Níveis de desempenho" e "Registros Pedagógicos"):
+//   AbaNiveis    = Níveis de desempenho (96807): período, "Baixar Relatório" (Modal - Período 93015 e o relatório) e as UCs
 //                  com o desempenho; UC sem registro fica desativada. A UC entra pela direita em /desempenho/niveis.
 //   AbaRegistros = Registros Pedagógicos (98687): registros com situação e período.
 //   DesempenhoNiveis = Níveis de desempenho da UC (97018): topo branco com a UC, situação e docentes, abas Instrumento
@@ -54,7 +54,7 @@ export default function DesempenhoNiveis() {
   const [aberto, setAberto] = useState<Instrumento | undefined>()
   const [ultimo, setUltimo] = useState<Instrumento>(instrumentos[0])
   const lista = aba === 'instrumentos' ? instrumentos : complementares
-  const voltar = () => (history.length > 1 ? comTransicao('sair', () => navigate(-1)) : navegar(`${rotasEstudante.desempenhoCurso}?curso=competencia&aba=niveis`, 'sair'))
+  const voltar = () => (history.length > 1 ? comTransicao('sair', () => navigate(-1)) : navegar(`${rotasEstudante.desempenhoCurso}?curso=jovem-aprendiz&aba=niveis`, 'sair'))
   return <>
     {!modoMobile && <PageHeader title={`Níveis de desempenho · ${uc.nome}`} />}
     <TelaMobile barraSuperior={false} semMargem alturaClassName="h-[720px]" conteudoClassName="bg-[#F2F4F6]">
@@ -64,7 +64,7 @@ export default function DesempenhoNiveis() {
         <AbasPrimarias cor="clara" compacta abas={[{ id: 'instrumentos', rotulo: `Instrumento Avaliativo (${instrumentos.length})` }, { id: 'complementar', rotulo: `Complementar (${complementares.length})` }]} valor={aba} onChange={setAba} rotulo="Tipos de avaliação" />
       </div>
       <div className="flex flex-col gap-4 p-4">
-        {lista.map((i) => <CartaoAtividade key={i.id} atividade={{ id: i.id, titulo: i.titulo, responsavel: i.tipo, situacao: i.nivel, esquema: esquema(i.nivel), entrega: i.data }} datas={[{ rotulo: 'Data', valor: i.data }]} descricao={lorem} onVisualizar={() => { setUltimo(i); setAberto(i) }} />)}
+        {lista.map((i) => <CartaoAtividade key={i.id} atividade={{ id: i.id, titulo: i.titulo, responsavel: i.tipo, situacao: i.nivel, esquema: esquema(i.nivel), entrega: i.data }} datas={[{ rotulo: 'Data', valor: i.data }]} onVisualizar={() => { setUltimo(i); setAberto(i) }} />)}
       </div>
     </TelaMobile>
     {/* Modal sheet - Níveis de desempenho (93611): alça e fechar; instrumento com o nível e as capacidades avaliadas */}

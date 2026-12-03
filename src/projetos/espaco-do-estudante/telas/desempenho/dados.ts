@@ -3,7 +3,7 @@ import type { AbaPrimaria, CursoCabecalho, CursoResumo } from '../../design-syst
 // as suas abas; os quadros do Figma de cada aba estão em `figma`. Plano e fases: docs/plano-desempenho.md.
 // Os cursos da lista dependem do perfil do estudante na casca (cursosDoPerfil); o seletor de estado fica só com as
 // variações de tela (notas vazias, frequência antes de filtrar, RA sem habilidades…).
-export type IdCenario = 'tecnico' | 'tecnico-conceito' | 'competencia' | 'ensino-medio' | 'jovem-aprendiz' | 'graduacao' | 'indice'
+export type IdCenario = 'tecnico' | 'tecnico-conceito' | 'ensino-medio' | 'jovem-aprendiz' | 'graduacao' | 'indice'
 export type Cenario = {
   id: IdCenario
   resumo: CursoResumo // cartão na lista de cursos
@@ -29,9 +29,8 @@ export const cenarios: Record<IdCenario, Cenario> = {
     abas: abasTecnico('Desempenho - notas (10123)'),
     periodos: trimestres,
   },
-  // Perfil Técnico: o aluno conceito (notas 11187) e a avaliação por competência (92977) são cursos técnicos à parte,
-  // porque o Boletim e as Notas mudam de modelo. No Figma os dois usam o cabeçalho do TDS; aqui têm nomes próprios
-  // para os cartões não se repetirem na lista.
+  // Perfil Técnico: o aluno conceito (notas 11187) é um curso técnico à parte, porque o Boletim e as Notas mudam de modelo.
+  // No Figma ele usa o cabeçalho do TDS; aqui tem nome próprio para os cartões não se repetirem na lista.
   'tecnico-conceito': {
     id: 'tecnico-conceito',
     resumo: { situacao, curso: 'Técnico em Eletromecânica', modalidade: 'Ensino médio integrado', matricula: '1809591' },
@@ -39,18 +38,6 @@ export const cenarios: Record<IdCenario, Cenario> = {
     abas: abasTecnico('Desempenho - notas (11187, aluno conceito)'),
     periodos: trimestres,
     abaInicial: 'notas',
-  },
-  competencia: {
-    id: 'competencia',
-    resumo: { situacao, curso: 'Técnico em Automação Industrial', modalidade: 'Ensino médio integrado', matricula: '1809592' },
-    cabecalho: { situacao, curso: 'Técnico em Automação Industrial', turma: 'Turma - T TAUT 2024/1 M1', tipo: 'Ensino Técnico Integrado', matricula: 'Matrícula 1809592' },
-    abas: [
-      { id: 'boletim', rotulo: 'Boletim', figma: 'Desempenho - boletim 3 (92977)', fase: 8 },
-      { id: 'niveis', rotulo: 'Nível de desempenho', figma: 'Desempenho - Nivel de desempenho (96807)', fase: 8 },
-      { id: 'frequencia', rotulo: 'Frequência', figma: 'Desempenho - frequencia (10136)', fase: 8 },
-      { id: 'registros', rotulo: 'Registros Pedagógicos', figma: 'Desempenho - Registros Pedagógicos (98687)', fase: 8 },
-    ],
-    periodos: trimestres,
   },
   // Ensino médio com todos os programas como abas (RA, PEI, Regime Domiciliar e Acompanhamento pedagógico)
   'ensino-medio': {
@@ -71,7 +58,14 @@ export const cenarios: Record<IdCenario, Cenario> = {
     id: 'jovem-aprendiz',
     resumo: { situacao, curso: 'Assistente em Processos de Gestão e Controle de Materiais', modalidade: 'Aprendizagem Industrial', matricula: '2016092' },
     cabecalho: { situacao, curso: 'Assistente em Processos de Gestão e Controle de Materiais', turma: 'Turma - AI AIAC 2024/2 V1', tipo: 'Aprendizagem Industrial', matricula: 'Matrícula 2016092' },
-    abas: [...abasBase('Desempenho - boletin (10437)', 'Desempenho - notas (10123)', 'Desempenho - frequencia (10136)', 4), { id: 'jovem-aprendiz', rotulo: 'Jovem Aprendiz', figma: 'Desempenho - boletin (10453)', fase: 4 }],
+    // Avaliação por competência (AI) (Figma 98487:131570): no lugar das Notas entram os Níveis de desempenho; os Registros Pedagógicos vêm do mesmo quadro.
+    abas: [
+      { id: 'boletim', rotulo: 'Boletim', figma: 'Desempenho - boletim 3 (92977)', fase: 8 },
+      { id: 'niveis', rotulo: 'Níveis de desempenho', figma: 'Desempenho - Nivel de desempenho (96807)', fase: 8 },
+      { id: 'frequencia', rotulo: 'Frequência', figma: 'Desempenho - frequencia (10136)', fase: 4 },
+      { id: 'registros', rotulo: 'Registros Pedagógicos', figma: 'Desempenho - Registros Pedagógicos (98687)', fase: 8 },
+      { id: 'jovem-aprendiz', rotulo: 'Jovem Aprendiz', figma: 'Desempenho - boletin (10453)', fase: 4 },
+    ],
     periodos: trimestres,
   },
   graduacao: {
@@ -94,7 +88,7 @@ export const cenarios: Record<IdCenario, Cenario> = {
  *  sem cenário próprio no Figma): os 4 cartões do Figma (10090). Uni Senai e Aprendizagem Industrial seguem os quadros
  *  de um curso (10394 e 10424) e ganham os cursos dos seus cenários. */
 export function cursosDoPerfil(perfil: string): IdCenario[] {
-  if (perfil === 'Estudante: Técnico') return ['tecnico', 'tecnico-conceito', 'competencia']
+  if (perfil === 'Estudante: Técnico') return ['tecnico', 'tecnico-conceito']
   if (perfil === 'Estudante: Uni Senai') return ['graduacao', 'indice']
   if (perfil === 'Estudante: Aprendizagem Industrial') return ['jovem-aprendiz']
   return ['tecnico', 'ensino-medio', 'jovem-aprendiz', 'graduacao']
