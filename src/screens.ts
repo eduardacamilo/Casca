@@ -30,6 +30,8 @@ const [boasVindas, ...exemplos] = [
 // Se o projeto registra a rota '/', a página inicial dele substitui o "Bem-vindo ao ProtoShell".
 const telasDoProjeto = telasPorProjeto[projetoAtivo.id] ?? []
 const inicioDoProjeto = telasDoProjeto.find((tela) => tela.path === '/')
+// Telas que só existem para mostrar a casca (boas-vindas e exemplos): não entram no link de apresentação ao cliente.
+export const caminhosDaCasca = new Set<string>([boasVindas.path, ...exemplos.map((tela) => tela.path)])
 export const screens: Screen[] = [inicioDoProjeto ?? boasVindas, ...telasDoProjeto.filter((tela) => tela !== inicioDoProjeto), ...exemplos]
 
 // Estados de preview (seletor de estado na barra da casca). Mostram variações de uma tela sem alterar os dados:

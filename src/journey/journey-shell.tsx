@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils'
 import { resetDb } from '@/lib/db'
 import { journeys, type Journey, type Profile } from '@/journeys'
 import { profileOf, profiles } from './profiles'
-import { screens } from '@/screens'
+import { caminhosDaCasca, screens } from '@/screens'
 import { AnnotationPanel } from '@/annotations/panel'
 import { canEdit, usePins } from '@/annotations/store'
 import type { InspectCard, Mode, Pin, PinKind, PinScope, ToFrame, ToShell } from '@/annotations/types'
@@ -642,7 +642,10 @@ export function JourneyShell() {
   // (depende da rastreabilidade por HU).
   if (modoApresentacao) {
     const abrirTela = (path: string) => { if (frame.current?.contentWindow) frame.current.contentWindow.location.hash = path }
-    const telasDoPerfil = screens.filter((tela) => !tela.hidden && perfilPode(tela.profiles, profile))
+    // Link do cliente: só as telas do produto; fora as da casca (exemplos), o índice interno do projeto (grupo Sistema) e as ocultas.
+    const visiveis = screens.filter((tela) => !tela.hidden && perfilPode(tela.profiles, profile))
+    const doProduto = visiveis.filter((tela) => !caminhosDaCasca.has(tela.path) && tela.group !== 'Sistema')
+    const telasDoPerfil = doProduto.length > 0 ? doProduto : visiveis
     const pilula = 'inline-flex h-8 items-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-2.5 text-[13px] font-medium text-white hover:bg-white/10 aria-pressed:border-white/40 aria-pressed:bg-white/15'
     const comAparelho = !!aparelho
     return (
