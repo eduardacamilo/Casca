@@ -62,6 +62,7 @@ export const espacoDoEstudante: DadosProjeto = {
       profile: 'Estudante: Técnico',
       dispositivo: 'mobile',
       steps: [
+        { title: 'Home', path: '/home-estudante-mobile', profile: 'Estudante: Técnico', note: 'Home do Padrão no tema verde-água do Técnico. Trocar o subperfil na casca abre sempre a Home.', availability: 'simulado' },
         { title: 'Lista de cursos', path: '/desempenho', profile: 'Estudante: Técnico', note: 'Desenvolvimento de Sistemas (notas) e Eletromecânica (conceito).', action: 'Toque em "Técnico em Eletromecânica".', result: 'Abre o curso na aba Notas.', availability: 'simulado' },
         { title: 'Aluno conceito', path: '/desempenho/curso?curso=tecnico-conceito&aba=notas', profile: 'Estudante: Técnico', note: 'A folha de notas lista as avaliações com seta.', action: 'Abra Mundo do Trabalho e toque numa avaliação.', result: 'Avaliação e habilidades: conceito e capacidades socioemocionais.', availability: 'simulado' },
         { title: 'Plano de Ensino', path: '/desempenho/curso?curso=tecnico&aba=plano', profile: 'Estudante: Técnico', note: 'Competências, funções e objetivos da UC.', action: 'Abra uma UC e um item do plano.', result: 'O item abre entrando pela direita.', availability: 'simulado' },
@@ -74,6 +75,7 @@ export const espacoDoEstudante: DadosProjeto = {
       profile: 'Estudante: Uni Senai',
       dispositivo: 'mobile',
       steps: [
+        { title: 'Home', path: '/home-estudante-mobile', profile: 'Estudante: Uni Senai', note: 'Home do Padrão no tema azul escuro do Uni Senai. Trocar o subperfil na casca abre sempre a Home.', availability: 'simulado' },
         { title: 'Lista de cursos', path: '/desempenho', profile: 'Estudante: Uni Senai', note: 'Os dois cursos de graduação.', action: 'Toque em "Engenharia Mecânica".', result: 'Abre o curso na aba Índice Acadêmico.', availability: 'simulado' },
         { title: 'Índice Acadêmico', path: '/desempenho/curso?curso=indice', profile: 'Estudante: Uni Senai', note: 'IAA Geral com "Informação importante" e os semestres.', action: 'Abra o 1º Semestre e uma UC.', result: 'Índice do semestre e a folha com os critérios da UC.', availability: 'simulado' },
         { title: 'AAC/TCC/Estágio', path: '/desempenho/curso?curso=graduacao&aba=aac', profile: 'Estudante: Uni Senai', note: 'Atividades complementares, TCC e estágio.', action: 'Abra uma atividade.', result: 'Folha com os detalhes da atividade.', availability: 'simulado' },
@@ -86,6 +88,7 @@ export const espacoDoEstudante: DadosProjeto = {
       profile: 'Estudante: Aprendizagem Industrial',
       dispositivo: 'mobile',
       steps: [
+        { title: 'Home', path: '/home-estudante-mobile', profile: 'Estudante: Aprendizagem Industrial', note: 'Home do Padrão no tema laranja da Aprendizagem Industrial. Trocar o subperfil na casca abre sempre a Home.', availability: 'simulado' },
         { title: 'Lista de cursos', path: '/desempenho', profile: 'Estudante: Aprendizagem Industrial', note: 'Um curso (Figma 10424), com Boletim, Níveis de desempenho (no lugar das Notas), Frequência, Registros Pedagógicos e Jovem Aprendiz.', action: 'Toque no curso.', result: 'Abre o desempenho do curso no Boletim.', availability: 'simulado' },
         { title: 'Jovem Aprendiz', path: '/desempenho/curso?curso=jovem-aprendiz&aba=jovem-aprendiz', profile: 'Estudante: Aprendizagem Industrial', note: 'Empresa, Fichas Avaliativas e Ocorrências.', action: 'Abra Fichas Avaliativas.', result: 'Lista de fichas, entrando pela direita.', availability: 'simulado' },
         { title: 'Avaliação por competência', path: '/desempenho/curso?curso=jovem-aprendiz&aba=niveis', profile: 'Estudante: Aprendizagem Industrial', note: 'Níveis de desempenho por UC (Introdução à Logística, Armazenagem, Controle de Inventário e ERP) e "Baixar Relatório".', action: 'Abra Introdução à Logística e Gestão de Estoques e toque em Visualizar num instrumento.', result: 'Folha Níveis de desempenho com as capacidades avaliadas.', availability: 'simulado' },
@@ -125,6 +128,32 @@ export const espacoDoEstudante: DadosProjeto = {
         { title: 'Desempenho', path: '/desempenho', profile: 'Responsável', note: 'Os 4 cursos do Padrão (técnico, ensino médio, jovem aprendiz, graduação).', availability: 'simulado' },
         { title: 'Financeiro', path: '/financeiro', profile: 'Responsável', note: 'Cobranças, cartões e contratos, iguais ao Padrão.', availability: 'simulado' },
         { title: 'Perfil do responsável', path: '/perfil', profile: 'Responsável', note: 'Responsáveis no lugar de Polo EaD e Aviso legal abaixo de Termos de uso.', action: 'Abra "Responsáveis".', result: 'Uma aba por responsável, com os dados e os contatos.', availability: 'simulado' },
+      ],
+    },
+    {
+      id: 'cursos-profissionais',
+      title: 'Cursos Profissionais: app do estudante',
+      description: 'O perfil Cursos Profissionais usa o mesmo app do Estudante (Padrão), no tema roxo. Serve para ver as cores do tema (#5F4F9C).',
+      profile: 'Estudante: Cursos Profissionais',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'Home', path: '/home-estudante-mobile', profile: 'Estudante: Cursos Profissionais', note: 'Home do Padrão no tema roxo.', availability: 'simulado' },
+        { title: 'Desempenho', path: '/desempenho', profile: 'Estudante: Cursos Profissionais', note: 'Os 4 cursos do Padrão (técnico, ensino médio, jovem aprendiz, graduação).', availability: 'simulado' },
+        { title: 'Financeiro', path: '/financeiro', profile: 'Estudante: Cursos Profissionais', note: 'Cobranças, cartões e contratos, iguais ao Padrão.', availability: 'simulado' },
+        { title: 'Perfil', path: '/perfil', profile: 'Estudante: Cursos Profissionais', note: 'Perfil do Padrão no tema roxo.', availability: 'simulado' },
+      ],
+    },
+    {
+      id: 'educacao-cooperativa',
+      title: 'Educação Cooperativa: app do estudante',
+      description: 'O perfil Educação Cooperativa usa o mesmo app do Estudante (Padrão), no tema azul. Serve para ver as cores do tema (#107CD1).',
+      profile: 'Estudante: Educação Cooperativa',
+      dispositivo: 'mobile',
+      steps: [
+        { title: 'Home', path: '/home-estudante-mobile', profile: 'Estudante: Educação Cooperativa', note: 'Home do Padrão no tema azul.', availability: 'simulado' },
+        { title: 'Desempenho', path: '/desempenho', profile: 'Estudante: Educação Cooperativa', note: 'Os 4 cursos do Padrão (técnico, ensino médio, jovem aprendiz, graduação).', availability: 'simulado' },
+        { title: 'Financeiro', path: '/financeiro', profile: 'Estudante: Educação Cooperativa', note: 'Cobranças, cartões e contratos, iguais ao Padrão.', availability: 'simulado' },
+        { title: 'Perfil', path: '/perfil', profile: 'Estudante: Educação Cooperativa', note: 'Perfil do Padrão no tema azul.', availability: 'simulado' },
       ],
     },
     {
